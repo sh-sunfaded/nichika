@@ -1,0 +1,137 @@
+"""標準被験体。被験体は長さ8の入力を長さ4の単位四元数へ写す呼び出し可能体。
+
+対照3種(陽性・消極・乱数)と学習済みMLP。タスクは四元数の合成回帰
+(入力(q1, q2)、正解はq1・q2)。
+"""
+import math
+import random
+from typing import Callable, Sequence
+
+from .quat import E, normalize, qmul, rand_unit_q
+
+Subject = Callable[[Sequence[float]], Sequence[float]]
+
+EPS = 1e-12
+
+
+class ExactProductSubject:
+    """陽性対照: 厳密なハミルトン積(学習なし)。輸送は攪動そのもの。"""
+
+    def __call__(self, x: Sequence[float]) -> tuple[float, float, float, float]:
+        return qmul(tuple(x[:4]), tuple(x[4:]))
+
+
+class ConstantSubject:
+    """消極対照: 定数出力。全ての輸送が単位元に潰れる。"""
+
+    def __init__(self, value: Sequence[float] = (0.3, 0.4, -0.5, 0.2)):
+        self.value = normalize(value)
+
+    def __call__(self, x: Sequence[float]) -> tuple[float, float, float, float]:
+        return self.value
+
+
+def _tanh(v: float) -> float:
+    return math.tanh(v)
+
+
+class _MLP:
+    """隠れ層tanh・出力線形の純Python実装。乱数は注入されたrngのみを使う。"""
+
+    def __init__(self, sizes: Sequence[int], rng: random.Random):
+        self.sizes = list(sizes)
+        self.W = []
+        self.b = []
+        for i in range(len(sizes) - 1):
+            n_in, n_out = sizes[i], sizes[i + 1]
+            scale = 1.0 / math.sqrt(n_in)
+            self.W.append([[rng.gauss(0.0, 1.0) * scale for _ in range(n_in)] for _ in range(n_out)])
+            self.b.append([0.0] * n_out)
+
+    def forward(self, x: Sequence[float]) -> list[list[float]]:
+        acts = [list(x)]
+        a = list(x)
+        n_layers = len(self.W)
+        for li in range(n_layers):
+            w, bb = self.W[li], self.b[li]
+            z = []
+            for o in range(len(bb)):
+                s = bb[o]
+                row = w[o]
+                for i, av in enumerate(a):
+                    s += row[i] * av
+                z.append(s)
+            a = [_tanh(v) for v in z] if li < n_layers - 1 else z
+            acts.append(a)
+        return acts
+
+    def __call__(self, x: Sequence[float]) -> list[float]:
+        return self.forward(x)[-1]
+
+
+class MLPSubject:
+    """実数値MLP被験体。train()で合成回帰を学習し、呼び出し時は出力を正規化。
+
+    seedを固定しない限り乱数は既定の乱数器を使う(既定では呼び出しごとに非決定)。
+    """
+
+    def __init__(self, sizes: Sequence[int], seed: int | None = None):
+        rng = random.Random(seed)
+        self._net = _MLP(sizes, rng)
+        self._eval_rng = random.Random(seed)
+
+    def raw(self, x: Sequence[float]) -> list[float]:
+        return self._net(x)
+
+    def __call__(self, x: Sequence[float]) -> tuple[float, float, float, float]:
+        out = self._net(x)
+        n = math.sqrt(sum(c * c for c in out))
+        if n < EPS:
+            return E
+        return (out[0] / n, out[1] / n, out[2] / n, out[3] / n)
+
+    def train(self, steps: int = 400, batch: int = 16, lr: float = 0.05, seed: int | None = None):
+        """ハミルトン積を教師にtanh MLPを学習する(確率的勾配降下、ミニバッチ)。"""
+        rng = random.Random(seed)
+        net = self._net
+        for _ in range(steps):
+            gw = [[[0.0] * len(r) for r in w] for w in net.W]
+            gb = [[0.0] * len(b) for b in net.b]
+            for _ in range(batch):
+                q1, q2 = rand_unit_q(rng), rand_unit_q(rng)
+                x = list(q1) + list(q2)
+                target = qmul(q1, q2)
+                acts = net.forward(x)
+                delta = [(a - t) for a, t in zip(acts[-1], target)]
+                for li in range(len(net.W) - 1, -1, -1):
+                    a_prev = acts[li]
+                    for o in range(len(delta)):
+                        gb[li][o] += delta[o] / batch
+                        row_g = gw[li][o]
+                        for i in range(len(a_prev)):
+                            row_g[i] += delta[o] * a_prev[i] / batch
+                    if li > 0:
+                        w = net.W[li]
+                        nd = [0.0] * len(acts[li - 1])
+                        for i in range(len(nd)):
+                            nd[i] = sum(w[o][i] * delta[o] for o in range(len(delta)))
+                        nd = [s * (1.0 - a * a) for s, a in zip(nd, acts[li])]
+                        delta = nd
+            for li in range(len(net.W)):
+                for o in range(len(net.b[li])):
+                    net.b[li][o] -= lr * gb[li][o]
+                    row_w = net.W[li][o]
+                    row_g = gw[li][o]
+                    for i in range(len(row_w)):
+                        row_w[i] -= lr * row_g[i]
+
+    def mean_squared_error(self, seed: int | None = None, n: int = 200) -> float:
+        """生の出力とハミルトン積の平均二乗誤差(正規化前)。"""
+        rng = random.Random(seed)
+        total = 0.0
+        for _ in range(n):
+            q1, q2 = rand_unit_q(rng), rand_unit_q(rng)
+            out = self._net(list(q1) + list(q2))
+            target = qmul(q1, q2)
+            total += sum((a - b) ** 2 for a, b in zip(out, target)) / 4.0
+        return total / n
