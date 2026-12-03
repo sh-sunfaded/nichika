@@ -4,6 +4,7 @@
 第1タスク=四元数の合成回帰(入力(q1, q2)、正解はq1・q2)、
 第2タスク=回転の作用回帰(入力(q, v)、正解はq・v・q^-1・案alpha)。
 """
+import copy
 import math
 import random
 from typing import Callable, Sequence
@@ -114,9 +115,8 @@ class MLPSubject:
             return list(q) + list(v), qmul(qmul(q, v), qinv(q))
         raise ValueError(f"未知のタスク: {task}")
 
-    def train(self, steps: int = 400, batch: int = 16, lr: float = 0.05, seed: int | None = None, task: str = "product"):
-        """標準タスクを教師にtanh MLPを学習する(確率的勾配降下、ミニバッチ)。"""
-        rng = random.Random(seed)
+    def _train_block(self, rng: random.Random, steps: int, batch: int, lr: float, task: str):
+        """注入した乱数生成器(rng)でsteps回のミニバッチ更新を行う。連続実行では生成器を共有する。"""
         net = self._net
         for _ in range(steps):
             gw = [[[0.0] * len(r) for r in w] for w in net.W]
@@ -146,6 +146,38 @@ class MLPSubject:
                     row_g = gw[li][o]
                     for i in range(len(row_w)):
                         row_w[i] -= lr * row_g[i]
+
+    def train(self, steps: int = 400, batch: int = 16, lr: float = 0.05, seed: int | None = None, task: str = "product"):
+        """標準タスクを教師にtanh MLPを学習する(確率的勾配降下、ミニバッチ)。"""
+        self._train_block(random.Random(seed), steps, batch, lr, task)
+
+    def train_with_checkpoints(self, schedule, *, batch: int = 16, lr: float = 0.05, seed: int | None = None, task: str = "product", on_checkpoint=None):
+        """1本の連続学習で指定到達点列(schedule)の各ステップ数に到達するたびに
+        on_checkpoint(step, 複製)を呼ぶ。
+
+        scheduleは厳密に増加する正の整数列。学習は1本の乱数列で通しで行うので、
+        末項までの一括学習と同じ重みに到達する。
+        """
+        rng = random.Random(seed)
+        last = 0
+        for target in schedule:
+            if not isinstance(target, int) or target <= last:
+                raise ValueError("scheduleは厳密に増加する正の整数列であること")
+            self._train_block(rng, target - last, batch, lr, task)
+            last = target
+            if on_checkpoint is not None:
+                on_checkpoint(target, self.checkpoint())
+
+    def checkpoint(self):
+        """重みを複製した同じ型の被験体を返す(測定に渡しても元の学習は続けられる)。"""
+        clone = MLPSubject.__new__(MLPSubject)
+        net = _MLP.__new__(_MLP)
+        net.sizes = list(self._net.sizes)
+        net.W = copy.deepcopy(self._net.W)
+        net.b = copy.deepcopy(self._net.b)
+        clone._net = net
+        clone._eval_rng = None
+        return clone
 
     def mean_squared_error(self, seed: int | None = None, n: int = 200, task: str = "product") -> float:
         """生の出力と正解の平均二乗誤差(正規化前)。"""

@@ -4,9 +4,10 @@
 判定文言は2026-12-03に凍結した(FREEZE.md)。
 """
 
-__version__ = "0.3.0"
+__version__ = "0.4.0"
 
 from .m1c import run_m1c
+from .m1d import SCHEDULE, run_m1d
 from .measure import TASK2_ANGLES_RAD, TASK2_AXIS, MeasuredTheta, RawTheta, measure, measure_full, measure_layers
 from .quat import rotation_q
 from .stats import B_DEFAULT, bootstrap_ci, dist_med, energy_distance
@@ -19,6 +20,8 @@ __all__ = [
     "ExactProductSubject",
     "MeasuredTheta",
     "RawTheta",
+    "SCHEDULE",
+    "run_m1d",
     "B_DEFAULT",
     "bootstrap_ci",
     "dist_med",

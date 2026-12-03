@@ -52,6 +52,12 @@ $ nichika m1c --task product --steps 1200
 $ nichika m1c --task action --steps 6000
 ```
 
+M1-dドリフト曲線(1本の連続学習のチェックポイントを一括測定):
+
+```console
+$ nichika m1d --task product
+```
+
 ライブラリとして使う:
 
 ```python

@@ -4,7 +4,7 @@ import json
 import os
 import unittest
 
-from nichika import m1c, verdict
+from nichika import m1c, m1d, verdict
 from nichika.measure import DEFAULT_THETAS, TASK2_ANGLES_RAD, TASK2_AXIS
 from nichika.stats import B_DEFAULT, CI_LEVEL
 
@@ -34,9 +34,10 @@ class TestFreeze(unittest.TestCase):
         cls.blocks = _load_blocks()
         cls.block = cls.blocks["m1c-2026-12-03"]
         cls.stats_block = cls.blocks["m1c-stats-2026-12-03"]
+        cls.m1d_block = cls.blocks["m1d-runner-2026-12-03"]
 
     def test_block_count(self):
-        self.assertEqual(len(self.blocks), 2)
+        self.assertEqual(len(self.blocks), 3)
 
     def test_version(self):
         self.assertEqual(self.block["version"], "m1c-2026-12-03")
@@ -98,6 +99,22 @@ class TestFreeze(unittest.TestCase):
         self.assertEqual(s["measure_task2"], "500+10*angle_index+steps")
         self.assertEqual(m1c._seed_bootstrap("product", 6000), 600 + 6000)
         self.assertEqual(s["bootstrap_task1"], "600+steps")
+
+    def test_m1d_block_matches_code(self):
+        b = self.m1d_block
+        self.assertEqual(b["schedule"], list(m1d.SCHEDULE))
+        self.assertEqual(b["training"]["batch"], m1d.BATCH)
+        self.assertEqual(b["training"]["lr"], m1d.LR)
+        self.assertTrue(b["training"]["continuous"])
+        s = b["seeds"]
+        self.assertEqual(s["subject"], m1d.SEED_SUBJECT)
+        self.assertEqual(s["train"], m1d.SEED_TRAIN)
+        self.assertEqual(s["mse"], m1d.SEED_MSE)
+        self.assertEqual(s["measure_task1"], m1d.SEED_MEASURE_TASK1)
+        self.assertEqual(s["measure_task2"], m1d.SEED_MEASURE_TASK2)
+        self.assertEqual(s["bootstrap_task1"], m1d.SEED_BOOTSTRAP_TASK1)
+        self.assertEqual(s["bootstrap_task2"], m1d.SEED_BOOTSTRAP_TASK2)
+        self.assertEqual(b["task2"]["angle_index"], m1d.TASK2_ANGLE_INDEX)
 
 
 if __name__ == "__main__":
