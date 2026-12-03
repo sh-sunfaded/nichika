@@ -1,13 +1,14 @@
 """標準被験体。被験体は長さ8の入力を長さ4の単位四元数へ写す呼び出し可能体。
 
-対照3種(陽性・消極・乱数)と学習済みMLP。タスクは四元数の合成回帰
-(入力(q1, q2)、正解はq1・q2)。
+対照3種(陽性・消極・乱数)と学習済みMLP。標準タスクは2つ(凍結記録FREEZE.md参照):
+第1タスク=四元数の合成回帰(入力(q1, q2)、正解はq1・q2)、
+第2タスク=回転の作用回帰(入力(q, v)、正解はq・v・q^-1・案alpha)。
 """
 import math
 import random
 from typing import Callable, Sequence
 
-from .quat import E, normalize, qmul, rand_unit_q
+from .quat import E, normalize, qinv, qmul, rand_pure_unit, rand_unit_q
 
 Subject = Callable[[Sequence[float]], Sequence[float]]
 
@@ -19,6 +20,19 @@ class ExactProductSubject:
 
     def __call__(self, x: Sequence[float]) -> tuple[float, float, float, float]:
         return qmul(tuple(x[:4]), tuple(x[4:]))
+
+
+class ExactActionSubject:
+    """第2タスクの陽性対照: 厳密な共役作用(学習なし)。
+
+    入力x=(q, v)に対してq・v・q^-1を返す。測定側でqを固定すると、
+    ベクトル引数への左掛け注入の輸送は共役q・gamma・q^-1となる
+    (共役は距離を保存するため較正比は第1タスクと同じ理論値に一致)。
+    """
+
+    def __call__(self, x: Sequence[float]) -> tuple[float, float, float, float]:
+        q, v = tuple(x[:4]), tuple(x[4:])
+        return qmul(qmul(q, v), qinv(q))
 
 
 class ConstantSubject:
@@ -36,7 +50,7 @@ def _tanh(v: float) -> float:
 
 
 class _MLP:
-    """隠れ層tanh・出力線形の純Python実装。乱数は注入されたrngのみを使う。"""
+    """隠れ層tanh・出力線形の純Python実装。乱数は注入された乱数生成器(rng)のみを使う。"""
 
     def __init__(self, sizes: Sequence[int], rng: random.Random):
         self.sizes = list(sizes)
@@ -90,17 +104,25 @@ class MLPSubject:
             return E
         return (out[0] / n, out[1] / n, out[2] / n, out[3] / n)
 
-    def train(self, steps: int = 400, batch: int = 16, lr: float = 0.05, seed: int | None = None):
-        """ハミルトン積を教師にtanh MLPを学習する(確率的勾配降下、ミニバッチ)。"""
+    def _draw_task(self, task: str, rng: random.Random):
+        """標準タスクの入力と正解を1組描く。"""
+        if task == "product":
+            q1, q2 = rand_unit_q(rng), rand_unit_q(rng)
+            return list(q1) + list(q2), qmul(q1, q2)
+        if task == "action":
+            q, v = rand_unit_q(rng), rand_pure_unit(rng)
+            return list(q) + list(v), qmul(qmul(q, v), qinv(q))
+        raise ValueError(f"未知のタスク: {task}")
+
+    def train(self, steps: int = 400, batch: int = 16, lr: float = 0.05, seed: int | None = None, task: str = "product"):
+        """標準タスクを教師にtanh MLPを学習する(確率的勾配降下、ミニバッチ)。"""
         rng = random.Random(seed)
         net = self._net
         for _ in range(steps):
             gw = [[[0.0] * len(r) for r in w] for w in net.W]
             gb = [[0.0] * len(b) for b in net.b]
             for _ in range(batch):
-                q1, q2 = rand_unit_q(rng), rand_unit_q(rng)
-                x = list(q1) + list(q2)
-                target = qmul(q1, q2)
+                x, target = self._draw_task(task, rng)
                 acts = net.forward(x)
                 delta = [(a - t) for a, t in zip(acts[-1], target)]
                 for li in range(len(net.W) - 1, -1, -1):
@@ -125,13 +147,12 @@ class MLPSubject:
                     for i in range(len(row_w)):
                         row_w[i] -= lr * row_g[i]
 
-    def mean_squared_error(self, seed: int | None = None, n: int = 200) -> float:
-        """生の出力とハミルトン積の平均二乗誤差(正規化前)。"""
+    def mean_squared_error(self, seed: int | None = None, n: int = 200, task: str = "product") -> float:
+        """生の出力と正解の平均二乗誤差(正規化前)。"""
         rng = random.Random(seed)
         total = 0.0
         for _ in range(n):
-            q1, q2 = rand_unit_q(rng), rand_unit_q(rng)
-            out = self._net(list(q1) + list(q2))
-            target = qmul(q1, q2)
+            x, target = self._draw_task(task, rng)
+            out = self._net(x)
             total += sum((a - b) ** 2 for a, b in zip(out, target)) / 4.0
         return total / n

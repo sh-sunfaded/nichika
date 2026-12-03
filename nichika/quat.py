@@ -66,8 +66,25 @@ def rand_unit_q(rng: random.Random) -> tuple[float, float, float, float]:
     return normalize(q)
 
 
+def rand_pure_unit(rng: random.Random) -> tuple[float, float, float, float]:
+    """等方的な純ベクトルの単位四元数(実部0・xyz正規化)。第2タスクのベクトル引数。"""
+    x, y, z = rng.gauss(0.0, 1.0), rng.gauss(0.0, 1.0), rng.gauss(0.0, 1.0)
+    n = math.sqrt(x * x + y * y + z * z)
+    return (0.0, x / n, y / n, z / n)
+
+
+def rotation_q(angle: float, axis: Sequence[float]) -> tuple[float, float, float, float]:
+    """回転角(angle、ラジアン)・回転軸(axis)の単位四元数。"""
+    n = math.sqrt(sum(c * c for c in axis))
+    if n < 1e-300:
+        raise ValueError("零ベクトルは回転軸にできない")
+    h = angle / 2.0
+    s = math.sin(h) / n
+    return (math.cos(h), axis[0] * s, axis[1] * s, axis[2] * s)
+
+
 def perturb(rng: random.Random, theta: float) -> tuple[float, float, float, float]:
-    """回転角thetaの攪動四元数(h=theta/2)。中心距離は2sin(theta/4)。"""
+    """回転角(theta)の攪動四元数(h=theta/2)。中心距離は2sin(theta/4)。"""
     axis = rand_unit_q(rng)[1:]
     n = math.sqrt(sum(c * c for c in axis))
     if n < 1e-12:

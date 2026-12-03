@@ -4,7 +4,12 @@
 
 ## 測るもの
 
-被験体は長さ8の入力(四元数の組)を長さ4の単位四元数へ写す呼び出し可能体です。標準タスクは四元数の合成回帰(入力(q1, q2)、正解はq1・q2)。測定器は入力側の攪動γに対する輸送量
+被験体は長さ8の入力(四元数の組)を長さ4の単位四元数へ写す呼び出し可能体です。標準タスクは2つあります。
+
+- 合成回帰(第1): 入力(q1, q2)、正解はq1・q2
+- 作用回帰(第2): 入力(q, v)、正解はq・v・q^-1(共役作用)
+
+測定器は入力側の攪動γに対する輸送量
 
 ```
 delta^gamma(x) = f(gamma・x) ⊗ f(x)^-1
@@ -14,12 +19,12 @@ delta^gamma(x) = f(gamma・x) ⊗ f(x)^-1
 
 | 量 | 意味 |
 | --- | --- |
-| 非自明性 | 中心輸送の半径(単位元への潰れ検出) |
+| 非自明性 | 中心輸送の半径(較正比。単位元への潰れ検出) |
 | 一貫性 | 輸送のx非依存性(群内相対分散の中央値) |
 | 準同型性 | T(gh)とT(g)・T(h)の相対距離 |
-| クロス帰無 | 別の攪動の中心との距離の比(情報があるか) |
+| クロス帰無 | 別の攪動の中心との距離の比(報告専用) |
 
-判定は4分類(A: 閉包、B: 容量内で回復する非閉包、C: 構造的な非閉包、D: 収縮型)です。閾値は凍結前・仮なので、判定結果は参考値として扱ってください。
+判定は4分類(A: 閉包、B: 容量内で回復する非閉包、C: 構造的な非閉包、D: 収縮型)です。閾値は3対照の経験較正で凍結済みで、判定の受理条件は全掃引区間での成立です。凍結の内容はFREEZE.mdを参照してください。
 
 ## インストール
 
@@ -34,7 +39,7 @@ $ pip install git+https://github.com/sh-sunfaded/nichika
 4被験体(陽性・陰性・消極対照と学習済みMLP)の実演:
 
 ```console
-$ nichika demo            # 表形式
+$ nichika demo            # 表形式(両タスク)
 $ nichika demo --json     # 機械読み取り向けJSON
 ```
 
@@ -48,6 +53,19 @@ subject.train(steps=1200, batch=16, lr=0.05, seed=43)
 
 profile = measure(subject, thetas=(0.05, 0.1, 0.2, 0.4), seed=44)
 print(classify(profile))
+```
+
+第2タスク(作用回帰)を測るには、回転qを固定して測定モードを切り替えます:
+
+```python
+from nichika import MLPSubject, measure, rotation_q
+from nichika import TASK2_ANGLES_RAD, TASK2_AXIS
+
+q = rotation_q(TASK2_ANGLES_RAD[1], TASK2_AXIS)
+subject = MLPSubject([8, 24, 24, 4], seed=42)
+subject.train(steps=1200, batch=16, lr=0.05, seed=43, task="action")
+
+profile = measure(subject, seed=44, mode="action", q=q)
 ```
 
 自作のネットワークを測るには、長さ8の入力を受け取り長さ4の単位四元数を返す呼び出し可能体を`measure()`に渡すだけです。
