@@ -4,24 +4,39 @@ import json
 import os
 import unittest
 
+from nichika import m1c, verdict
 from nichika.measure import DEFAULT_THETAS, TASK2_ANGLES_RAD, TASK2_AXIS
-from nichika import verdict
+from nichika.stats import B_DEFAULT, CI_LEVEL
 
 _FREEZE_PATH = os.path.join(os.path.dirname(__file__), "..", "FREEZE.md")
 
 
-def _load_block():
+def _load_blocks():
     with open(_FREEZE_PATH, encoding="utf-8") as fh:
         text = fh.read()
-    start = text.index("```json\n") + len("```json\n")
-    end = text.index("\n```", start)
-    return json.loads(text[start:end])
+    blocks = {}
+    pos = 0
+    while True:
+        start = text.find("```json\n", pos)
+        if start < 0:
+            break
+        start += len("```json\n")
+        end = text.index("\n```", start)
+        block = json.loads(text[start:end])
+        blocks[block["version"]] = block
+        pos = end
+    return blocks
 
 
 class TestFreeze(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.block = _load_block()
+        cls.blocks = _load_blocks()
+        cls.block = cls.blocks["m1c-2026-12-03"]
+        cls.stats_block = cls.blocks["m1c-stats-2026-12-03"]
+
+    def test_block_count(self):
+        self.assertEqual(len(self.blocks), 2)
 
     def test_version(self):
         self.assertEqual(self.block["version"], "m1c-2026-12-03")
@@ -60,6 +75,29 @@ class TestFreeze(unittest.TestCase):
             path = os.path.join(root, rel)
             actual = hashlib.sha256(open(path, "rb").read()).hexdigest()
             self.assertEqual(actual, expected, rel)
+
+    def test_stats_block_bootstrap_matches_code(self):
+        b = self.stats_block["bootstrap"]
+        self.assertEqual(b["B"], B_DEFAULT)
+        self.assertEqual(b["ci"], CI_LEVEL)
+        self.assertEqual(b["method"], "percentile")
+        self.assertEqual(b["levels"]["unit"], {"consistency": "gamma", "hom": "pair"})
+
+    def test_stats_block_runner_matches_code(self):
+        r = self.stats_block["m1c_runner"]
+        self.assertEqual(r["steps"], list(m1c.STEPS))
+        self.assertEqual(r["sizes"], m1c.SIZES)
+        self.assertEqual(r["batch"], m1c.BATCH)
+        self.assertEqual(r["lr"], m1c.LR)
+        self.assertEqual(r["task2_q"]["angles_rad"], list(TASK2_ANGLES_RAD))
+        self.assertEqual(r["task2_q"]["axis"], list(TASK2_AXIS))
+        s = r["seeds"]
+        self.assertEqual(m1c._seed_subject(1200), 100 + 1200)
+        self.assertEqual(s["subject"], "100+steps")
+        self.assertEqual(m1c._seed_measure("action", 1200, 2), 500 + 20 + 1200)
+        self.assertEqual(s["measure_task2"], "500+10*angle_index+steps")
+        self.assertEqual(m1c._seed_bootstrap("product", 6000), 600 + 6000)
+        self.assertEqual(s["bootstrap_task1"], "600+steps")
 
 
 if __name__ == "__main__":

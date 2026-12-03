@@ -58,6 +58,24 @@ class MeasuredTheta:
     cross_null_med: float
 
 
+@dataclass(frozen=True)
+class RawTheta:
+    """1つの掃引角における測定の生データ(統計器の入力)。
+
+    deltas[i]は攪動iの輸送列(xの順)、gh_deltas[p]はペアpの合成攪動
+    (gamma_{2p}・gamma_{2p+1})の輸送列(xの順)。分布測定と
+    ブートストラップはこの生データから計算する。
+    """
+
+    theta: float
+    xs: list
+    gammas: list
+    deltas: list
+    pairs: list
+    gh_deltas: list
+    measured: MeasuredTheta
+
+
 def _transport(f: Subject, g, xs: list[Sequence[float]], act_fn: Callable) -> list[tuple[float, float, float, float]]:
     return [qmul(tuple(f(act_fn(g, x))), qinv(tuple(f(x)))) for x in xs]
 
@@ -72,39 +90,55 @@ def _sample_xs(rng: random.Random, n_x: int, mode: str, q) -> list[list[float]]:
     raise ValueError(f"未知のモード: {mode}")
 
 
+def _measure_theta(f: Subject, xs, theta: float, gammas, act_fn: Callable) -> RawTheta:
+    """1つの掃引角の測定。4量(中央値)と生データを一度に返す。"""
+    n_g = len(gammas)
+    deltas = [_transport(f, g, xs, act_fn) for g in gammas]
+    centers = [qmean(ds) for ds in deltas]
+    nontrivs = [qdist(t, E) for t in centers]
+    consist = []
+    for i in range(n_g):
+        t = centers[i]
+        disp = statistics.median(qdist(d, t) for d in deltas[i])
+        consist.append(disp / (qdist(t, E) + EPS))
+    cross = []
+    for i in range(n_g):
+        other = (i + 7) % n_g if n_g > 1 else i
+        t2 = centers[other]
+        cross.append(statistics.median(qdist(d, t2) for d in deltas[i]) / (qdist(centers[i], E) + EPS))
+    pairs = [(i, i + 1) for i in range(0, n_g - 1, 2)]
+    gh_deltas = []
+    homs = []
+    for i, j in pairs:
+        gh = qmul(gammas[i], gammas[j])
+        ds = _transport(f, gh, xs, act_fn)
+        gh_deltas.append(ds)
+        t_gh = qmean(ds)
+        tg, th_ = centers[i], centers[j]
+        homs.append(qdist(t_gh, qmul(tg, th_)) / (qdist(tg, E) + qdist(th_, E) + EPS))
+    measured = MeasuredTheta(
+        theta=float(theta),
+        nontriv_med=round(statistics.median(nontrivs), 6),
+        consistency_med=round(statistics.median(consist), 6),
+        hom_med=round(statistics.median(homs), 6),
+        cross_null_med=round(statistics.median(cross), 6),
+    )
+    return RawTheta(
+        theta=float(theta),
+        xs=list(xs),
+        gammas=list(gammas),
+        deltas=deltas,
+        pairs=pairs,
+        gh_deltas=gh_deltas,
+        measured=measured,
+    )
+
+
 def _profile(f: Subject, xs, thetas: Sequence[float], n_g: int, rng: random.Random, act_fn: Callable) -> dict[float, MeasuredTheta]:
     out: dict[float, MeasuredTheta] = {}
     for theta in thetas:
         gammas = [perturb(rng, theta) for _ in range(n_g)]
-        deltas = {i: _transport(f, g, xs, act_fn) for i, g in enumerate(gammas)}
-        centers = {i: qmean(ds) for i, ds in deltas.items()}
-        nontrivs = [qdist(centers[i], E) for i in range(n_g)]
-        consist = []
-        for i in range(n_g):
-            t = centers[i]
-            disp = statistics.median(qdist(d, t) for d in deltas[i])
-            consist.append(disp / (qdist(t, E) + EPS))
-        keys = list(range(n_g))
-        cross = []
-        for i in keys:
-            other = keys[(i + 7) % n_g] if n_g > 1 else i
-            t2 = centers[other]
-            cross.append(statistics.median(qdist(d, t2) for d in deltas[i]) / (qdist(centers[i], E) + EPS))
-        homs = []
-        for i in range(0, n_g - 1, 2):
-            g, h = gammas[i], gammas[i + 1]
-            gh = qmul(g, h)
-            ds = _transport(f, gh, xs, act_fn)
-            t_gh = qmean(ds)
-            tg, th_ = centers[i], centers[i + 1]
-            homs.append(qdist(t_gh, qmul(tg, th_)) / (qdist(tg, E) + qdist(th_, E) + EPS))
-        out[float(theta)] = MeasuredTheta(
-            theta=float(theta),
-            nontriv_med=round(statistics.median(nontrivs), 6),
-            consistency_med=round(statistics.median(consist), 6),
-            hom_med=round(statistics.median(homs), 6),
-            cross_null_med=round(statistics.median(cross), 6),
-        )
+        out[float(theta)] = _measure_theta(f, xs, theta, gammas, act_fn).measured
     return out
 
 
@@ -126,6 +160,32 @@ def measure(
     xs = _sample_xs(rng, n_x, mode, q)
     act_fn = act if mode == "product" else act_vector
     return _profile(f, xs, thetas, n_g, rng, act_fn)
+
+
+def measure_full(
+    f: Subject,
+    *,
+    thetas: Sequence[float] = DEFAULT_THETAS,
+    n_x: int = 40,
+    n_g: int = 30,
+    seed: int = 0,
+    mode: str = "product",
+    q=None,
+) -> dict[float, RawTheta]:
+    """measure()と同じ乱数列で測定し、生データ(RawTheta)を返す。
+
+    統計器(分布測定・ブートストラップ)はこの生データを使う。
+    攪動の乱数列はmeasure()と同一(seed共通)なので、
+    measure()の4量と本関数が返す量は一致する。
+    """
+    rng = random.Random(seed)
+    xs = _sample_xs(rng, n_x, mode, q)
+    act_fn = act if mode == "product" else act_vector
+    out: dict[float, RawTheta] = {}
+    for theta in thetas:
+        gammas = [perturb(rng, theta) for _ in range(n_g)]
+        out[float(theta)] = _measure_theta(f, xs, theta, gammas, act_fn)
+    return out
 
 
 def measure_layers(

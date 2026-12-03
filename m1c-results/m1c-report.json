@@ -1,0 +1,796 @@
+{
+ "version": "m1c-2026-12-03",
+ "generated": "2026-12-03",
+ "conditions": [
+  {
+   "version": "m1c-2026-12-03",
+   "task": "product",
+   "steps": 1200,
+   "sizes": [
+    8,
+    24,
+    24,
+    4
+   ],
+   "batch": 16,
+   "lr": 0.05,
+   "mse": 0.208245,
+   "verdict": "NON_CLOSURE",
+   "per_theta": {
+    "0.05": {
+     "nontriv_med": 0.006701,
+     "consistency_med": 2.609822,
+     "hom_med": 0.019527,
+     "cross_null_med": 2.910133,
+     "cons_ci": [
+      1.529603,
+      3.599482
+     ],
+     "hom_ci": [
+      0.009229,
+      0.043183
+     ],
+     "dist_med": 4.5e-05
+    },
+    "0.1": {
+     "nontriv_med": 0.014773,
+     "consistency_med": 2.278946,
+     "hom_med": 0.022671,
+     "cross_null_med": 2.606287,
+     "cons_ci": [
+      1.544757,
+      3.102398
+     ],
+     "hom_ci": [
+      0.014708,
+      0.053533
+     ],
+     "dist_med": 0.000171
+    },
+    "0.2": {
+     "nontriv_med": 0.028372,
+     "consistency_med": 2.514202,
+     "hom_med": 0.060012,
+     "cross_null_med": 2.683699,
+     "cons_ci": [
+      1.583355,
+      3.412549
+     ],
+     "hom_ci": [
+      0.036516,
+      0.138236
+     ],
+     "dist_med": 0.000733
+    },
+    "0.4": {
+     "nontriv_med": 0.05767,
+     "consistency_med": 2.51876,
+     "hom_med": 0.098399,
+     "cross_null_med": 2.834862,
+     "cons_ci": [
+      1.61088,
+      3.454113
+     ],
+     "hom_ci": [
+      0.063291,
+      0.197746
+     ],
+     "dist_med": 0.002789
+    }
+   },
+   "layers": {
+    "近傍": {
+     "0.05": {
+      "theta": 0.05,
+      "nontriv_med": 0.009666,
+      "consistency_med": 1.817178,
+      "hom_med": 0.011304,
+      "cross_null_med": 2.265924
+     },
+     "0.1": {
+      "theta": 0.1,
+      "nontriv_med": 0.021418,
+      "consistency_med": 1.471493,
+      "hom_med": 0.018597,
+      "cross_null_med": 1.942607
+     },
+     "0.2": {
+      "theta": 0.2,
+      "nontriv_med": 0.040346,
+      "consistency_med": 1.714641,
+      "hom_med": 0.048584,
+      "cross_null_med": 2.035194
+     },
+     "0.4": {
+      "theta": 0.4,
+      "nontriv_med": 0.08183,
+      "consistency_med": 1.726301,
+      "hom_med": 0.077841,
+      "cross_null_med": 2.020322
+     }
+    },
+    "中間": {
+     "0.05": {
+      "theta": 0.05,
+      "nontriv_med": 0.00633,
+      "consistency_med": 2.402154,
+      "hom_med": 0.015558,
+      "cross_null_med": 2.847417
+     },
+     "0.1": {
+      "theta": 0.1,
+      "nontriv_med": 0.012972,
+      "consistency_med": 2.302641,
+      "hom_med": 0.027304,
+      "cross_null_med": 2.806056
+     },
+     "0.2": {
+      "theta": 0.2,
+      "nontriv_med": 0.024641,
+      "consistency_med": 2.464305,
+      "hom_med": 0.066633,
+      "cross_null_med": 2.919066
+     },
+     "0.4": {
+      "theta": 0.4,
+      "nontriv_med": 0.051552,
+      "consistency_med": 2.426775,
+      "hom_med": 0.111184,
+      "cross_null_med": 2.813799
+     }
+    },
+    "遠方": {
+     "0.05": {
+      "theta": 0.05,
+      "nontriv_med": 0.006055,
+      "consistency_med": 2.671721,
+      "hom_med": 0.011563,
+      "cross_null_med": 2.979803
+     },
+     "0.1": {
+      "theta": 0.1,
+      "nontriv_med": 0.012405,
+      "consistency_med": 2.801925,
+      "hom_med": 0.022827,
+      "cross_null_med": 3.166663
+     },
+     "0.2": {
+      "theta": 0.2,
+      "nontriv_med": 0.025289,
+      "consistency_med": 2.783658,
+      "hom_med": 0.044352,
+      "cross_null_med": 3.023003
+     },
+     "0.4": {
+      "theta": 0.4,
+      "nontriv_med": 0.04574,
+      "consistency_med": 2.982319,
+      "hom_med": 0.129575,
+      "cross_null_med": 3.148123
+     }
+    }
+   }
+  },
+  {
+   "version": "m1c-2026-12-03",
+   "task": "product",
+   "steps": 6000,
+   "sizes": [
+    8,
+    24,
+    24,
+    4
+   ],
+   "batch": 16,
+   "lr": 0.05,
+   "mse": 0.018861,
+   "verdict": "NON_CLOSURE",
+   "per_theta": {
+    "0.05": {
+     "nontriv_med": 0.024032,
+     "consistency_med": 0.367974,
+     "hom_med": 0.002707,
+     "cross_null_med": 1.260851,
+     "cons_ci": [
+      0.31719,
+      0.427476
+     ],
+     "hom_ci": [
+      0.001862,
+      0.005071
+     ],
+     "dist_med": 2.8e-05
+    },
+    "0.1": {
+     "nontriv_med": 0.048082,
+     "consistency_med": 0.381196,
+     "hom_med": 0.003567,
+     "cross_null_med": 1.521834,
+     "cons_ci": [
+      0.333342,
+      0.430388
+     ],
+     "hom_ci": [
+      0.002728,
+      0.007811
+     ],
+     "dist_med": 0.0001
+    },
+    "0.2": {
+     "nontriv_med": 0.096922,
+     "consistency_med": 0.387997,
+     "hom_med": 0.007786,
+     "cross_null_med": 1.815479,
+     "cons_ci": [
+      0.335182,
+      0.436804
+     ],
+     "hom_ci": [
+      0.006147,
+      0.015241
+     ],
+     "dist_med": 0.000428
+    },
+    "0.4": {
+     "nontriv_med": 0.189944,
+     "consistency_med": 0.379037,
+     "hom_med": 0.016204,
+     "cross_null_med": 1.336781,
+     "cons_ci": [
+      0.332818,
+      0.426232
+     ],
+     "hom_ci": [
+      0.012213,
+      0.028976
+     ],
+     "dist_med": 0.001623
+    }
+   },
+   "layers": {
+    "近傍": {
+     "0.05": {
+      "theta": 0.05,
+      "nontriv_med": 0.023928,
+      "consistency_med": 0.404655,
+      "hom_med": 0.00166,
+      "cross_null_med": 1.506559
+     },
+     "0.1": {
+      "theta": 0.1,
+      "nontriv_med": 0.047922,
+      "consistency_med": 0.402738,
+      "hom_med": 0.003356,
+      "cross_null_med": 1.641938
+     },
+     "0.2": {
+      "theta": 0.2,
+      "nontriv_med": 0.096005,
+      "consistency_med": 0.378312,
+      "hom_med": 0.006107,
+      "cross_null_med": 1.217115
+     },
+     "0.4": {
+      "theta": 0.4,
+      "nontriv_med": 0.187984,
+      "consistency_med": 0.398368,
+      "hom_med": 0.013595,
+      "cross_null_med": 1.502368
+     }
+    },
+    "中間": {
+     "0.05": {
+      "theta": 0.05,
+      "nontriv_med": 0.023846,
+      "consistency_med": 0.352135,
+      "hom_med": 0.001524,
+      "cross_null_med": 1.453992
+     },
+     "0.1": {
+      "theta": 0.1,
+      "nontriv_med": 0.047045,
+      "consistency_med": 0.344083,
+      "hom_med": 0.00266,
+      "cross_null_med": 1.662523
+     },
+     "0.2": {
+      "theta": 0.2,
+      "nontriv_med": 0.094939,
+      "consistency_med": 0.342958,
+      "hom_med": 0.007502,
+      "cross_null_med": 1.231666
+     },
+     "0.4": {
+      "theta": 0.4,
+      "nontriv_med": 0.188416,
+      "consistency_med": 0.345241,
+      "hom_med": 0.019861,
+      "cross_null_med": 1.498666
+     }
+    },
+    "遠方": {
+     "0.05": {
+      "theta": 0.05,
+      "nontriv_med": 0.024065,
+      "consistency_med": 0.360238,
+      "hom_med": 0.001431,
+      "cross_null_med": 1.489014
+     },
+     "0.1": {
+      "theta": 0.1,
+      "nontriv_med": 0.048078,
+      "consistency_med": 0.366276,
+      "hom_med": 0.002204,
+      "cross_null_med": 1.67718
+     },
+     "0.2": {
+      "theta": 0.2,
+      "nontriv_med": 0.095786,
+      "consistency_med": 0.35021,
+      "hom_med": 0.003058,
+      "cross_null_med": 1.245204
+     },
+     "0.4": {
+      "theta": 0.4,
+      "nontriv_med": 0.190972,
+      "consistency_med": 0.359923,
+      "hom_med": 0.010018,
+      "cross_null_med": 1.438816
+     }
+    }
+   }
+  },
+  {
+   "version": "m1c-2026-12-03",
+   "task": "action",
+   "steps": 1200,
+   "sizes": [
+    8,
+    24,
+    24,
+    4
+   ],
+   "batch": 16,
+   "lr": 0.05,
+   "mse": 0.205968,
+   "q_layers": {
+    "0.4": {
+     "axis": [
+      0.2,
+      0.5,
+      0.8
+     ],
+     "verdict": "NON_CLOSURE",
+     "per_theta": {
+      "0.05": {
+       "nontriv_med": 0.011833,
+       "consistency_med": 2.235821,
+       "hom_med": 0.0309,
+       "cross_null_med": 2.560222,
+       "cons_ci": [
+        1.452265,
+        2.904937
+       ],
+       "hom_ci": [
+        0.016074,
+        0.065934
+       ],
+       "dist_med": 0.000164
+      },
+      "0.1": {
+       "nontriv_med": 0.026235,
+       "consistency_med": 2.174056,
+       "hom_med": 0.072626,
+       "cross_null_med": 2.16584,
+       "cons_ci": [
+        1.231194,
+        2.721454
+       ],
+       "hom_ci": [
+        0.046619,
+        0.118755
+       ],
+       "dist_med": 0.000683
+      },
+      "0.2": {
+       "nontriv_med": 0.046962,
+       "consistency_med": 2.314129,
+       "hom_med": 0.13737,
+       "cross_null_med": 2.321062,
+       "cons_ci": [
+        1.458849,
+        2.942565
+       ],
+       "hom_ci": [
+        0.069212,
+        0.233484
+       ],
+       "dist_med": 0.002321
+      },
+      "0.4": {
+       "nontriv_med": 0.10635,
+       "consistency_med": 2.015941,
+       "hom_med": 0.212608,
+       "cross_null_med": 2.30206,
+       "cons_ci": [
+        1.088099,
+        2.829472
+       ],
+       "hom_ci": [
+        0.132048,
+        0.380629
+       ],
+       "dist_med": 0.017882
+      }
+     }
+    },
+    "1.4": {
+     "axis": [
+      0.2,
+      0.5,
+      0.8
+     ],
+     "verdict": "NON_CLOSURE",
+     "per_theta": {
+      "0.05": {
+       "nontriv_med": 0.027813,
+       "consistency_med": 1.409954,
+       "hom_med": 0.034339,
+       "cross_null_med": 1.636353,
+       "cons_ci": [
+        1.017664,
+        1.780627
+       ],
+       "hom_ci": [
+        0.01902,
+        0.063357
+       ],
+       "dist_med": 0.000313
+      },
+      "0.1": {
+       "nontriv_med": 0.050317,
+       "consistency_med": 1.585383,
+       "hom_med": 0.098855,
+       "cross_null_med": 1.709572,
+       "cons_ci": [
+        1.107678,
+        2.074212
+       ],
+       "hom_ci": [
+        0.045465,
+        0.164003
+       ],
+       "dist_med": 0.001443
+      },
+      "0.2": {
+       "nontriv_med": 0.098322,
+       "consistency_med": 1.477573,
+       "hom_med": 0.153263,
+       "cross_null_med": 1.92687,
+       "cons_ci": [
+        1.025272,
+        2.342205
+       ],
+       "hom_ci": [
+        0.085233,
+        0.257197
+       ],
+       "dist_med": 0.006543
+      },
+      "0.4": {
+       "nontriv_med": 0.160813,
+       "consistency_med": 1.707217,
+       "hom_med": 0.220036,
+       "cross_null_med": 1.923763,
+       "cons_ci": [
+        1.202665,
+        2.267975
+       ],
+       "hom_ci": [
+        0.148283,
+        0.345126
+       ],
+       "dist_med": 0.023689
+      }
+     }
+    },
+    "2.8": {
+     "axis": [
+      0.2,
+      0.5,
+      0.8
+     ],
+     "verdict": "NON_CLOSURE",
+     "per_theta": {
+      "0.05": {
+       "nontriv_med": 0.016651,
+       "consistency_med": 2.035063,
+       "hom_med": 0.020187,
+       "cross_null_med": 2.34215,
+       "cons_ci": [
+        1.242565,
+        2.742704
+       ],
+       "hom_ci": [
+        0.013644,
+        0.03675
+       ],
+       "dist_med": 0.000154
+      },
+      "0.1": {
+       "nontriv_med": 0.029887,
+       "consistency_med": 1.972494,
+       "hom_med": 0.037369,
+       "cross_null_med": 2.386392,
+       "cons_ci": [
+        1.239563,
+        2.81083
+       ],
+       "hom_ci": [
+        0.025901,
+        0.071838
+       ],
+       "dist_med": 0.000636
+      },
+      "0.2": {
+       "nontriv_med": 0.069002,
+       "consistency_med": 1.868207,
+       "hom_med": 0.051371,
+       "cross_null_med": 2.202731,
+       "cons_ci": [
+        1.199249,
+        2.611577
+       ],
+       "hom_ci": [
+        0.040105,
+        0.126688
+       ],
+       "dist_med": 0.002402
+      },
+      "0.4": {
+       "nontriv_med": 0.130973,
+       "consistency_med": 1.862962,
+       "hom_med": 0.157093,
+       "cross_null_med": 2.239449,
+       "cons_ci": [
+        1.210567,
+        2.501566
+       ],
+       "hom_ci": [
+        0.093921,
+        0.305571
+       ],
+       "dist_med": 0.012396
+      }
+     }
+    }
+   }
+  },
+  {
+   "version": "m1c-2026-12-03",
+   "task": "action",
+   "steps": 6000,
+   "sizes": [
+    8,
+    24,
+    24,
+    4
+   ],
+   "batch": 16,
+   "lr": 0.05,
+   "mse": 0.033534,
+   "q_layers": {
+    "0.4": {
+     "axis": [
+      0.2,
+      0.5,
+      0.8
+     ],
+     "verdict": "NON_CLOSURE",
+     "per_theta": {
+      "0.05": {
+       "nontriv_med": 0.027237,
+       "consistency_med": 1.13249,
+       "hom_med": 0.017619,
+       "cross_null_med": 1.567597,
+       "cons_ci": [
+        0.882716,
+        1.412787
+       ],
+       "hom_ci": [
+        0.013502,
+        0.034098
+       ],
+       "dist_med": 0.000166
+      },
+      "0.1": {
+       "nontriv_med": 0.044544,
+       "consistency_med": 1.440469,
+       "hom_med": 0.056651,
+       "cross_null_med": 1.902189,
+       "cons_ci": [
+        0.998269,
+        1.794199
+       ],
+       "hom_ci": [
+        0.033828,
+        0.086669
+       ],
+       "dist_med": 0.001017
+      },
+      "0.2": {
+       "nontriv_med": 0.114928,
+       "consistency_med": 1.087771,
+       "hom_med": 0.097852,
+       "cross_null_med": 1.565919,
+       "cons_ci": [
+        0.845355,
+        1.310858
+       ],
+       "hom_ci": [
+        0.066444,
+        0.154413
+       ],
+       "dist_med": 0.004089
+      },
+      "0.4": {
+       "nontriv_med": 0.245739,
+       "consistency_med": 1.189736,
+       "hom_med": 0.125621,
+       "cross_null_med": 1.761779,
+       "cons_ci": [
+        0.957374,
+        1.498602
+       ],
+       "hom_ci": [
+        0.100954,
+        0.265227
+       ],
+       "dist_med": 0.019599
+      }
+     }
+    },
+    "1.4": {
+     "axis": [
+      0.2,
+      0.5,
+      0.8
+     ],
+     "verdict": "NON_CLOSURE",
+     "per_theta": {
+      "0.05": {
+       "nontriv_med": 0.024698,
+       "consistency_med": 1.301086,
+       "hom_med": 0.018676,
+       "cross_null_med": 1.615429,
+       "cons_ci": [
+        1.077543,
+        1.561664
+       ],
+       "hom_ci": [
+        0.011216,
+        0.026949
+       ],
+       "dist_med": 0.000138
+      },
+      "0.1": {
+       "nontriv_med": 0.048445,
+       "consistency_med": 1.286594,
+       "hom_med": 0.028928,
+       "cross_null_med": 1.78136,
+       "cons_ci": [
+        0.948604,
+        1.564829
+       ],
+       "hom_ci": [
+        0.021098,
+        0.054202
+       ],
+       "dist_med": 0.000495
+      },
+      "0.2": {
+       "nontriv_med": 0.09126,
+       "consistency_med": 1.359168,
+       "hom_med": 0.088799,
+       "cross_null_med": 1.796769,
+       "cons_ci": [
+        1.080703,
+        1.625968
+       ],
+       "hom_ci": [
+        0.051564,
+        0.12498
+       ],
+       "dist_med": 0.003446
+      },
+      "0.4": {
+       "nontriv_med": 0.207249,
+       "consistency_med": 1.26875,
+       "hom_med": 0.16888,
+       "cross_null_med": 1.74524,
+       "cons_ci": [
+        0.964833,
+        1.546073
+       ],
+       "hom_ci": [
+        0.104137,
+        0.252628
+       ],
+       "dist_med": 0.014504
+      }
+     }
+    },
+    "2.8": {
+     "axis": [
+      0.2,
+      0.5,
+      0.8
+     ],
+     "verdict": "NON_CLOSURE",
+     "per_theta": {
+      "0.05": {
+       "nontriv_med": 0.033407,
+       "consistency_med": 1.089689,
+       "hom_med": 0.010886,
+       "cross_null_med": 1.594299,
+       "cons_ci": [
+        0.92023,
+        1.20569
+       ],
+       "hom_ci": [
+        0.007231,
+        0.01983
+       ],
+       "dist_med": 0.00014
+      },
+      "0.1": {
+       "nontriv_med": 0.064691,
+       "consistency_med": 1.124294,
+       "hom_med": 0.026802,
+       "cross_null_med": 1.672877,
+       "cons_ci": [
+        0.934266,
+        1.226454
+       ],
+       "hom_ci": [
+        0.018619,
+        0.041844
+       ],
+       "dist_med": 0.000551
+      },
+      "0.2": {
+       "nontriv_med": 0.124335,
+       "consistency_med": 1.04885,
+       "hom_med": 0.032141,
+       "cross_null_med": 1.786912,
+       "cons_ci": [
+        0.89829,
+        1.1927
+       ],
+       "hom_ci": [
+        0.025008,
+        0.061527
+       ],
+       "dist_med": 0.002444
+      },
+      "0.4": {
+       "nontriv_med": 0.264771,
+       "consistency_med": 1.007096,
+       "hom_med": 0.079495,
+       "cross_null_med": 1.760965,
+       "cons_ci": [
+        0.827413,
+        1.125302
+       ],
+       "hom_ci": [
+        0.061135,
+        0.132386
+       ],
+       "dist_med": 0.010785
+      }
+     }
+    }
+   }
+  }
+ ]
+}

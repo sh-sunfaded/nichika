@@ -4,10 +4,12 @@
 判定文言は2026-12-03に凍結した(FREEZE.md)。
 """
 
-__version__ = "0.2.0"
+__version__ = "0.3.0"
 
-from .measure import TASK2_ANGLES_RAD, TASK2_AXIS, MeasuredTheta, measure, measure_layers
+from .m1c import run_m1c
+from .measure import TASK2_ANGLES_RAD, TASK2_AXIS, MeasuredTheta, RawTheta, measure, measure_full, measure_layers
 from .quat import rotation_q
+from .stats import B_DEFAULT, bootstrap_ci, dist_med, energy_distance
 from .subjects import ConstantSubject, ExactActionSubject, ExactProductSubject, MLPSubject
 from .verdict import VERDICT_A, VERDICT_D, VERDICT_NON_CLOSURE, classify
 
@@ -16,6 +18,13 @@ __all__ = [
     "ExactActionSubject",
     "ExactProductSubject",
     "MeasuredTheta",
+    "RawTheta",
+    "B_DEFAULT",
+    "bootstrap_ci",
+    "dist_med",
+    "energy_distance",
+    "measure_full",
+    "run_m1c",
     "MLPSubject",
     "TASK2_ANGLES_RAD",
     "TASK2_AXIS",
