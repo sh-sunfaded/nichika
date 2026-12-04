@@ -4,7 +4,7 @@ import json
 import os
 import unittest
 
-from nichika import capacity, m1c, m1d, m1e, verdict
+from nichika import capacity, m1c, m1d, m1e, m1f, rungs, verdict
 from nichika.measure import DEFAULT_THETAS, TASK2_ANGLES_RAD, TASK2_AXIS
 from nichika.stats import B_DEFAULT, CI_LEVEL
 
@@ -36,9 +36,10 @@ class TestFreeze(unittest.TestCase):
         cls.stats_block = cls.blocks["m1c-stats-2026-12-03"]
         cls.m1d_block = cls.blocks["m1d-runner-2026-12-03"]
         cls.m1e_block = cls.blocks["m1e-runner-2026-12-04"]
+        cls.m1f_block = cls.blocks["m1f-runner-2026-12-04"]
 
     def test_block_count(self):
-        self.assertEqual(len(self.blocks), 4)
+        self.assertEqual(len(self.blocks), 5)
 
     def test_version(self):
         self.assertEqual(self.block["version"], "m1c-2026-12-03")
@@ -134,6 +135,39 @@ class TestFreeze(unittest.TestCase):
         self.assertEqual(b["measurement"]["seed"], m1e.SEED_OPT + 1)
         self.assertEqual(o["ratio_guard"], "NONTRIVIAL_RATIO_FLOOR (0.05)")
         self.assertEqual(b["stages"], ["identity", "linear16"])
+
+    def test_m1f_block_matches_code(self):
+        b = self.m1f_block
+        self.assertEqual(b["subject"]["steps"], m1f.STEPS)
+        self.assertEqual(b["subject"]["sizes"], m1f.SIZES)
+        self.assertEqual(b["training"]["batch"], m1f.BATCH)
+        self.assertEqual(b["training"]["lr"], m1f.LR)
+        self.assertEqual(b["task2"]["angle_index"], m1f.TASK2_ANGLE_INDEX)
+        self.assertEqual(b["curve_points"], list(m1f.CURVE_POINTS))
+        l16 = b["linear16"]
+        self.assertEqual(l16["iters"], m1f.LINEAR_ITERS)
+        self.assertEqual(l16["sigma"], m1f.LINEAR_SIGMA)
+        self.assertEqual(l16["opt_n_x"], m1f.LINEAR_OPT_N_X)
+        self.assertEqual(l16["opt_n_g"], m1f.LINEAR_OPT_N_G)
+        self.assertEqual(l16["seed"], m1f.LINEAR_SEED_OPT)
+        self.assertEqual(l16["measure_seed"], m1f.LINEAR_SEED_OPT + 1)
+        o = b["optimization"]
+        self.assertEqual(o["iters"], m1f.ITERS)
+        self.assertEqual(o["sigma"]["initial"], m1f.SIGMA)
+        self.assertEqual(o["sigma"]["floor"], capacity.SIGMA_FLOOR)
+        self.assertEqual(o["opt_n_x"], m1f.OPT_N_X)
+        self.assertEqual(o["opt_n_g"], m1f.OPT_N_G)
+        self.assertEqual(o["lambdas"], list(m1f.LAMBDAS))
+        self.assertEqual(o["seeds"]["opt_sample"], m1f.SEED_OPT)
+        self.assertEqual(b["measurement"]["seed"], m1f.SEED_MEASURE)
+        r = b["rungs"]
+        for name, params in rungs.PARAMS_BY_RUNG.items():
+            self.assertEqual(r[name]["params"], params)
+        self.assertEqual(r["affine20"]["form"], "normalize(A*u + b)")
+        self.assertEqual(r["hidden24"]["hidden_width"], 2)
+        self.assertEqual(r["hidden48"]["hidden_width"], 4)
+        self.assertEqual(r["hidden96"]["hidden_width"], 8)
+        self.assertEqual(b["preregistration"], m1f.PREREGISTRATION)
 
 
 if __name__ == "__main__":

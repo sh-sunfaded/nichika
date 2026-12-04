@@ -63,19 +63,20 @@ JSONブロックは tests/test_freeze.py が読み、SHA-256の再計算と定�
     "iters": 60
   },
   "analysis_files": {
-    "nichika/__init__.py": "9ba9167b08772e47676ec9141220f590015ca2380d9f8a6956d30cfc6e1d57b9",
+    "nichika/__init__.py": "3fdd69cec394581802fb2127b1c0ee4de5be1ef63409efad5b9b3950b2e7caf3",
     "nichika/__main__.py": "13a1a5b340cdcfc1902b62be90e508c7c71886000d5bf087e7854aadf09fb35e",
     "nichika/capacity.py": "dedf3889301d7e028cfa51eaaa0ba3e84d367854b54970e38091ea31bdae6268",
-    "nichika/cli.py": "f04622ef5a1d8a2c991dff030ac574ec6fb0fe127a3af2ff0a049ca56b628a6d",
+    "nichika/cli.py": "851932566ed1837b614ec4b634f9697fe437d88126e48a966a6c80cebad2333b",
     "nichika/m1c.py": "50cb4995c6c9936498098606ad02427a6516376ae24af5964caf8fa00eb27bbd",
     "nichika/m1d.py": "36c5d815b63ddc88a847fe2618667aceb1eb95f6979f4fcc29b5d827ff4a024e",
     "nichika/m1e.py": "483b1c470b7f0981f9f2445b8ed1bf11406e357cf64c2b95c4144da86f4a650e",
+    "nichika/m1f.py": "cd926dc8912be3eec7df7150d6c28225575b090c64e80c215ef47b56d84b772d",
     "nichika/measure.py": "e517314bacf7a4431a798fbc5b12eefe1544495d1ca23fea5868ce58d4fb4048",
     "nichika/quat.py": "68998807afb5254ada3f7388d24f40cde66bbe720c6b343ab826bfee2823706a",
+    "nichika/rungs.py": "e00f930577743e448e293c7deb588f360b5dd2ee44cc668dee61bd7cbfa25b96",
     "nichika/stats.py": "5acc0b9a19f982a124276e7ae3c4dd9d1c4e351ecc34aa4a3c357b22c6fd10ee",
-    "nichika/subjects.py": "c94c00f08f78d64867e60ae18defc5834e70e415f328ec111705520deab56bb3",
+    "nichika/subjects.py": "2b8a2ebe3eb2784bb5dc5f358925d32e7fa204dcf7a95e6058e61bb1d5113099",
     "nichika/verdict.py": "9e5a22202b6b55e5e07694ee12487a06e0eef59211262e87a50b9aaeb9f15317"
-
   }
 }
 ```
@@ -178,5 +179,75 @@ tests/test_freeze.py が定数のコード突合を行う。
   "measurement": {"seed": 9701, "paired": "identity and linear stages share one seed"},
   "stages": ["identity", "linear16"],
   "classification": {"B": "linear profile classified A", "else": "UNSEPARATED_LINEAR"}
+}
+```
+
+## 別凍結ブロック5(M1-f高段容量曲線ランナー)
+
+容量階梯の高段(2026-12-04実装・設計書1.22採決)。中間段=実アフィン写像
+(20パラメータ)、最上段=単隠れ四元数層(24/48/96パラメータ)。正則化は
+恒等減衰(スコアにlambda倍の恒等距離を加算)。16点はM1-e凍結プロトコル
+(ブロック4)の再現で取り、判定は凍結判定器(classify)を各段の検定標本
+プロファイルに直接適用する(判定式の追加なし)。tests/test_freeze.py が突合する。
+
+```json
+{
+  "version": "m1f-runner-2026-12-04",
+  "subject": {
+    "steps": 19200,
+    "sizes": [8, 24, 24, 4],
+    "note": "m1d最終チェックポイントと同一重み(subject=9000/train=9100の連続学習)"
+  },
+  "training": {"batch": 16, "lr": 0.05},
+  "task2": {"angle_index": 1, "angle_rad": 1.4},
+  "curve_points": ["linear16", "affine20", "hidden24", "hidden48", "hidden96"],
+  "rungs": {
+    "affine20": {"params": 20, "form": "normalize(A*u + b)"},
+    "hidden24": {"params": 24, "hidden_width": 2, "form": "normalize(sum_j v_j * phi(w_j * u + c_j))"},
+    "hidden48": {"params": 48, "hidden_width": 4},
+    "hidden96": {"params": 96, "hidden_width": 8},
+    "activation": "componentwise ReLU on all 4 components including the real part",
+    "identity_init": "ReLU pair: unit0=(w=E,c=0,v=E) and unit1=(w=-E,c=0,v=-E), other units zero"
+  },
+  "linear16": {
+    "iters": 1200,
+    "sigma": 0.15,
+    "opt_n_x": 10,
+    "opt_n_g": 10,
+    "seed": 9700,
+    "measure_seed": 9701,
+    "note": "M1-e凍結プロトコルの再現(ブロック4と同一設定)"
+  },
+  "optimization": {
+    "iters": 400,
+    "sigma": {"initial": 0.15, "anneal": "half per 100 iters", "floor": 0.01},
+    "opt_n_x": 40,
+    "opt_n_g": 30,
+    "lambdas": [0.0, 0.01, 0.1],
+    "regularization": "identity decay: score = max consistency over thetas + lambda * identity_distance",
+    "ratio_guard": "NONTRIVIAL_RATIO_FLOOR (0.05)",
+    "seeds": {"opt_sample": 9800, "proposal": "opt_sample+1 (shared across all (rung, lambda))"}
+  },
+  "measurement": {
+    "seed": 9802,
+    "paired": "identity, linear16-remeasure and all high stages share one seed"
+  },
+  "classification": {
+    "B": "some curve point classified A at any lambda",
+    "C": "no recovery at any curve point"
+  },
+  "preregistration": "高段の全掃引点で検定標本の回復なし=その被験体は分類(C)確定。合成回帰の境界被験体が(C)なら打ち切り基準の条件1の成立(1/3)まで登録。判定(B)の場合は1.11の予測登録へ(追加の採決は不要)。",
+  "preliminary_check": {
+    "detection_power": {
+      "subject": "same-family distortion of ExactProductSubject (seed=123, scale=0.1)",
+      "values": [0.1177, 0.0305],
+      "note": "affine20: [identity consistency, optimized consistency] at full frozen scale"
+    },
+    "lambda_constraint": {
+      "0.01": "unconstrained (penalty 0.186)",
+      "0.1": "constrained (penalty 0.041)",
+      "1.0": "fully pinned to identity (penalty 0.000)"
+    }
+  }
 }
 ```

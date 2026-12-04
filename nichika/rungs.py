@@ -1,0 +1,315 @@
+"""高段ゲージ族(M1-f・設計書1.22採決): 実アフィン段と単隠れ四元数層。
+
+容量階梯の高段(仕様会議第1回・2026-12-04採決):
+- 中間段=実アフィン写像 kappa(u) = normalize(A・u + b)(20パラメータ)。
+  乗法では書けない定数の引き寄せを最初に許す段で、線形段(16パラメータ)
+  との連続性が最も高い。
+- 最上段=単隠れ四元数層 kappa(u) = normalize(sum_j v_j (x) phi(w_j (x) u + c_j))
+  (隠れ幅h=2/4/8、24/48/96パラメータ)。容量曲線は16/20/24/48/96の5点。
+
+活性化phiは成分別ReLU(実部を含む全4成分に適用)。恒等初期化はReLU対で
+正確に恒等を表現する: unit0=(w=E, c=0, v=E)がReLU(u)、
+unit1=(w=-E, c=0, v=-E)が-ReLU(-u)を寄与し、和がuに一致する
+(ReLU(z)-ReLU(-z)=z)。残りのunitは零で初期化し、山登りで成長を許す。
+
+正則化(決定2・案gamma)=恒等減衰: スコアにlambda倍の
+「パラメータの恒等からの距離」を加算し、kappaを恒等近傍に留めて
+容量の効果と変形の効果を分離する。最適化標本は40x30(検定標本と同規模)。
+"""
+import math
+import random
+import statistics
+from dataclasses import dataclass
+from typing import Callable, Sequence
+
+from .capacity import SIGMA_FLOOR, SIGMA_HALFLIFE, _consistency_of, _nontriv_ratio
+from .measure import DEFAULT_THETAS, _sample_xs, act, act_vector, measure_full
+from .quat import E, normalize, perturb, qinv, qmul
+from .subjects import Subject
+from .verdict import NONTRIVIAL_RATIO_FLOOR, classify
+
+HIDDEN_WIDTHS = (2, 4, 8)
+RUNGS = ("affine20", "hidden24", "hidden48", "hidden96")
+PARAMS_BY_RUNG = {"affine20": 20, "hidden24": 24, "hidden48": 48, "hidden96": 96}
+
+
+def n_params(rung: str) -> int:
+    if rung not in PARAMS_BY_RUNG:
+        raise ValueError(f"未知の段: {rung}")
+    return PARAMS_BY_RUNG[rung]
+
+
+def _hidden_units(rung: str, params: Sequence[float]) -> list[tuple]:
+    """隠れunitの(w, c, v)三つ組の並び。"""
+    h = PARAMS_BY_RUNG[rung] // 12
+    if len(params) != 12 * h:
+        raise ValueError(f"段{rung}のパラメータ数が不正: {len(params)}")
+    return [
+        (tuple(params[12 * j : 12 * j + 4]), tuple(params[12 * j + 4 : 12 * j + 8]), tuple(params[12 * j + 8 : 12 * j + 12]))
+        for j in range(h)
+    ]
+
+
+def identity_params(rung: str) -> tuple[float, ...]:
+    """恒等ゲージの初期パラメータ。"""
+    if rung == "affine20":
+        A = tuple((1.0 if i == j else 0.0) for i in range(4) for j in range(4))
+        return A + (0.0, 0.0, 0.0, 0.0)
+    h = PARAMS_BY_RUNG[rung] // 12
+    units = [E + (0.0, 0.0, 0.0, 0.0) + E, (-1.0, 0.0, 0.0, 0.0) + (0.0,) * 4 + (-1.0, 0.0, 0.0, 0.0)]
+    units += [(0.0,) * 12] * (h - 2)
+    return tuple(c for u in units for c in u)
+
+
+def identity_distance(rung: str, params: Sequence[float]) -> float:
+    """パラメータの恒等からのユークリッド距離(恒等減衰の罰項)。"""
+    pid = identity_params(rung)
+    return math.sqrt(sum((p - q) * (p - q) for p, q in zip(params, pid)))
+
+
+def make_kappa(rung: str, params: Sequence[float]) -> Callable:
+    """パラメータからゲージ写像kappa(単位四元数->単位四元数)を作る。"""
+    if rung == "affine20":
+        if len(params) != 20:
+            raise ValueError(f"段affine20のパラメータ数が不正: {len(params)}")
+        rows = [tuple(params[4 * i : 4 * (i + 1)]) for i in range(4)]
+        b = tuple(params[16:20])
+
+        def kappa(u):
+            return normalize(
+                (
+                    rows[0][0] * u[0] + rows[0][1] * u[1] + rows[0][2] * u[2] + rows[0][3] * u[3] + b[0],
+                    rows[1][0] * u[0] + rows[1][1] * u[1] + rows[1][2] * u[2] + rows[1][3] * u[3] + b[1],
+                    rows[2][0] * u[0] + rows[2][1] * u[1] + rows[2][2] * u[2] + rows[2][3] * u[3] + b[2],
+                    rows[3][0] * u[0] + rows[3][1] * u[1] + rows[3][2] * u[2] + rows[3][3] * u[3] + b[3],
+                )
+            )
+
+        return kappa
+
+    units = _hidden_units(rung, params)
+
+    def kappa(u):
+        s0 = s1 = s2 = s3 = 0.0
+        for w, c, v in units:
+            t = qmul(w, u)
+            r0 = t[0] + c[0]
+            r1 = t[1] + c[1]
+            r2 = t[2] + c[2]
+            r3 = t[3] + c[3]
+            if r0 < 0.0:
+                r0 = 0.0
+            if r1 < 0.0:
+                r1 = 0.0
+            if r2 < 0.0:
+                r2 = 0.0
+            if r3 < 0.0:
+                r3 = 0.0
+            r = qmul(v, (r0, r1, r2, r3))
+            s0 += r[0]
+            s1 += r[1]
+            s2 += r[2]
+            s3 += r[3]
+        return normalize((s0, s1, s2, s3))
+
+    return kappa
+
+
+@dataclass(frozen=True)
+class HighOpt:
+    """1つの(段, lambda)の焼きなまし結果。"""
+
+    rung: str
+    lam: float
+    params: tuple
+    iters: int
+    accepts: int
+    opt_score: float
+    opt_cons_max: float
+    opt_ratio_min: float
+    penalty: float
+
+
+def build_opt_cache(
+    f: Subject,
+    *,
+    thetas=DEFAULT_THETAS,
+    opt_n_x: int = 40,
+    opt_n_g: int = 30,
+    seed: int = 0,
+    mode: str = "product",
+    q=None,
+) -> dict:
+    """最適化標本の被験体出力を先回りで全て計算して保存する。
+
+    ゲージkappaはfの出力に後から掛かるだけなので、f(g・x)とf(x)は
+    kappaのパラメータによらず不変。score評価のたびにMLPを再評価する
+    必要をなくす(M1-fは標本が40x30でM1-eの12倍重いため)。
+    戻り値: {theta: [攪動ごとの[(f(g・x), f(x)), ...]}。
+    """
+    rng = random.Random(seed)
+    act_fn = act if mode == "product" else act_vector
+    xs = _sample_xs(rng, opt_n_x, mode, q)
+    cache = {}
+    for t in thetas:
+        gammas = [perturb(rng, t) for _ in range(opt_n_g)]
+        cache[float(t)] = [
+            [(tuple(f(act_fn(g, x))), tuple(f(x))) for x in xs] for g in gammas
+        ]
+    return cache
+
+
+def _score_parts(kappa, cache, thetas) -> tuple[float, float]:
+    """全掃引角の一貫性の最大値と較正比の最小値(収縮ガードの材料)。"""
+    cons_max = 0.0
+    ratio_min = math.inf
+    for t in thetas:
+        cons_vals, ratio_vals = [], []
+        for pairs in cache[t]:
+            deltas = [qmul(kappa(p[0]), qinv(kappa(p[1]))) for p in pairs]
+            cons_vals.append(_consistency_of(deltas))
+            ratio_vals.append(_nontriv_ratio(deltas, t))
+        cons_max = max(cons_max, statistics.median(cons_vals))
+        ratio_min = min(ratio_min, statistics.median(ratio_vals))
+    return cons_max, ratio_min
+
+
+def high_optimize(
+    f: Subject,
+    *,
+    rung: str,
+    lam: float = 0.0,
+    thetas=DEFAULT_THETAS,
+    opt_n_x: int = 40,
+    opt_n_g: int = 30,
+    iters: int = 400,
+    sigma: float = 0.15,
+    seed: int = 0,
+    mode: str = "product",
+    q=None,
+    cache=None,
+) -> HighOpt:
+    """1つの(段, lambda)の焼きなまし。スコア=一貫性の最大値+lambda x 恒等距離。
+
+    提案乱数列はseed+1(標本はseed)。較正比ガードはM1-eと同じ:
+    任何掃引角で較正比が下限(NONTRIVIAL_RATIO_FLOOR)を割る提案は
+    無限大として棄却する(収縮型の偽回復の排除)。
+    """
+    if cache is None:
+        cache = build_opt_cache(
+            f, thetas=thetas, opt_n_x=opt_n_x, opt_n_g=opt_n_g, seed=seed, mode=mode, q=q
+        )
+    else:
+        thetas = sorted(cache.keys())
+    rng = random.Random(seed + 1)
+    pid = identity_params(rung)
+    thetas = [float(t) for t in thetas]
+
+    def score(params) -> tuple[float, float, float]:
+        kappa = make_kappa(rung, params)
+        cons_max, ratio_min = _score_parts(kappa, cache, thetas)
+        if ratio_min < NONTRIVIAL_RATIO_FLOOR:
+            return math.inf, cons_max, ratio_min
+        pen = identity_distance(rung, params)
+        return cons_max + lam * pen, cons_max, ratio_min
+
+    params = pid
+    best, best_cons, best_ratio = score(params)
+    accepts = 0
+    for i in range(iters):
+        step = max(SIGMA_FLOOR, sigma * (0.5 ** (i / SIGMA_HALFLIFE)))
+        cand = tuple(c + rng.gauss(0.0, step) for c in params)
+        try:
+            s, cons, ratio = score(cand)
+        except ValueError:
+            continue
+        if s < best:
+            params, best, best_cons, best_ratio = cand, s, cons, ratio
+            accepts += 1
+    return HighOpt(
+        rung=rung,
+        lam=lam,
+        params=params,
+        iters=iters,
+        accepts=accepts,
+        opt_score=round(best, 6),
+        opt_cons_max=round(best_cons, 6),
+        opt_ratio_min=round(best_ratio, 6),
+        penalty=round(identity_distance(rung, params), 6),
+    )
+
+
+@dataclass(frozen=True)
+class HighStage:
+    """1つの(段, lambda)の検定標本での対応測定。"""
+
+    rung: str
+    lam: float
+    opt: HighOpt
+    profile: dict
+    verdict: str
+
+
+@dataclass(frozen=True)
+class HighCurve:
+    """高段の全(段, lambda)と恒等段の対応測定(測定乱数列は全段で共通)。"""
+
+    identity_profile: dict
+    stages: tuple
+    iters: int
+    sigma: float
+    measure_seed: int
+
+
+def high_curve(
+    f: Subject,
+    *,
+    rungs=RUNGS,
+    lambdas=(0.0, 0.01, 0.1),
+    thetas=DEFAULT_THETAS,
+    opt_n_x: int = 40,
+    opt_n_g: int = 30,
+    n_x: int = 40,
+    n_g: int = 30,
+    iters: int = 400,
+    sigma: float = 0.15,
+    seed: int = 0,
+    mode: str = "product",
+    q=None,
+) -> HighCurve:
+    """全(段, lambda)を最適化し、恒等段と各段を同一測定乱数列で測る。
+
+    最適化標本はseed、提案乱数列はseed+1(全(段, lambda)で同一列=
+    共通乱数によるlambda間の比較)、検定測定はseed+2(恒等段と全段で共通)。
+    """
+    thetas = [float(t) for t in thetas]
+    cache = build_opt_cache(
+        f, thetas=thetas, opt_n_x=opt_n_x, opt_n_g=opt_n_g, seed=seed, mode=mode, q=q
+    )
+    measure_seed = seed + 2
+    stages = []
+    for rung in rungs:
+        for lam in lambdas:
+            opt = high_optimize(
+                f, rung=rung, lam=lam, thetas=thetas, iters=iters, sigma=sigma,
+                seed=seed, mode=mode, q=q, cache=cache,
+            )
+            kappa = make_kappa(rung, opt.params)
+
+            def kappa_subject(x, _kappa=kappa):
+                return _kappa(tuple(f(x)))
+
+            raws = measure_full(
+                kappa_subject, thetas=thetas, n_x=n_x, n_g=n_g, seed=measure_seed, mode=mode, q=q
+            )
+            profile = {t: r.measured for t, r in raws.items()}
+            stages.append(HighStage(rung=rung, lam=float(lam), opt=opt, profile=profile, verdict=classify(profile)))
+    raws_id = measure_full(f, thetas=thetas, n_x=n_x, n_g=n_g, seed=measure_seed, mode=mode, q=q)
+    identity_profile = {t: r.measured for t, r in raws_id.items()}
+    return HighCurve(
+        identity_profile=identity_profile,
+        stages=tuple(stages),
+        iters=iters,
+        sigma=sigma,
+        measure_seed=measure_seed,
+    )
