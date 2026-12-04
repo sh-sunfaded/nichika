@@ -63,17 +63,19 @@ JSONブロックは tests/test_freeze.py が読み、SHA-256の再計算と定�
     "iters": 60
   },
   "analysis_files": {
-    "nichika/__init__.py": "172ae339faefc718980f6edd757641649a7ad15e6587c3cda38ca34721526584",
+    "nichika/__init__.py": "9ba9167b08772e47676ec9141220f590015ca2380d9f8a6956d30cfc6e1d57b9",
     "nichika/__main__.py": "13a1a5b340cdcfc1902b62be90e508c7c71886000d5bf087e7854aadf09fb35e",
-    "nichika/capacity.py": "d4b86a5940b1bd5c0b5b546f388d27bd418125a89cb771dfa06c81aed7df21c0",
-    "nichika/cli.py": "a778a9f8b6752d9f4e6d2d02685430ab7d26c7426fb0e54905a5aca236cce827",
+    "nichika/capacity.py": "dedf3889301d7e028cfa51eaaa0ba3e84d367854b54970e38091ea31bdae6268",
+    "nichika/cli.py": "f04622ef5a1d8a2c991dff030ac574ec6fb0fe127a3af2ff0a049ca56b628a6d",
     "nichika/m1c.py": "50cb4995c6c9936498098606ad02427a6516376ae24af5964caf8fa00eb27bbd",
     "nichika/m1d.py": "36c5d815b63ddc88a847fe2618667aceb1eb95f6979f4fcc29b5d827ff4a024e",
+    "nichika/m1e.py": "483b1c470b7f0981f9f2445b8ed1bf11406e357cf64c2b95c4144da86f4a650e",
     "nichika/measure.py": "e517314bacf7a4431a798fbc5b12eefe1544495d1ca23fea5868ce58d4fb4048",
     "nichika/quat.py": "68998807afb5254ada3f7388d24f40cde66bbe720c6b343ab826bfee2823706a",
     "nichika/stats.py": "5acc0b9a19f982a124276e7ae3c4dd9d1c4e351ecc34aa4a3c357b22c6fd10ee",
     "nichika/subjects.py": "c94c00f08f78d64867e60ae18defc5834e70e415f328ec111705520deab56bb3",
     "nichika/verdict.py": "9e5a22202b6b55e5e07694ee12487a06e0eef59211262e87a50b9aaeb9f15317"
+
   }
 }
 ```
@@ -145,5 +147,36 @@ tests/test_freeze.py が定数のコード突合を行う。
     "bootstrap_task1": 9500,
     "bootstrap_task2": 9600
   }
+}
+```
+
+## 別凍結ブロック4(M1-e容量曲線ランナー)
+
+(B)(C)分離の容量曲線(2026-12-04実装)。被験体はM1-dドリフト曲線の
+最終チェックポイント(19200ステップ)と同一重み(同じ乱数種で再構築した
+連続学習)。判定は凍結判定器(classify)を線形段のプロファイルに直接適用し、
+判定式は1つも追加しない。tests/test_freeze.py が突合する。
+
+```json
+{
+  "version": "m1e-runner-2026-12-04",
+  "subject": {
+    "steps": 19200,
+    "sizes": [8, 24, 24, 4],
+    "note": "m1d最終チェックポイントと同一重み(subject=9000/train=9100の連続学習)"
+  },
+  "training": {"batch": 16, "lr": 0.05},
+  "optimization": {
+    "iters": 1200,
+    "sigma": {"initial": 0.15, "anneal": "half per 100 iters", "floor": 0.01},
+    "opt_n_x": 10,
+    "opt_n_g": 10,
+    "score": "max consistency over thetas",
+    "ratio_guard": "NONTRIVIAL_RATIO_FLOOR (0.05)",
+    "seed": 9700
+  },
+  "measurement": {"seed": 9701, "paired": "identity and linear stages share one seed"},
+  "stages": ["identity", "linear16"],
+  "classification": {"B": "linear profile classified A", "else": "UNSEPARATED_LINEAR"}
 }
 ```

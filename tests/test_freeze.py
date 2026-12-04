@@ -4,7 +4,7 @@ import json
 import os
 import unittest
 
-from nichika import m1c, m1d, verdict
+from nichika import capacity, m1c, m1d, m1e, verdict
 from nichika.measure import DEFAULT_THETAS, TASK2_ANGLES_RAD, TASK2_AXIS
 from nichika.stats import B_DEFAULT, CI_LEVEL
 
@@ -35,9 +35,10 @@ class TestFreeze(unittest.TestCase):
         cls.block = cls.blocks["m1c-2026-12-03"]
         cls.stats_block = cls.blocks["m1c-stats-2026-12-03"]
         cls.m1d_block = cls.blocks["m1d-runner-2026-12-03"]
+        cls.m1e_block = cls.blocks["m1e-runner-2026-12-04"]
 
     def test_block_count(self):
-        self.assertEqual(len(self.blocks), 3)
+        self.assertEqual(len(self.blocks), 4)
 
     def test_version(self):
         self.assertEqual(self.block["version"], "m1c-2026-12-03")
@@ -115,6 +116,24 @@ class TestFreeze(unittest.TestCase):
         self.assertEqual(s["bootstrap_task1"], m1d.SEED_BOOTSTRAP_TASK1)
         self.assertEqual(s["bootstrap_task2"], m1d.SEED_BOOTSTRAP_TASK2)
         self.assertEqual(b["task2"]["angle_index"], m1d.TASK2_ANGLE_INDEX)
+
+    def test_m1e_block_matches_code(self):
+        b = self.m1e_block
+        self.assertEqual(b["subject"]["steps"], m1e.STEPS)
+        self.assertEqual(b["subject"]["sizes"], m1e.SIZES)
+        self.assertEqual(b["training"]["batch"], m1e.BATCH)
+        self.assertEqual(b["training"]["lr"], m1e.LR)
+        o = b["optimization"]
+        self.assertEqual(o["iters"], m1e.ITERS)
+        self.assertEqual(o["sigma"]["initial"], m1e.SIGMA)
+        self.assertEqual(o["sigma"]["floor"], capacity.SIGMA_FLOOR)
+        self.assertEqual(o["sigma"]["anneal"], "half per 100 iters")
+        self.assertEqual(o["opt_n_x"], m1e.OPT_N_X)
+        self.assertEqual(o["opt_n_g"], m1e.OPT_N_G)
+        self.assertEqual(o["seed"], m1e.SEED_OPT)
+        self.assertEqual(b["measurement"]["seed"], m1e.SEED_OPT + 1)
+        self.assertEqual(o["ratio_guard"], "NONTRIVIAL_RATIO_FLOOR (0.05)")
+        self.assertEqual(b["stages"], ["identity", "linear16"])
 
 
 if __name__ == "__main__":

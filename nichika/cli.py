@@ -6,6 +6,7 @@ import sys
 from .capacity import capacity_probe
 from .m1c import run_m1c
 from .m1d import run_m1d
+from .m1e import run_m1e
 from .measure import DEFAULT_THETAS, TASK2_ANGLES_RAD, TASK2_AXIS, measure
 from .quat import rotation_q
 from .stats import B_DEFAULT
@@ -95,16 +96,17 @@ def run_demo(steps=1200, batch=16, lr=0.05, seed=42, thetas=DEFAULT_THETAS, json
 
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="nichika", description="学習済みネットの閉包測定器")
-    parser.add_argument("command", choices=["demo", "m1c", "m1d"], help="demo: 実演 / m1c: 本測定(1条件) / m1d: ドリフト曲線")
+    parser.add_argument("command", choices=["demo", "m1c", "m1d", "m1e"], help="demo: 実演 / m1c: 本測定(1条件) / m1d: ドリフト曲線 / m1e: 容量曲線")
     parser.add_argument("--steps", type=int, default=1200, help="本被験体の学習ステップ数(m1c)")
     parser.add_argument("--seed", type=int, default=42, help="乱数種(demo)")
     parser.add_argument("--json", action="store_true", help="JSON出力(demo)")
-    parser.add_argument("--task", choices=["product", "action"], default="product", help="m1c/m1d: 標準タスク")
-    parser.add_argument("--n-x", type=int, default=40, help="m1c/m1d: 入力サンプル数")
-    parser.add_argument("--n-g", type=int, default=30, help="m1c/m1d: 攪動数")
+    parser.add_argument("--task", choices=["product", "action"], default="product", help="m1c/m1d/m1e: 標準タスク")
+    parser.add_argument("--n-x", type=int, default=40, help="m1c/m1d/m1e: 入力サンプル数")
+    parser.add_argument("--n-g", type=int, default=30, help="m1c/m1d/m1e: 攪動数")
     parser.add_argument("--B", type=int, default=B_DEFAULT, help="m1c/m1d: ブートストラップ反復数")
-    parser.add_argument("--thetas", type=str, default=None, help="m1c/m1d: 掃引角のカンマ区切り(既定は凍結値)")
+    parser.add_argument("--thetas", type=str, default=None, help="m1c/m1d/m1e: 掃引角のカンマ区切り(既定は凍結値)")
     parser.add_argument("--schedule", type=str, default=None, help="m1d: チェックポイントのカンマ区切り(既定は凍結値)")
+    parser.add_argument("--opt-iters", type=int, default=1200, help="m1e: ゲージ山登りの反復数")
     args = parser.parse_args(argv)
     thetas = tuple(float(t) for t in args.thetas.split(",")) if args.thetas else DEFAULT_THETAS
     if args.command == "m1c":
@@ -117,6 +119,17 @@ def main(argv=None):
         if schedule is not None:
             kwargs["schedule"] = schedule
         report = run_m1d(args.task, **kwargs)
+        print(json.dumps(report, ensure_ascii=False, indent=1))
+        return 0
+    if args.command == "m1e":
+        report = run_m1e(
+            args.task,
+            steps=19200,
+            thetas=thetas,
+            n_x=args.n_x,
+            n_g=args.n_g,
+            iters=args.opt_iters,
+        )
         print(json.dumps(report, ensure_ascii=False, indent=1))
         return 0
     return run_demo(steps=args.steps, seed=args.seed, json_output=args.json)
