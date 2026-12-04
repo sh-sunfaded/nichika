@@ -10,6 +10,7 @@
     python3 scripts/drive_m1g.py status
     python3 scripts/drive_m1g.py run --point current --task product
     python3 scripts/drive_m1g.py run --all            # 未完了部品を順に実行
+    python3 scripts/drive_m1g.py run --all --jobs 8   # 未完了部品を8並列で実行
     python3 scripts/drive_m1g.py assemble
     python3 scripts/drive_m1g.py run --point current --task product --smoke   # 縮小プロトコルの配管確認
 
@@ -20,6 +21,7 @@
 import argparse
 import json
 import os
+import subprocess
 import sys
 import time
 
@@ -27,7 +29,8 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
 from nichika import m1g
 
-RESULTS_DIR = os.path.normpath(os.path.join(os.path.dirname(__file__), "..", "m1g-results"))
+ROOT = os.path.normpath(os.path.join(os.path.dirname(__file__), ".."))
+RESULTS_DIR = os.path.join(ROOT, "m1g-results")
 PARTS_DIR = os.path.join(RESULTS_DIR, "parts")
 TASKS = ("product", "action")
 
@@ -67,6 +70,67 @@ def run_part(point_key: str, task: str, *, smoke: bool = False, force: bool = Fa
     return f"部品 {point_key}/{task} 完了 ({report['elapsed_seconds']}秒): {path} classification={report['classification']}"
 
 
+def _part_command(point_key: str, task: str, *, smoke: bool, force: bool) -> list:
+    """部品1つを走らせる独立プロセスのコマンド(このスクリプト自身の単独実行)。"""
+    cmd = [sys.executable, os.path.abspath(__file__), "run", "--point", point_key, "--task", task]
+    if smoke:
+        cmd.append("--smoke")
+    if force:
+        cmd.append("--force")
+    return cmd
+
+
+def run_pending(parts, *, jobs: int = 1, smoke: bool = False, force: bool = False) -> int:
+    """未完了部品を全て実行する。戻り値は失敗した部品の数。
+
+    (jobs)が1なら現状どおり順に実行する。(jobs)が2以上なら部品ごとに独立
+    プロセスを立てて並列に走らせる(各部品は凍結乱数列で完全決定論なので
+    並列で順序依存は無い)。部品の失敗は他部品に波及させず、最後に(status)で
+    報告する。組立は(assemble)が行う(失敗した部品があれば組立は止まる)。
+    """
+    if jobs <= 1:
+        for point_key, task in parts:
+            print(run_part(point_key, task, smoke=smoke, force=force), flush=True)
+        return 0
+    queue = list(parts)
+    running = []
+    failed = []
+    while queue or running:
+        while queue and len(running) < jobs:
+            point_key, task = queue.pop(0)
+            proc = subprocess.Popen(
+                _part_command(point_key, task, smoke=smoke, force=force),
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+                text=True,
+                cwd=ROOT,
+            )
+            running.append((proc, point_key, task))
+            print(f"部品 {point_key}/{task} 開始(並列 {len(running)}/{jobs})", flush=True)
+        finished = False
+        for entry in list(running):
+            proc, point_key, task = entry
+            if proc.poll() is None:
+                continue
+            out, err = proc.communicate()
+            running.remove(entry)
+            finished = True
+            sys.stdout.write(out)
+            sys.stdout.flush()
+            if proc.returncode != 0:
+                failed.append((point_key, task))
+                print(
+                    f"部品 {point_key}/{task} 失敗(終了コード {proc.returncode}): {(err or '').strip()}",
+                    flush=True,
+                )
+        if not finished:
+            time.sleep(0.5)
+    print_status()
+    if failed:
+        print("失敗した部品: " + ", ".join(f"{p}/{t}" for p, t in failed), flush=True)
+    return len(failed)
+
+
 def assemble() -> str:
     os.makedirs(RESULTS_DIR, exist_ok=True)
     reports_by_task = {task: [] for task in TASKS}
@@ -93,6 +157,16 @@ def assemble() -> str:
     return f"組立完了: {out} (scope={tasks[0]['scope']} / {tasks[1]['scope']})"
 
 
+def print_status() -> None:
+    """部品と組立の状態を表示する((status)コマンドと並列実行の末尾が使う)。"""
+    print("部品の状態(凍結プロトコルは FREEZE.md ブロック6):")
+    for task in TASKS:
+        for point in m1g.GRID:
+            done = os.path.exists(part_path(point["key"], task))
+            print(f"  {point['key']:>8} / {task:<7} : {'完了' if done else '未'}")
+    print("  assemble:", "済み" if os.path.exists(os.path.join(RESULTS_DIR, "m1g-report.json")) else "未")
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description="M1-g本測定ドライバ(凍結プロトコル)")
     parser.add_argument("command", choices=["status", "run", "assemble"])
@@ -101,21 +175,17 @@ def main(argv=None) -> int:
     parser.add_argument("--task", choices=TASKS, help="run: 標準タスク")
     parser.add_argument("--smoke", action="store_true", help="run: 縮小プロトコルで配管確認(組立には使えない)")
     parser.add_argument("--force", action="store_true", help="run: 結果ファイルがあっても再実行")
+    parser.add_argument("--jobs", type=int, default=1, help="run --all: 部品を並列に走らせるプロセス数(既定1)")
     args = parser.parse_args(argv)
+    if args.jobs < 1:
+        parser.error("--jobs は1以上を指定してください")
 
     if args.command == "status":
-        print("部品の状態(凍結プロトコルは FREEZE.md ブロック6):")
-        for task in TASKS:
-            for point in m1g.GRID:
-                done = os.path.exists(part_path(point["key"], task))
-                print(f"  {point['key']:>8} / {task:<7} : {'完了' if done else '未'}")
-        print("  assemble:", "済み" if os.path.exists(os.path.join(RESULTS_DIR, "m1g-report.json")) else "未")
+        print_status()
         return 0
     if args.command == "run":
         if args.all:
-            for point_key, task in pending_parts():
-                print(run_part(point_key, task, smoke=args.smoke, force=args.force), flush=True)
-            return 0
+            return 1 if run_pending(pending_parts(), jobs=args.jobs, smoke=args.smoke, force=args.force) else 0
         if not args.point or not args.task:
             parser.error("run には --point と --task が要ります(または --all)")
         print(run_part(args.point, args.task, smoke=args.smoke, force=args.force))

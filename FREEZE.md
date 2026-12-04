@@ -74,7 +74,7 @@ JSONブロックは tests/test_freeze.py が読み、SHA-256の再計算と定�
     "nichika/m1g.py": "4d7fa3c4e20b15b27da46de4ee1872e87996ae5a789c910bf6bbdc9a6f615968",
     "nichika/measure.py": "e517314bacf7a4431a798fbc5b12eefe1544495d1ca23fea5868ce58d4fb4048",
     "nichika/quat.py": "68998807afb5254ada3f7388d24f40cde66bbe720c6b343ab826bfee2823706a",
-    "nichika/rungs.py": "1dba68699976f544f416a745686c17bf72ab0f58ef9c678c7022f5c1f68ca842",
+    "nichika/rungs.py": "7c47d75e598fa34f24b3b14372689ce57c47ba15731603111ff9f8b902defe6e",
     "nichika/stats.py": "5acc0b9a19f982a124276e7ae3c4dd9d1c4e351ecc34aa4a3c357b22c6fd10ee",
     "nichika/subjects.py": "2b8a2ebe3eb2784bb5dc5f358925d32e7fa204dcf7a95e6058e61bb1d5113099",
     "nichika/verdict.py": "9e5a22202b6b55e5e07694ee12487a06e0eef59211262e87a50b9aaeb9f15317"

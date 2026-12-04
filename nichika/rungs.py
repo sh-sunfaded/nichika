@@ -206,8 +206,16 @@ def build_opt_cache(
     return cache
 
 
-def _score_parts(kappa, cache, thetas) -> tuple[float, float]:
-    """全掃引角の一貫性の最大値と較正比の最小値(収縮ガードの材料)。"""
+def _score_parts(kappa, cache, thetas, *, bound=None, best=None) -> tuple[float, float, bool]:
+    """全掃引角の一貫性の最大値と較正比の最小値(収縮ガードの材料)。
+
+    (best)を渡すと早期棄却((案A))が働く。掃引角を1件処理するごとに
+    (1) 暫定の(ratio_min)が下限((NONTRIVIAL_RATIO_FLOOR))未満なら残りを打ち切り、
+    (2) 暫定の(cons_max + bound)が(best)以上なら残りを打ち切る((bound)は提案で
+    確定する(lambda)倍の恒等距離)。暫定の(ratio_min)は単調非増加、(cons_max)は
+    単調非減少なので、打ち切ってもガード判定と受理判定は変わらない。
+    戻り値の3番目は打ち切りが起きたかどうか((best)が(None)なら常に(False))。
+    """
     cons_max = 0.0
     ratio_min = math.inf
     for t in thetas:
@@ -218,7 +226,29 @@ def _score_parts(kappa, cache, thetas) -> tuple[float, float]:
             ratio_vals.append(_nontriv_ratio(deltas, t))
         cons_max = max(cons_max, statistics.median(cons_vals))
         ratio_min = min(ratio_min, statistics.median(ratio_vals))
-    return cons_max, ratio_min
+        if best is not None:
+            if ratio_min < NONTRIVIAL_RATIO_FLOOR:
+                return cons_max, ratio_min, True
+            if cons_max + bound >= best:
+                return cons_max, ratio_min, True
+    return cons_max, ratio_min, False
+
+
+def score_params(rung: str, params, cache, thetas, lam: float, *, best=None) -> tuple[float, float, float, bool]:
+    """1提案のスコア(一貫性の最大値+lambda x 恒等距離)と内訳を返す。
+
+    (best)を渡すと早期棄却((案A))で残りの掃引角を打ち切る(駆動ループ用)。
+    渡さない((None))ときは全掃引角を計算した完全評価を返す(照合の対象)。
+    打ち切った提案のスコアは(inf)、戻り値の4番目が打ち切り。
+    較正比が下限を割る提案は完全評価でも(inf)として棄却する(収縮型の偽回復の排除)。
+    """
+    kappa = make_kappa(rung, params)
+    pen = identity_distance(rung, params)
+    bound = lam * pen
+    cons_max, ratio_min, aborted = _score_parts(kappa, cache, thetas, bound=bound, best=best)
+    if aborted or ratio_min < NONTRIVIAL_RATIO_FLOOR:
+        return math.inf, cons_max, ratio_min, aborted
+    return cons_max + bound, cons_max, ratio_min, False
 
 
 def high_optimize(
@@ -235,12 +265,20 @@ def high_optimize(
     mode: str = "product",
     q=None,
     cache=None,
+    early_reject: bool = True,
+    abort_log: list | None = None,
 ) -> HighOpt:
     """1つの(段, lambda)の焼きなまし。スコア=一貫性の最大値+lambda x 恒等距離。
 
     提案乱数列はseed+1(標本はseed)。較正比ガードはM1-eと同じ:
     任何掃引角で較正比が下限(NONTRIVIAL_RATIO_FLOOR)を割る提案は
     無限大として棄却する(収縮型の偽回復の排除)。
+
+    (early_reject)は早期棄却((案A))の入口で、駆動ループが(best)を渡すか
+    どうかだけを切り替える((案A)は決定不変なので結果は変わらない)。
+    (False)は全掃引角を計算した完全評価(縮小プロトコルで決定不変を実証する
+    証明テストの対照側)。(abort_log)は打ち切り回数の観測用で、打ち切った
+    反復番号を1件ずつ積む(検査専用、意味論には関与しない)。
     """
     if cache is None:
         cache = build_opt_cache(
@@ -252,13 +290,10 @@ def high_optimize(
     pid = identity_params(rung)
     thetas = [float(t) for t in thetas]
 
-    def score(params) -> tuple[float, float, float]:
-        kappa = make_kappa(rung, params)
-        cons_max, ratio_min = _score_parts(kappa, cache, thetas)
-        if ratio_min < NONTRIVIAL_RATIO_FLOOR:
-            return math.inf, cons_max, ratio_min
-        pen = identity_distance(rung, params)
-        return cons_max + lam * pen, cons_max, ratio_min
+    def score(params, best=None) -> tuple[float, float, float]:
+        """(best)を渡さなければ全掃引角を計算した完全な3値((nichika)の照合対象)。"""
+        s, cons, ratio, _ = score_params(rung, params, cache, thetas, lam, best=best)
+        return s, cons, ratio
 
     params = pid
     best, best_cons, best_ratio = score(params)
@@ -267,8 +302,14 @@ def high_optimize(
         step = max(SIGMA_FLOOR, sigma * (0.5 ** (i / SIGMA_HALFLIFE)))
         cand = tuple(c + rng.gauss(0.0, step) for c in params)
         try:
-            s, cons, ratio = score(cand)
+            s, cons, ratio, aborted = score_params(
+                rung, cand, cache, thetas, lam, best=best if early_reject else None
+            )
         except ValueError:
+            continue
+        if aborted:
+            if abort_log is not None:
+                abort_log.append(i)
             continue
         if s < best:
             params, best, best_cons, best_ratio = cand, s, cons, ratio
