@@ -1,4 +1,4 @@
-"""コマンドライン入口。demo で両タスクの実演、m1c で本測定(1条件)を走らせる。"""
+"""コマンドライン入口。demo で両タスクの実演、m1c〜m1g で各本測定を走らせる。"""
 import argparse
 import json
 import sys
@@ -9,6 +9,8 @@ from .m1d import run_m1d
 from .m1e import run_m1e
 from .m1f import ITERS as M1F_ITERS
 from .m1f import run_m1f
+from .m1g import GRID as M1G_GRID
+from .m1g import run_m1g_point
 from .measure import DEFAULT_THETAS, TASK2_ANGLES_RAD, TASK2_AXIS, measure
 from .quat import rotation_q
 from .stats import B_DEFAULT
@@ -97,11 +99,12 @@ def run_demo(steps=1200, batch=16, lr=0.05, seed=42, thetas=DEFAULT_THETAS, json
 
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="nichika", description="学習済みネットの閉包測定器")
-    parser.add_argument("command", choices=["demo", "m1c", "m1d", "m1e", "m1f"], help="demo: 実演 / m1c: 本測定(1条件) / m1d: ドリフト曲線 / m1e: 容量曲線 / m1f: 高段容量曲線")
+    parser.add_argument("command", choices=["demo", "m1c", "m1d", "m1e", "m1f", "m1g"], help="demo: 実演 / m1c: 本測定(1条件) / m1d: ドリフト曲線 / m1e: 容量曲線 / m1f: 高段容量曲線 / m1g: 漸近容量曲線(格子点指定)")
     parser.add_argument("--steps", type=int, default=1200, help="本被験体の学習ステップ数(m1c)")
     parser.add_argument("--seed", type=int, default=42, help="乱数種(demo)")
     parser.add_argument("--json", action="store_true", help="JSON出力(demo)")
-    parser.add_argument("--task", choices=["product", "action"], default="product", help="m1c/m1d/m1e/m1f: 標準タスク")
+    parser.add_argument("--task", choices=["product", "action"], default="product", help="m1c/m1d/m1e/m1f/m1g: 標準タスク")
+    parser.add_argument("--point", choices=[p["key"] for p in M1G_GRID], default=None, help="m1g: 格子点(凍結4点格子)")
     parser.add_argument("--n-x", type=int, default=40, help="m1c/m1d/m1e/m1f: 入力サンプル数")
     parser.add_argument("--n-g", type=int, default=30, help="m1c/m1d/m1e/m1f: 攪動数")
     parser.add_argument("--B", type=int, default=B_DEFAULT, help="m1c/m1d: ブートストラップ反復数")
@@ -142,6 +145,13 @@ def main(argv=None):
             n_g=args.n_g,
             iters=args.opt_iters if args.opt_iters is not None else M1F_ITERS,
         )
+        print(json.dumps(report, ensure_ascii=False, indent=1))
+        return 0
+    if args.command == "m1g":
+        if args.point is None:
+            parser.error("m1g には --point が要ります(格子点は FREEZE.md ブロック6)")
+        point = next(p for p in M1G_GRID if p["key"] == args.point)
+        report = run_m1g_point(point, args.task, steps=19200, thetas=thetas, n_x=args.n_x, n_g=args.n_g)
         print(json.dumps(report, ensure_ascii=False, indent=1))
         return 0
     return run_demo(steps=args.steps, seed=args.seed, json_output=args.json)

@@ -66,14 +66,15 @@ JSONブロックは tests/test_freeze.py が読み、SHA-256の再計算と定�
     "nichika/__init__.py": "3fdd69cec394581802fb2127b1c0ee4de5be1ef63409efad5b9b3950b2e7caf3",
     "nichika/__main__.py": "13a1a5b340cdcfc1902b62be90e508c7c71886000d5bf087e7854aadf09fb35e",
     "nichika/capacity.py": "dedf3889301d7e028cfa51eaaa0ba3e84d367854b54970e38091ea31bdae6268",
-    "nichika/cli.py": "851932566ed1837b614ec4b634f9697fe437d88126e48a966a6c80cebad2333b",
+    "nichika/cli.py": "80424c9b9fa9f046807d3c7b70a2588c853642c84469694d5e48be2f892a2075",
     "nichika/m1c.py": "50cb4995c6c9936498098606ad02427a6516376ae24af5964caf8fa00eb27bbd",
     "nichika/m1d.py": "36c5d815b63ddc88a847fe2618667aceb1eb95f6979f4fcc29b5d827ff4a024e",
     "nichika/m1e.py": "483b1c470b7f0981f9f2445b8ed1bf11406e357cf64c2b95c4144da86f4a650e",
     "nichika/m1f.py": "cd926dc8912be3eec7df7150d6c28225575b090c64e80c215ef47b56d84b772d",
+    "nichika/m1g.py": "92b542e9523ca93ddc1ba5a4664fff31314663d4df01cef1d8c2ca2cd7c3a6b3",
     "nichika/measure.py": "e517314bacf7a4431a798fbc5b12eefe1544495d1ca23fea5868ce58d4fb4048",
     "nichika/quat.py": "68998807afb5254ada3f7388d24f40cde66bbe720c6b343ab826bfee2823706a",
-    "nichika/rungs.py": "e00f930577743e448e293c7deb588f360b5dd2ee44cc668dee61bd7cbfa25b96",
+    "nichika/rungs.py": "6ceebccc551dde54b36afe38244e22a1cb3d6fdbc1886ecd5f05475146a02275",
     "nichika/stats.py": "5acc0b9a19f982a124276e7ae3c4dd9d1c4e351ecc34aa4a3c357b22c6fd10ee",
     "nichika/subjects.py": "2b8a2ebe3eb2784bb5dc5f358925d32e7fa204dcf7a95e6058e61bb1d5113099",
     "nichika/verdict.py": "9e5a22202b6b55e5e07694ee12487a06e0eef59211262e87a50b9aaeb9f15317"
@@ -247,6 +248,90 @@ tests/test_freeze.py が定数のコード突合を行う。
       "0.01": "unconstrained (penalty 0.186)",
       "0.1": "constrained (penalty 0.041)",
       "1.0": "fully pinned to identity (penalty 0.000)"
+    }
+  }
+}
+```
+
+
+## 別凍結ブロック6(M1-g漸近容量曲線ランナー)
+
+容量の漸近形(2026-12-04実装・設計書1.24採決・仕様会議第2回)。被験体は
+4点格子(現行・深さx2・幅x2・両x2)、仮説族は漸近段4段(幅延長2段・
+2層隠れ2段)を加えた容量曲線9点。学習は決定6(訂正採決)どおり全格子点
+19200ステップで統一。測定方式は(M1-f)の方法を踏襲(凍結判定器の直接適用・
+較正比ガード・(λ)掃引・恒等減衰・最適化標本40x30・全段共通の測定乱数列)。
+本測定は部品分割(scripts/drive_m1g.py)で走らせ、tests/test_freeze.py が突合する。
+
+```json
+{
+  "version": "m1g-runner-2026-12-04",
+  "grid": [
+    {"key": "current", "label": "現行(隠れ2層・幅24)", "sizes": [8, 24, 24, 4], "seeds": {"subject": 9000, "train": 9100}, "note": "(M1-f)実績と同一の被験体を再測定で再現"},
+    {"key": "depth2x", "label": "深さx2(隠れ4層・幅24)", "sizes": [8, 24, 24, 24, 24, 4], "seeds": {"subject": 9010, "train": 9110}},
+    {"key": "width2x", "label": "幅x2(隠れ2層・幅48)", "sizes": [8, 48, 48, 4], "seeds": {"subject": 9020, "train": 9120}},
+    {"key": "both2x", "label": "両x2(隠れ4層・幅48)", "sizes": [8, 48, 48, 48, 48, 4], "seeds": {"subject": 9030, "train": 9130}}
+  ],
+  "training": {"steps": 19200, "batch": 16, "lr": 0.05, "note": "決定6(訂正採決): 全格子点で19200ステップに統一"},
+  "task2": {"angle_index": 1, "angle_rad": 1.4},
+  "curve_points": ["linear16", "affine20", "hidden24", "hidden48", "hidden96", "hidden192", "hidden384", "hidden96x2", "hidden192x2"],
+  "rungs": {
+    "hidden192": {"params": 192, "hidden_width": 16, "layers": 1},
+    "hidden384": {"params": 384, "hidden_width": 32, "layers": 1},
+    "hidden96x2": {"params": 96, "hidden_width": 4, "layers": 2, "note": "1層48パラメータx2層、各層が(ReLU)対で正確に恒等"},
+    "hidden192x2": {"params": 192, "hidden_width": 8, "layers": 2, "note": "1層96パラメータx2層、各層が(ReLU)対で正確に恒等"},
+    "form": "normalize(apply layers right-to-left: each layer = normalize(sum_j v_j * phi(w_j * u + c_j)))",
+    "activation": "componentwise ReLU on all 4 components including the real part"
+  },
+  "iters_by_rung": {
+    "affine20": 400, "hidden24": 400, "hidden48": 400, "hidden96": 400,
+    "hidden192": 800, "hidden384": 800, "hidden96x2": 800, "hidden192x2": 800
+  },
+  "iters_note": "旧段は(M1-f)と同一の400を厳守。漸近段は予備実測(800反復で受理を確認)で凍結",
+  "linear16": {
+    "iters": 1200,
+    "sigma": 0.15,
+    "opt_n_x": 10,
+    "opt_n_g": 10,
+    "seed": 9700,
+    "measure_seed": 9701,
+    "note": "M1-e凍結プロトコルの再現(ブロック4と同一設定)"
+  },
+  "optimization": {
+    "sigma": {"initial": 0.15, "anneal": "half per 100 iters", "floor": 0.01},
+    "opt_n_x": 40,
+    "opt_n_g": 30,
+    "lambdas": [0.0, 0.01, 0.1],
+    "regularization": "identity decay: score = max consistency over thetas + lambda * identity_distance",
+    "ratio_guard": "NONTRIVIAL_RATIO_FLOOR (0.05)",
+    "seeds": {"opt_sample": 9800, "proposal": "opt_sample+1 (shared across all (rung, lambda))"}
+  },
+  "measurement": {
+    "seed": 9802,
+    "paired": "identity, linear16-remeasure and all stages share one seed"
+  },
+  "classification": {
+    "per_point_B": "some curve point classified A at any lambda",
+    "per_point_C": "no recovery at any curve point",
+    "scope_extended": "全格子点で回復なし=(C)の範囲画定を漸近域まで完了",
+    "scope_proposition": "回復点が出た場合は漸近命題(劣線形か)の評価へ切替"
+  },
+  "preregistration": "全掃引点で検定標本の回復なし=その格子点では(C)の範囲が漸近域まで拡大したことを登録。全格子点で回復なし=(C)の範囲画定を漸近域まで完了として登録。回復点が出た場合はその格子点は(B)扱いとし、漸近命題(回復容量の被験体規模対スケーリング、劣線形か)の評価へ切り替える。1.11の定量供給予測の登録への接続は(M1-g)の結果を見てから。",
+  "preliminary_check": {
+    "detection_power": {
+      "subject": "same-family distortion of ExactProductSubject (seed=123, scale=0.1)",
+      "identity_cons_max": 0.125046,
+      "per_rung": {
+        "hidden192": {"opt_cons_max": 0.06775, "accepts": 23, "recovered": true},
+        "hidden384": {"opt_cons_max": 0.066451, "accepts": 24, "recovered": true},
+        "hidden96x2": {"opt_cons_max": 0.083079, "accepts": 9, "recovered": true},
+        "hidden192x2": {"opt_cons_max": 0.086685, "accepts": 12, "recovered": true}
+      },
+      "iters": 800,
+      "note": "全漸近段で恒等0.125046から回復=true、受理も陽性(2026-12-04再実測で同一値を確認)"
+    },
+    "lambda_constraint": {
+      "1.0": "fully pinned to identity (penalty 0.000, accepts 0, hidden192で確認)"
     }
   }
 }

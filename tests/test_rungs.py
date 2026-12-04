@@ -5,6 +5,8 @@ import unittest
 from nichika.quat import normalize
 from nichika.rungs import (
     HIDDEN_WIDTHS,
+    M1G_HIDDEN_WIDTHS,
+    M1G_RUNGS,
     PARAMS_BY_RUNG,
     RUNGS,
     build_opt_cache,
@@ -38,7 +40,7 @@ def _distorted_subject(seed=123, scale=0.1):
 
 class TestParamsAndIdentity(unittest.TestCase):
     def test_param_counts(self):
-        self.assertEqual(PARAMS_BY_RUNG, {"affine20": 20, "hidden24": 24, "hidden48": 48, "hidden96": 96})
+        self.assertEqual({r: PARAMS_BY_RUNG[r] for r in RUNGS}, {"affine20": 20, "hidden24": 24, "hidden48": 48, "hidden96": 96})
         self.assertEqual(HIDDEN_WIDTHS, (2, 4, 8))
         for rung, params in PARAMS_BY_RUNG.items():
             self.assertEqual(n_params(rung), params)
@@ -148,5 +150,73 @@ class TestOptimization(unittest.TestCase):
         self.assertEqual(cache, again)
 
 
+class TestM1gRungs(unittest.TestCase):
+    """M1-gの漸近段(仕様会議第2回・決定3): 幅延長2段と2層隠れ2段。"""
+
+    def test_m1g_param_counts(self):
+        self.assertEqual(
+            {r: PARAMS_BY_RUNG[r] for r in M1G_RUNGS},
+            {"hidden192": 192, "hidden384": 384, "hidden96x2": 96, "hidden192x2": 192},
+        )
+        self.assertEqual(M1G_HIDDEN_WIDTHS, (16, 32))
+        for rung in M1G_RUNGS:
+            self.assertEqual(n_params(rung), PARAMS_BY_RUNG[rung])
+            self.assertEqual(len(identity_params(rung)), PARAMS_BY_RUNG[rung])
+
+    def test_wide_identity_kappa_is_identity(self):
+        for rung in ("hidden192", "hidden384"):
+            kappa = make_kappa(rung, identity_params(rung))
+            for u in _SAMPLE_US:
+                v = normalize(u)
+                self.assertAlmostEqual(sum((a - b) ** 2 for a, b in zip(kappa(v), v)), 0.0, delta=1e-10)
+
+    def test_two_layer_identity_kappa_is_identity(self):
+        """各層が(ReLU)対で正確に恒等なら、2層の合成も正確に恒等。"""
+        for rung in ("hidden96x2", "hidden192x2"):
+            kappa = make_kappa(rung, identity_params(rung))
+            for u in _SAMPLE_US:
+                v = normalize(u)
+                self.assertAlmostEqual(sum((a - b) ** 2 for a, b in zip(kappa(v), v)), 0.0, delta=1e-9)
+
+    def test_two_layer_second_layer_relu_alone(self):
+        """第1層を恒等のまま、第2層の(ReLU)対の片側だけ残すと成分別(ReLU)が見える。"""
+        pid = identity_params("hidden96x2")
+        h = 4
+        layer1, layer2 = pid[: 12 * h], pid[12 * h :]
+        unit1_zeroed = layer2[:12] + (0.0,) * (12 * (h - 1))
+        params = layer1 + unit1_zeroed
+        kappa = make_kappa("hidden96x2", params)
+        self.assertEqual(kappa((-0.5, 0.3, -0.2, 0.1)), normalize((0.0, 0.3, 0.0, 0.1)))
+
+    def test_m1g_identity_distance(self):
+        for rung in M1G_RUNGS:
+            self.assertEqual(identity_distance(rung, identity_params(rung)), 0.0)
+        shifted = identity_params("hidden96x2")[: 12 * 4 - 1] + (1.0,)
+        self.assertAlmostEqual(identity_distance("hidden96x2", shifted), 1.0, delta=1e-12)
+
+    def test_m1g_wrong_param_count_raises(self):
+        with self.assertRaises(ValueError):
+            make_kappa("hidden192", (0.0,) * 191)
+        with self.assertRaises(ValueError):
+            make_kappa("hidden384", (0.0,) * 385)
+        with self.assertRaises(ValueError):
+            make_kappa("hidden96x2", (0.0,) * 95)
+        with self.assertRaises(ValueError):
+            make_kappa("hidden192x2", (0.0,) * 193)
+
+    def test_detection_power_wide_and_two_layer(self):
+        """漸近段も同族歪みの回復に使える(高段の検出力の延伸)。"""
+        subject = _distorted_subject()
+        for rung in ("hidden384", "hidden192x2"):
+            base = high_optimize(
+                subject, rung=rung, lam=0.0, opt_n_x=8, opt_n_g=6, iters=0, sigma=0.15, seed=7
+            )
+            recovered = high_optimize(
+                subject, rung=rung, lam=0.0, opt_n_x=8, opt_n_g=6, iters=400, sigma=0.15, seed=7
+            )
+            self.assertLess(recovered.opt_cons_max, base.opt_cons_max)
+
+
 if __name__ == "__main__":
+    unittest.main()
     unittest.main()

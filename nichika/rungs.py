@@ -30,7 +30,19 @@ from .verdict import NONTRIVIAL_RATIO_FLOOR, classify
 
 HIDDEN_WIDTHS = (2, 4, 8)
 RUNGS = ("affine20", "hidden24", "hidden48", "hidden96")
-PARAMS_BY_RUNG = {"affine20": 20, "hidden24": 24, "hidden48": 48, "hidden96": 96}
+# M1-gの漸近段(仕様会議第2回・決定3): 幅延長(h=16/32)と2層隠れ(h=4/8の2層)。
+M1G_HIDDEN_WIDTHS = (16, 32)
+M1G_RUNGS = ("hidden192", "hidden384", "hidden96x2", "hidden192x2")
+PARAMS_BY_RUNG = {
+    "affine20": 20,
+    "hidden24": 24,
+    "hidden48": 48,
+    "hidden96": 96,
+    "hidden192": 192,
+    "hidden384": 384,
+    "hidden96x2": 96,
+    "hidden192x2": 192,
+}
 
 
 def n_params(rung: str) -> int:
@@ -39,9 +51,16 @@ def n_params(rung: str) -> int:
     return PARAMS_BY_RUNG[rung]
 
 
+def _layer_width(rung: str) -> int:
+    """1層あたりの隠れ幅。2層段(x2付き)は総パラメータの半分を1層が持つ。"""
+    total = PARAMS_BY_RUNG[rung]
+    h = total // 12 if not rung.endswith("x2") else total // 24
+    return h
+
+
 def _hidden_units(rung: str, params: Sequence[float]) -> list[tuple]:
     """隠れunitの(w, c, v)三つ組の並び。"""
-    h = PARAMS_BY_RUNG[rung] // 12
+    h = _layer_width(rung)
     if len(params) != 12 * h:
         raise ValueError(f"段{rung}のパラメータ数が不正: {len(params)}")
     return [
@@ -50,15 +69,25 @@ def _hidden_units(rung: str, params: Sequence[float]) -> list[tuple]:
     ]
 
 
+def _identity_layer_units(h: int) -> list[tuple]:
+    """1層分の恒等初期化: (ReLU)対2unitと残りの零unit。"""
+    units = [E + (0.0, 0.0, 0.0, 0.0) + E, (-1.0, 0.0, 0.0, 0.0) + (0.0,) * 4 + (-1.0, 0.0, 0.0, 0.0)]
+    units += [(0.0,) * 12] * (h - 2)
+    return units
+
+
 def identity_params(rung: str) -> tuple[float, ...]:
-    """恒等ゲージの初期パラメータ。"""
+    """恒等ゲージの初期パラメータ。2層段は各層が(ReLU)対で正確に恒等。"""
     if rung == "affine20":
         A = tuple((1.0 if i == j else 0.0) for i in range(4) for j in range(4))
         return A + (0.0, 0.0, 0.0, 0.0)
-    h = PARAMS_BY_RUNG[rung] // 12
-    units = [E + (0.0, 0.0, 0.0, 0.0) + E, (-1.0, 0.0, 0.0, 0.0) + (0.0,) * 4 + (-1.0, 0.0, 0.0, 0.0)]
-    units += [(0.0,) * 12] * (h - 2)
-    return tuple(c for u in units for c in u)
+    h = _layer_width(rung)
+    n_layers = 2 if rung.endswith("x2") else 1
+    out = []
+    for _ in range(n_layers):
+        for u in _identity_layer_units(h):
+            out.extend(u)
+    return tuple(out)
 
 
 def identity_distance(rung: str, params: Sequence[float]) -> float:
@@ -87,9 +116,15 @@ def make_kappa(rung: str, params: Sequence[float]) -> Callable:
 
         return kappa
 
-    units = _hidden_units(rung, params)
+    layers: list[list[tuple]] = []
+    if rung.endswith("x2"):
+        h = _layer_width(rung)
+        layers.append(_hidden_units(rung, tuple(params[: 12 * h])))
+        layers.append(_hidden_units(rung, tuple(params[12 * h :])))
+    else:
+        layers.append(_hidden_units(rung, params))
 
-    def kappa(u):
+    def _apply_layer(units, u):
         s0 = s1 = s2 = s3 = 0.0
         for w, c, v in units:
             t = qmul(w, u)
@@ -111,6 +146,18 @@ def make_kappa(rung: str, params: Sequence[float]) -> Callable:
             s2 += r[2]
             s3 += r[3]
         return normalize((s0, s1, s2, s3))
+
+    if len(layers) == 1:
+        units0 = layers[0]
+
+        def kappa(u):
+            return _apply_layer(units0, u)
+
+    else:
+        units1, units2 = layers[0], layers[1]
+
+        def kappa(u):
+            return _apply_layer(units2, _apply_layer(units1, u))
 
     return kappa
 
@@ -272,6 +319,7 @@ def high_curve(
     n_x: int = 40,
     n_g: int = 30,
     iters: int = 400,
+    iters_by_rung: dict | None = None,
     sigma: float = 0.15,
     seed: int = 0,
     mode: str = "product",
@@ -289,9 +337,10 @@ def high_curve(
     measure_seed = seed + 2
     stages = []
     for rung in rungs:
+        rung_iters = iters if iters_by_rung is None else iters_by_rung[rung]
         for lam in lambdas:
             opt = high_optimize(
-                f, rung=rung, lam=lam, thetas=thetas, iters=iters, sigma=sigma,
+                f, rung=rung, lam=lam, thetas=thetas, iters=rung_iters, sigma=sigma,
                 seed=seed, mode=mode, q=q, cache=cache,
             )
             kappa = make_kappa(rung, opt.params)
