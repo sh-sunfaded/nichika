@@ -69,7 +69,7 @@ class TestParamsAndIdentity(unittest.TestCase):
         self.assertEqual(kappa((0.0, 1.0, 0.0, 0.0)), normalize((0.5, 1.0, 0.0, 0.0)))
 
     def test_hidden_relu_pair_contributes_exact_identity(self):
-        """ReLU対の片側だけなら成分別ReLUとして振る舞う(ReLU(z)-ReLU(-z)=zの確認)。"""
+        """ReLU対の片側だけなら成分別(ReLU)として振る舞う(ReLU(z)-ReLU(-z)=zの確認)。"""
         base = identity_params("hidden24")
         unit1_zeroed = base[:12] + (0.0,) * 12
         kappa = make_kappa("hidden24", unit1_zeroed)

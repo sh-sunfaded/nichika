@@ -7,12 +7,12 @@
 - 最上段=単隠れ四元数層 kappa(u) = normalize(sum_j v_j (x) phi(w_j (x) u + c_j))
   (隠れ幅h=2/4/8、24/48/96パラメータ)。容量曲線は16/20/24/48/96の5点。
 
-活性化phiは成分別ReLU(実部を含む全4成分に適用)。恒等初期化はReLU対で
+活性化(phi)は成分別(ReLU)(実部を含む全4成分に適用)。恒等初期化は(ReLU)対で
 正確に恒等を表現する: unit0=(w=E, c=0, v=E)がReLU(u)、
 unit1=(w=-E, c=0, v=-E)が-ReLU(-u)を寄与し、和がuに一致する
-(ReLU(z)-ReLU(-z)=z)。残りのunitは零で初期化し、山登りで成長を許す。
+(ReLU(z)-ReLU(-z)=z)。残りの(unit)は零で初期化し、山登りで成長を許す。
 
-正則化(決定2・案gamma)=恒等減衰: スコアにlambda倍の
+正則化(決定2・案gamma)=恒等減衰: スコアに(lambda)倍の
 「パラメータの恒等からの距離」を加算し、kappaを恒等近傍に留めて
 容量の効果と変形の効果を分離する。最適化標本は40x30(検定標本と同規模)。
 """
@@ -59,7 +59,7 @@ def _layer_width(rung: str) -> int:
 
 
 def _hidden_units(rung: str, params: Sequence[float]) -> list[tuple]:
-    """隠れunitの(w, c, v)三つ組の並び。"""
+    """隠れ(unit)の(w, c, v)三つ組の並び。"""
     h = _layer_width(rung)
     if len(params) != 12 * h:
         raise ValueError(f"段{rung}のパラメータ数が不正: {len(params)}")
@@ -189,7 +189,7 @@ def build_opt_cache(
 ) -> dict:
     """最適化標本の被験体出力を先回りで全て計算して保存する。
 
-    ゲージkappaはfの出力に後から掛かるだけなので、f(g・x)とf(x)は
+    ゲージ(kappa)は(f)の出力に後から掛かるだけなので、f(g・x)とf(x)は
     kappaのパラメータによらず不変。score評価のたびにMLPを再評価する
     必要をなくす(M1-fは標本が40x30でM1-eの12倍重いため)。
     戻り値: {theta: [攪動ごとの[(f(g・x), f(x)), ...]}。
@@ -328,7 +328,7 @@ def high_curve(
     """全(段, lambda)を最適化し、恒等段と各段を同一測定乱数列で測る。
 
     最適化標本はseed、提案乱数列はseed+1(全(段, lambda)で同一列=
-    共通乱数によるlambda間の比較)、検定測定はseed+2(恒等段と全段で共通)。
+    共通乱数による(lambda)間の比較)、検定測定はseed+2(恒等段と全段で共通)。
     """
     thetas = [float(t) for t in thetas]
     cache = build_opt_cache(

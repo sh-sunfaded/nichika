@@ -2,7 +2,7 @@
 
 容量曲線の5点(16/20/24/48/96)を測る。16点はM1-eの凍結プロトコル
 (opt 10x10、seed=9700)の再現で取り、高段(実アフィン20・単隠れ四元数層
-24/48/96)は正則化付きの焼きなまし(opt 40x30、恒等減衰lambdaの掃引)で
+24/48/96)は正則化付きの焼きなまし(opt 40x30、恒等減衰(lambda)の掃引)で
 最適化する。判定は凍結判定器(classify)を各段の検定標本プロファイルに
 直接適用する(判定式の追加なし)。
 
@@ -153,7 +153,7 @@ def remeasure_linear16(subject, curve16, task: str, *, thetas=DEFAULT_THETAS, n_
 
 
 def high_stages(subject, rung: str, task: str, *, lambdas=LAMBDAS, thetas=DEFAULT_THETAS, opt_n_x: int = OPT_N_X, opt_n_g: int = OPT_N_G, n_x: int = 40, n_g: int = 30, iters: int = ITERS):
-    """1段のlambda掃引(最適化+検定標本での対応測定)。"""
+    """1段の(lambda)掃引(最適化+検定標本での対応測定)。"""
     q = task_q(task)
     curve = high_curve(
         subject,
@@ -211,7 +211,7 @@ def assemble_report(
         for s in stages
     ]
 
-    # 点ごとの判定(高段はlambda掃引のどれかで回復すればその段で回復。
+    # 点ごとの判定(高段は(lambda)掃引のどれかで回復すればその段で回復。
     # 回復が無い段は、最も一貫性を下げられた(lambda掃引でopt_cons_max最小の)
     # 試行の判定を代表として載せる)
     by_rung = {}

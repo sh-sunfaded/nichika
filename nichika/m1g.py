@@ -240,7 +240,7 @@ def run_m1g_point(
 
 
 def assemble_task_report(task: str, point_reports, *, generated: str | None = None) -> dict:
-    """1タスクの全格子点から報告JSONを組立てる(点の並びはGRIDの順に揃える)。"""
+    """1タスクの全格子点から報告JSONを組立てる(点の並びは(GRID)の順に揃える)。"""
     order = [g["key"] for g in GRID]
     reports = sorted(point_reports, key=lambda r: order.index(r["point_key"]))
     per_point = {r["point_key"]: r["classification"] for r in reports}

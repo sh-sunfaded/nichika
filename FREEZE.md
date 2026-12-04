@@ -70,11 +70,11 @@ JSONブロックは tests/test_freeze.py が読み、SHA-256の再計算と定�
     "nichika/m1c.py": "50cb4995c6c9936498098606ad02427a6516376ae24af5964caf8fa00eb27bbd",
     "nichika/m1d.py": "36c5d815b63ddc88a847fe2618667aceb1eb95f6979f4fcc29b5d827ff4a024e",
     "nichika/m1e.py": "483b1c470b7f0981f9f2445b8ed1bf11406e357cf64c2b95c4144da86f4a650e",
-    "nichika/m1f.py": "cd926dc8912be3eec7df7150d6c28225575b090c64e80c215ef47b56d84b772d",
-    "nichika/m1g.py": "92b542e9523ca93ddc1ba5a4664fff31314663d4df01cef1d8c2ca2cd7c3a6b3",
+    "nichika/m1f.py": "ed1109aa23c34944266816442824cd7e0e08564761c8363c0c64f994932a4acb",
+    "nichika/m1g.py": "4d7fa3c4e20b15b27da46de4ee1872e87996ae5a789c910bf6bbdc9a6f615968",
     "nichika/measure.py": "e517314bacf7a4431a798fbc5b12eefe1544495d1ca23fea5868ce58d4fb4048",
     "nichika/quat.py": "68998807afb5254ada3f7388d24f40cde66bbe720c6b343ab826bfee2823706a",
-    "nichika/rungs.py": "6ceebccc551dde54b36afe38244e22a1cb3d6fdbc1886ecd5f05475146a02275",
+    "nichika/rungs.py": "1dba68699976f544f416a745686c17bf72ab0f58ef9c678c7022f5c1f68ca842",
     "nichika/stats.py": "5acc0b9a19f982a124276e7ae3c4dd9d1c4e351ecc34aa4a3c357b22c6fd10ee",
     "nichika/subjects.py": "2b8a2ebe3eb2784bb5dc5f358925d32e7fa204dcf7a95e6058e61bb1d5113099",
     "nichika/verdict.py": "9e5a22202b6b55e5e07694ee12487a06e0eef59211262e87a50b9aaeb9f15317"
@@ -187,7 +187,7 @@ tests/test_freeze.py が定数のコード突合を行う。
 
 容量階梯の高段(2026-12-04実装・設計書1.22採決)。中間段=実アフィン写像
 (20パラメータ)、最上段=単隠れ四元数層(24/48/96パラメータ)。正則化は
-恒等減衰(スコアにlambda倍の恒等距離を加算)。16点はM1-e凍結プロトコル
+恒等減衰(スコアに(lambda)倍の恒等距離を加算)。16点はM1-e凍結プロトコル
 (ブロック4)の再現で取り、判定は凍結判定器(classify)を各段の検定標本
 プロファイルに直接適用する(判定式の追加なし)。tests/test_freeze.py が突合する。
 
