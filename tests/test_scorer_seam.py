@@ -3,31 +3,17 @@
 縮小プロトコル(掃引角2・標本5x4・反復50)で、(high_optimize)の(scorer)あり/なしの結果
 (params・accepts・opt_score・opt_cons_max・opt_ratio_min・penalty)が
 全8段x(lambda)0/0.01/0.1の24条件で完全一致することを検査する。
-(nichika_scorer)が無い機械ではスキップする(現行の純標準ライブラリ検収を保つ)。
+(nichika_scorer)は前提(未導入ならimportで失敗する)。
 """
-import os
 import unittest
 
 from nichika.rungs import M1G_RUNGS, RUNGS, build_opt_cache, high_optimize
 
 from test_early_reject import ALL_RUNGS, CACHE_SEED, ITERS, LAMBDAS, OPT_N_G, OPT_N_X, SIGMA, THETAS, distorted_subject
 
-try:
-    from nichika_scorer import GaugeScorer
-except ImportError:
-    GaugeScorer = None
-
-# CI(と検収機)は(NICHIKA_REQUIRE_SCORER=1)で未導入を失敗にする(前提化)。
-REQUIRED = os.environ.get("NICHIKA_REQUIRE_SCORER") == "1"
+from nichika_scorer import GaugeScorer
 
 
-class TestScorerRequired(unittest.TestCase):
-    def test_installed_when_required(self):
-        if REQUIRED:
-            self.assertIsNotNone(GaugeScorer, "nichika_scorerが前提だが未導入")
-
-
-@unittest.skipIf(GaugeScorer is None, "nichika_scorer未導入")
 class TestScorerSeam(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

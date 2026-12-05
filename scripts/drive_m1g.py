@@ -6,7 +6,7 @@
 各部品は凍結乱数列で完全決定論なので、部品単位で切れ目から再開できる
 (結果ファイルが既にある部品は --force なしでは再実行しない)。
 
-使い方(repo根から、依存なし純標準ライブラリ):
+使い方(repo根から。nichika-scorerが前提):
     python3 scripts/drive_m1g.py status
     python3 scripts/drive_m1g.py run --point current --task product
     python3 scripts/drive_m1g.py run --all            # 未完了部品を順に実行

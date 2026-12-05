@@ -114,6 +114,6 @@
   opt_ratio_min・penalty)が完全一致(受理が出ることも確認)。early_reject=Falseの経路も一致。
   (nichika_scorer)未導入ならskip。全体126本は導入あり・なしの両方で全緑(未導入は3本skip)。
 - 意味論の差: 見つからず。使用経路: 既定はpython、--scorer指定時のみscorer。
-- CIへのnichika-scorer導入: 本人指示(任意ではなく前提)により実施。CIはsdistを導入し、NICHIKA_REQUIRE_SCORER=1で未導入・等価試験skipを失敗にする。純標準ライブラリの保証は別ジョブ(test-stdlib-only)で維持。
+- 方針変更(本人指示): nichika-scorerは任意でなく前提、純標準ライブラリの保証は破棄。pyprojectの依存に追加、rungs.pyは無条件import、CIはsdist導入のみ(標準ライブラリのみジョブと未導入skipは廃止)。上記の「未導入でも全緑」「RuntimeError」は旧方針の記述。FREEZEのrungs.py SHA-256を再更新。
 - 注記: 文言検査(kensa、scorer側の道具)はnichika既存ファイルでも括弧退避の指摘が多数あり
   (本件で新設した散文もREADMEの1行が該当)。禁止文字(簡体字・全角英数・ダッシュ)の指摘は0。

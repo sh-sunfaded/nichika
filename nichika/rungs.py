@@ -28,11 +28,8 @@ from .quat import E, normalize, perturb, qinv, qmul
 from .subjects import Subject
 from .verdict import NONTRIVIAL_RATIO_FLOOR, classify
 
-# (nichika-scorer)は任意(決定20)。無ければ現行の(python)正本のまま動く。
-try:
-    from nichika_scorer import GaugeScorer as _GaugeScorer
-except ImportError:  # pragma: no cover - 環境依存
-    _GaugeScorer = None
+# (nichika-scorer)は前提(決定20、本人指示で任意から前提へ)。純標準ライブラリの保証は破棄した。
+from nichika_scorer import GaugeScorer as _GaugeScorer
 
 HIDDEN_WIDTHS = (2, 4, 8)
 RUNGS = ("affine20", "hidden24", "hidden48", "hidden96")
@@ -287,7 +284,7 @@ def high_optimize(
     証明テストの対照側)。(abort_log)は打ち切り回数の観測用で、打ち切った
     反復番号を1件ずつ積む(検査専用、意味論には関与しない)。
 
-    (scorer)は(nichika-scorer)の縫い目(決定20、任意)。(None)なら上記の(python)正本の
+    (scorer)は(nichika-scorer)の縫い目(決定20)。(None)なら上記の(python)正本の
     閉包で、意味論・演算順序は不変。渡されれば((GaugeScorer)互換: (score(params))と
     (decide(params, best))を持つもの)スコア評価をそこへ委ねる。提案乱数・歩幅・受理判定・
     丸めは(python)のまま。切り替えは明示的な引数のみ(環境変数は使わない)。
@@ -398,11 +395,8 @@ def high_curve(
     共通乱数による(lambda)間の比較)、検定測定はseed+2(恒等段と全段で共通)。
 
     (use_scorer)が真なら各(段, lambda)に(nichika_scorer.GaugeScorer)を構築して
-    (high_optimize)へ渡す((bit)同一、決定20)。既定は(python)正本。未導入で真なら
-    (RuntimeError)(黙って(python)へ落とさない)。
+    (high_optimize)へ渡す((bit)同一、決定20)。既定は(python)正本。
     """
-    if use_scorer and _GaugeScorer is None:
-        raise RuntimeError("use_scorer=Trueだが(nichika_scorer)が導入されていない")
     thetas = [float(t) for t in thetas]
     cache = build_opt_cache(
         f, thetas=thetas, opt_n_x=opt_n_x, opt_n_g=opt_n_g, seed=seed, mode=mode, q=q

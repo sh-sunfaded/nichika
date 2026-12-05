@@ -18,18 +18,5 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - name: Install nichika-scorer (sdist build, prerequisite)
         run: python -m pip install nichika-scorer
-      - name: Run tests (scorer required, equivalence test must not skip)
-        env:
-          NICHIKA_REQUIRE_SCORER: "1"
-        run: python -m unittest discover -s tests -v
-
-  test-stdlib-only:
-    # clone即実行・純標準ライブラリの保証(scorer未導入でも全緑)
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - name: Run tests without nichika-scorer
+      - name: Run tests
         run: python -m unittest discover -s tests -v
