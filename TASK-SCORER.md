@@ -90,4 +90,30 @@
 
 ## 完了報告
 
-(この節へ追記する)
+2026-12-05 実施(実機)。
+
+- コミット: 81836bf(縫い目・ドライバ・等価試験・FREEZE更新)。CI run 47478503906 緑(30秒)。
+- 順序: (M1-h)本測定は未着手(drive_m1h.pyも未実装)だったので、本書の黄金検収を先に全部通した。
+  (M1-h)の再実行一致(検収4)は該当なし。(M1-h)の本測定で(--scorer)を使ってよい状態。
+- (pip)導入の実測: 配布物(sdist、0.1.0)からvenvへ導入2.1秒(g++あり、CPython 3.14.10)。
+  scorer側のテスト55本(黄金試験・性能ゲート込み)全緑、kensa違反0。
+- 黄金検収1(導入機械でsdistからビルドした黄金試験): 緑(golden_preflightの予備実測の再現、一致1件・不一致0)。
+- 黄金検収2(予備黄金値): 恒等0.125046、hidden192=0.06775(受理23)、hidden384=0.066451(受理24)、
+  hidden96x2=0.083079(受理9)、hidden192x2=0.086685(受理12)、(λ)=1.0は全段で受理0・罰項0。全て完全一致。
+- 検収3((M1-g)部品の(scorer)経路再実行): current/product(95.3秒、(python)正本は927.0秒、約9.7倍)と
+  width2x/product(258.8秒、正本1045.4秒、約4.0倍、回復点affine20)の2部品を再実行し、
+  m1g-report.jsonの既存部品と(elapsed_seconds)・(scoring_path)・(smoke)を除き全キーが完全一致(JSONの値の等値)。
+  部品ディレクトリ(m1g-results/parts)はrepoに無いため比較対象は組立済みのm1g-report.json。再実行の部品は未コミット。
+- 縫い目: rungs.high_optimize(scorer=None)。high_curve(use_scorer=False)とm1g.high_stages/run_m1g_point
+  (use_scorer=False)で配線(ドライバから届かせるための最小の配管)。importはtry/except、未導入でuse_scorer=Trueなら
+  RuntimeError(黙って落とさない)。FREEZE.mdブロック1のSHA-256はrungs.pyに加えm1g.pyも更新した
+  (配管のため。ブロック6・7とプロトコル・文言は不変)。
+- ドライバ: scripts/drive_m1g.pyに--scorer(部品JSONにscoring_path: python/scorer、完了行にも表示。--jobs並列にも伝播)。
+  drive_m1h.pyは未存在のため、実装時に同じ作りで付ける。
+- 等価試験: tests/test_scorer_seam.py。8段x(λ)3=24条件で(params・accepts・opt_score・opt_cons_max・
+  opt_ratio_min・penalty)が完全一致(受理が出ることも確認)。early_reject=Falseの経路も一致。
+  (nichika_scorer)未導入ならskip。全体126本は導入あり・なしの両方で全緑(未導入は3本skip)。
+- 意味論の差: 見つからず。使用経路: 既定はpython、--scorer指定時のみscorer。
+- CIへのnichika-scorer導入は未実施(任意)。
+- 注記: 文言検査(kensa、scorer側の道具)はnichika既存ファイルでも括弧退避の指摘が多数あり
+  (本件で新設した散文もREADMEの1行が該当)。禁止文字(簡体字・全角英数・ダッシュ)の指摘は0。
