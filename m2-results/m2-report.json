@@ -1,0 +1,324 @@
+{
+ "version": "m2-2026-12-05",
+ "generated": "2026-12-05",
+ "protocol": {
+  "r": 500,
+  "n_x": 6,
+  "n_g": 4,
+  "thetas": [
+   0.05,
+   0.1,
+   0.2,
+   0.4
+  ],
+  "task": "product"
+ },
+ "controls": {
+  "control_pos": {
+   "n": 500,
+   "accepted": 500,
+   "rate": 1.0,
+   "wilson": [
+    0.9923756594190853,
+    1.0
+   ],
+   "cons_max_median": 0.0
+  },
+  "control_neg": {
+   "n": 500,
+   "accepted": 0,
+   "rate": 0.0,
+   "wilson": [
+    4.336808689942018e-19,
+    0.007624340580914839
+   ],
+   "cons_max_median": 1.79853
+  }
+ },
+ "subjects": {
+  "width2x": {
+   "point_key": "width2x",
+   "kappa": {
+    "point_key": "width2x",
+    "rung": "affine20",
+    "lam": 0.1,
+    "source": "m1g-results/m1g-report.json",
+    "identity_cons": 0.166747,
+    "recovered_cons": 0.14727,
+    "absorption": 0.11680569965276733,
+    "recovered_lambdas": [
+     0.1
+    ]
+   },
+   "absorption": 0.11680569965276733,
+   "plain": {
+    "n": 500,
+    "accepted": 131,
+    "rate": 0.262,
+    "wilson": [
+     0.22537626914409045,
+     0.30225291697242507
+    ],
+    "cons_max_median": 0.163355
+   },
+   "with_kappa": {
+    "n": 500,
+    "accepted": 183,
+    "rate": 0.366,
+    "wilson": [
+     0.32494760456866945,
+     0.4090957187070158
+    ],
+    "cons_max_median": 0.1576255
+   },
+   "difference": {
+    "diff": 0.104,
+    "ci_low": 0.06,
+    "ci_high": 0.148,
+    "gained": 93,
+    "lost": 41,
+    "n": 500,
+    "ci_level": 0.95,
+    "method": "paired percentile bootstrap"
+   },
+   "verdict": "上昇した",
+   "improvement": 0.104
+  },
+  "both2x": {
+   "point_key": "both2x",
+   "kappa": {
+    "point_key": "both2x",
+    "rung": "linear12",
+    "lam": 0.0,
+    "source": "m1h-results/parts",
+    "identity_cons": 0.126574,
+    "recovered_cons": 0.137286,
+    "absorption": -0.08463033482389748,
+    "recovered_lambdas": [
+     0.0,
+     0.01,
+     0.1
+    ]
+   },
+   "absorption": -0.08463033482389748,
+   "plain": {
+    "n": 500,
+    "accepted": 456,
+    "rate": 0.912,
+    "wilson": [
+     0.8839235276871487,
+     0.9337940156741777
+    ],
+    "cons_max_median": 0.1257045
+   },
+   "with_kappa": {
+    "n": 500,
+    "accepted": 400,
+    "rate": 0.8,
+    "wilson": [
+     0.7627108943838626,
+     0.8327145012675886
+    ],
+    "cons_max_median": 0.1363185
+   },
+   "difference": {
+    "diff": -0.112,
+    "ci_low": -0.142,
+    "ci_high": -0.082,
+    "gained": 5,
+    "lost": 61,
+    "n": 500,
+    "ci_level": 0.95,
+    "method": "paired percentile bootstrap"
+   },
+   "verdict": "上昇しなかった",
+   "improvement": -0.112
+  },
+  "width3x": {
+   "point_key": "width3x",
+   "kappa": {
+    "point_key": "width3x",
+    "rung": "linear12",
+    "lam": 0.0,
+    "source": "m1h-results/parts",
+    "identity_cons": 0.140228,
+    "recovered_cons": 0.144516,
+    "absorption": -0.030578771714636264,
+    "recovered_lambdas": [
+     0.0,
+     0.01,
+     0.1
+    ]
+   },
+   "absorption": -0.030578771714636264,
+   "plain": {
+    "n": 500,
+    "accepted": 386,
+    "rate": 0.772,
+    "wilson": [
+     0.7332341275833166,
+     0.8066182311406659
+    ],
+    "cons_max_median": 0.134675
+   },
+   "with_kappa": {
+    "n": 500,
+    "accepted": 338,
+    "rate": 0.676,
+    "wilson": [
+     0.6337715140479474,
+     0.7155447180675707
+    ],
+    "cons_max_median": 0.14121299999999998
+   },
+   "difference": {
+    "diff": -0.096,
+    "ci_low": -0.132,
+    "ci_high": -0.062,
+    "gained": 19,
+    "lost": 67,
+    "n": 500,
+    "ci_level": 0.95,
+    "method": "paired percentile bootstrap"
+   },
+   "verdict": "上昇しなかった",
+   "improvement": -0.096
+  },
+  "both3x": {
+   "point_key": "both3x",
+   "kappa": {
+    "point_key": "both3x",
+    "rung": "linear12",
+    "lam": 0.0,
+    "source": "m1h-results/parts",
+    "identity_cons": 0.085899,
+    "recovered_cons": 0.100497,
+    "absorption": -0.16994377117312193,
+    "recovered_lambdas": [
+     0.0,
+     0.01,
+     0.1
+    ]
+   },
+   "absorption": -0.16994377117312193,
+   "plain": {
+    "n": 500,
+    "accepted": 500,
+    "rate": 1.0,
+    "wilson": [
+     0.9923756594190853,
+     1.0
+    ],
+    "cons_max_median": 0.0914345
+   },
+   "with_kappa": {
+    "n": 500,
+    "accepted": 500,
+    "rate": 1.0,
+    "wilson": [
+     0.9923756594190853,
+     1.0
+    ],
+    "cons_max_median": 0.095626
+   },
+   "difference": {
+    "diff": 0.0,
+    "ci_low": 0.0,
+    "ci_high": 0.0,
+    "gained": 0,
+    "lost": 0,
+    "n": 500,
+    "ci_level": 0.95,
+    "method": "paired percentile bootstrap"
+   },
+   "verdict": "上昇しなかった",
+   "improvement": 0.0
+  }
+ },
+ "absorption_table": [
+  {
+   "point_key": "width2x",
+   "rung": "affine20",
+   "lam": 0.1,
+   "identity_cons": 0.166747,
+   "recovered_cons": 0.14727,
+   "absorption": 0.11680569965276733
+  },
+  {
+   "point_key": "both2x",
+   "rung": "linear12",
+   "lam": 0.0,
+   "identity_cons": 0.126574,
+   "recovered_cons": 0.137286,
+   "absorption": -0.08463033482389748
+  },
+  {
+   "point_key": "width3x",
+   "rung": "linear12",
+   "lam": 0.0,
+   "identity_cons": 0.140228,
+   "recovered_cons": 0.144516,
+   "absorption": -0.030578771714636264
+  },
+  {
+   "point_key": "both3x",
+   "rung": "linear12",
+   "lam": 0.0,
+   "identity_cons": 0.085899,
+   "recovered_cons": 0.100497,
+   "absorption": -0.16994377117312193
+  }
+ ],
+ "main_verdicts": {
+  "width2x": "上昇した",
+  "both2x": "上昇しなかった"
+ },
+ "main_verdict": "上昇しなかった",
+ "main_verdict_rule": "主判定の2点の両方で受理率差の区間の下端が0超なら「上昇した」、それ以外は「上昇しなかった」",
+ "monotone_correspondence": {
+  "verdict": "不成立",
+  "concordant_pairs": 4,
+  "pairs": 6,
+  "detail": [
+   {
+    "a": "width2x",
+    "b": "both2x",
+    "agree": true
+   },
+   {
+    "a": "width2x",
+    "b": "width3x",
+    "agree": true
+   },
+   {
+    "a": "width2x",
+    "b": "both3x",
+    "agree": true
+   },
+   {
+    "a": "both2x",
+    "b": "width3x",
+    "agree": true
+   },
+   {
+    "a": "both2x",
+    "b": "both3x",
+    "agree": false
+   },
+   {
+    "a": "width3x",
+    "b": "both3x",
+    "agree": false
+   }
+  ]
+ },
+ "followup_run": true,
+ "elapsed_seconds": {
+  "width2x": 186.7,
+  "both2x": 491.2,
+  "width3x": 267.1,
+  "both3x": 1335.8,
+  "control_pos": 0.8,
+  "control_neg": 9.6
+ }
+}
