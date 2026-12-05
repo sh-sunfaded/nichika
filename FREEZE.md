@@ -73,6 +73,7 @@ JSONブロックは tests/test_freeze.py が読み、SHA-256の再計算と定�
     "nichika/m1f.py": "ed1109aa23c34944266816442824cd7e0e08564761c8363c0c64f994932a4acb",
     "nichika/m1g.py": "1491b46296a9ca76f938612bf1d031e9b95c2fdb27ead5bc2e08c3bc5a323ae9",
     "nichika/m1h.py": "a4d0e27ae5bcb4a9e743a675e433cd39e2879380102a2166942248ba46aae50e",
+    "nichika/m2.py": "821ee911bf61976d4733ec59211c5eb0ec2a9e66408f9ae57dff550d5a35592f",
     "nichika/measure.py": "e517314bacf7a4431a798fbc5b12eefe1544495d1ca23fea5868ce58d4fb4048",
     "nichika/quat.py": "68998807afb5254ada3f7388d24f40cde66bbe720c6b343ab826bfee2823706a",
     "nichika/rungs.py": "8fc53ee89cbb23ddb6858ac69e8d53dfcdf3e69e24cfa930474093889698fa2c",
@@ -420,5 +421,87 @@ tests/test_freeze.py が定数のコード突合を行う。
     }
   },
   "preregistration": "(M1-g)の登録文言を継承する。回復点のある被験体は(B)扱い、回復点の被験体規模対最小回復容量のべき乗則を報告専用に当てはめる。判定文言は(M2)設計時の採決材料とし、この測定だけで研究計画は書き換えない。"
+}
+```
+
+
+## 別凍結ブロック8(M2受理率ベンチ)
+
+受理率ベンチ(2026-12-05実装・仕様会議第4回・決定23〜26)。提案器=被験体((kappa)なし/付き)、
+受理器=凍結判定器(classify、4値4閾値、再較正なし)。1提案=掃引角の全格子x攪動標本x入力標本の束の輸送
+プロファイルで、(A)なら受理。R回の独立提案の受理率。(kappa)なし/付きは同一の提案乱数種(同一の入力標本と
+攪動列)で測る対応測定。主判定は幅x2・両x2、幅x3・両x3は追試(判断ゲートの後)。合成回帰(product)のみ
+(作用回帰は(M1-h)で回復点なし)。部品は被験体4点と対照2種の計6部品(追試2部品は主判定の後)。
+(M2)は焼きなましを走らせない(評価器の経路は結果に関与しない)。tests/test_freeze.py が突合する。
+
+```json
+{
+  "version": "m2-runner-2026-12-05",
+  "task": "product",
+  "proposal": {
+    "r": 500,
+    "n_x": 6,
+    "n_g": 4,
+    "thetas": [0.05, 0.1, 0.2, 0.4],
+    "acceptor": "classify (frozen, M1-c): accept iff verdict A on the whole sweep",
+    "unit": "1提案 = 掃引角4点x攪動4個x入力標本6個の輸送プロファイル(独立な乱数種)",
+    "note": "標本規模は予備実測で凍結: 40x30と20x12では両x2の(kappa)なしが天井(1.0/0.99)、10x6で0.96、6x4で0.86。幅x2は大きい標本で床に近い(0.075/0.13/0.26/0.28)"
+  },
+  "seeds": {
+    "proposal": "基点+提案番号(0..R-1)",
+    "base": {"width2x": 12000, "both2x": 13000, "width3x": 14000, "both3x": 15000, "control_pos": 16000, "control_neg": 17000},
+    "negative_control_subject": 17100,
+    "bootstrap": 17200
+  },
+  "pairing": "(kappa)なし/付きは同一の乱数種。measureは標本と攪動を被験体の出力と無関係に引くので標本束が一致する(試験で機械保証)",
+  "subjects": {
+    "main": [
+      {"key": "width2x", "kappa_rung": "affine20", "lam": 0.1, "source": "m1g-results/m1g-report.json", "note": "affine20は(M1-g)の既存段のため(M1-h)部品に段が無く(M1-g)の正本から読む"},
+      {"key": "both2x", "kappa_rung": "linear12", "lam": 0.0, "source": "m1h-results/parts"}
+    ],
+    "followup": [
+      {"key": "width3x", "kappa_rung": "linear12", "lam": 0.0, "source": "m1h-results/parts"},
+      {"key": "both3x", "kappa_rung": "linear12", "lam": 0.0, "source": "m1h-results/parts"}
+    ],
+    "kappa_rung_rule": "(M1-h)の報告の最小回復容量の段",
+    "lambda_rule": "回復した(lambda)のうち最適化スコアが最良(最小)のもの",
+    "training": "(M1-g)(M1-h)と同一(19200ステップ、同一乱数種で再学習)"
+  },
+  "controls": {
+    "positive": "ExactProductSubject(閉包した正解の輸送、学習なし)",
+    "negative": "学習なしの乱数NN([8,24,24,4]、seed 17100、(M1-c)の作法)"
+  },
+  "interval": {
+    "rate": "Wilson 95%",
+    "difference": "提案番号で対応づけた対応ブートストラップ(percentile、B=2000、seed 17200)95%",
+    "rise_rule": "差の区間の下端が0超=上昇"
+  },
+  "absorption": {
+    "formula": "(恒等段の一貫性-回復段の一貫性)/恒等段の一貫性",
+    "reading": "(M1-h)(既存点は(M1-g)の既存段)の検定標本の一貫性を掃引角にわたる最大で読み、再計算しない"
+  },
+  "judgments": {
+    "main": ["上昇した", "上昇しなかった"],
+    "main_rule": "主判定の2点の両方で「上昇した」なら主判定は「上昇した」、それ以外は「上昇しなかった」",
+    "monotone": ["成立", "不成立"],
+    "monotone_rule": "追試を含む4点で、吸収率の差の符号と受理率改善の差の符号が全対で一致(同順位は一致に数えない)なら成立",
+    "note": "判定文言はこの2種に限る(決定26)。上昇しなかった場合は(M1)の容量曲線の解釈の再審を(Vibe Work)側で行う(1.11)"
+  },
+  "preliminary_check": {
+    "detection_power": {
+      "size": "n_x=6, n_g=4, R=100",
+      "control_pos_rate": 1.0,
+      "control_neg_rate": 0.0,
+      "note": "全標本規模(40x30/20x12/10x6/6x4)で陽性1.0・陰性0.0と完全に分離"
+    },
+    "ceiling_floor": {
+      "size": "n_x=6, n_g=4, R=100",
+      "width2x": {"plain": 0.28, "with_kappa": 0.44, "diff": 0.16, "ci": [0.06, 0.27]},
+      "both2x": {"plain": 0.86, "with_kappa": 0.8, "diff": -0.06, "ci": [-0.14, 0.01]},
+      "note": "(kappa)なしは両主判定点とも天井(1.0)・床(0.0)に張り付かない。予備実測の値で本測定の結果ではない"
+    },
+    "absorption_known": {"width2x": 0.116806, "both2x": -0.08463, "width3x": -0.030579, "both3x": -0.169944}
+  },
+  "preregistration": "(M2)の定性文言(決定17)=(B)の被験体(幅x2・両x2)に(kappa)付き提案器の受理率は上昇する。照合して外れた場合は(M1)の容量曲線の解釈を再審する(1.11)。"
 }
 ```

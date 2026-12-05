@@ -4,7 +4,7 @@ import json
 import os
 import unittest
 
-from nichika import capacity, m1c, m1d, m1e, m1f, m1g, m1h, rungs, verdict
+from nichika import capacity, m1c, m1d, m1e, m1f, m1g, m1h, m2, rungs, verdict
 from nichika.measure import DEFAULT_THETAS, TASK2_ANGLES_RAD, TASK2_AXIS
 from nichika.stats import B_DEFAULT, CI_LEVEL
 
@@ -39,9 +39,10 @@ class TestFreeze(unittest.TestCase):
         cls.m1f_block = cls.blocks["m1f-runner-2026-12-04"]
         cls.m1g_block = cls.blocks["m1g-runner-2026-12-04"]
         cls.m1h_block = cls.blocks["m1h-runner-2026-12-05"]
+        cls.m2_block = cls.blocks["m2-runner-2026-12-05"]
 
     def test_block_count(self):
-        self.assertEqual(len(self.blocks), 7)
+        self.assertEqual(len(self.blocks), 8)
 
     def test_version(self):
         self.assertEqual(self.block["version"], "m1c-2026-12-03")
@@ -230,6 +231,28 @@ class TestFreeze(unittest.TestCase):
         self.assertEqual(dp["iters"], 400)
         for name in rungs.M1H_RUNGS:
             self.assertTrue(dp["per_rung"][name]["recovered"])
+
+    def test_m2_block_matches_code(self):
+        b = self.m2_block
+        pr = b["proposal"]
+        self.assertEqual((pr["r"], pr["n_x"], pr["n_g"]), (m2.R, m2.N_X, m2.N_G))
+        self.assertEqual(pr["thetas"], list(m2.THETAS))
+        self.assertEqual(b["seeds"]["base"], m2.SEED_BASE)
+        self.assertEqual(b["seeds"]["negative_control_subject"], m2.NEG_SEED)
+        self.assertEqual(b["seeds"]["bootstrap"], m2.BOOT_SEED)
+        self.assertEqual([s["key"] for s in b["subjects"]["main"]], list(m2.MAIN_POINTS))
+        self.assertEqual([s["key"] for s in b["subjects"]["followup"]], list(m2.FOLLOWUP_POINTS))
+        for s in b["subjects"]["main"] + b["subjects"]["followup"]:
+            k = m2.load_kappa(s["key"])
+            self.assertEqual((k["rung"], k["lam"]), (s["kappa_rung"], s["lam"]))
+        self.assertEqual(b["interval"]["difference"].count("B=2000"), 1)
+        self.assertEqual(m2.BOOT_B, 2000)
+        self.assertEqual(b["judgments"]["main"], [m2.VERDICT_RISE, m2.VERDICT_NO_RISE])
+        self.assertEqual(b["judgments"]["monotone"], [m2.VERDICT_MONOTONE, m2.VERDICT_NOT_MONOTONE])
+        for key, val in b["preliminary_check"]["absorption_known"].items():
+            self.assertAlmostEqual(m2.load_kappa(key)["absorption"], val, places=5)
+        self.assertEqual(b["preliminary_check"]["detection_power"]["control_pos_rate"], 1.0)
+        self.assertEqual(b["preliminary_check"]["detection_power"]["control_neg_rate"], 0.0)
 
 
 if __name__ == "__main__":
