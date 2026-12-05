@@ -120,4 +120,54 @@
 
 ## 完了報告
 
-(この節へ追記する)
+2026-12-05 実施(実機、(python)3.14.10、(nichika-scorer)0.1.0をvenvへ導入)。
+
+- コミット: 6c8fbeb(実装・補間3段・駆動・凍結ブロック7の封印・READMEの括弧退避)。CI run 47480667913 緑(1分1秒)。結果の追加コミットは本節の直後のコミット(下記push参照)。
+- 凍結ブロック7(m1h-runner-2026-12-05)封印。追加5点=深さx1.5/幅x1.5/深さx3/幅x3/両x3(乱数種は(M1-g)の続きで subject 9040+10k、train 9140+10k)、補間段=線形12・線形14・アフィン18(アフィン20ベクトルの先頭成分を自由にした入れ子の部分族、固定成分は恒等の値)、補間段の反復数400。部品は9点x2タスク=18部品。
+- 予備実測(検出力): 同族歪みで恒等0.125046から、400反復・(λ)=0で 線形12=0.083819(受理19)、線形14=0.087374(受理16)、アフィン18=0.080616(受理11)。(λ)=0.01/0.1でも全て回復・受理陽性。反復増は不要。最初に学習した点(depth1p5x、product)の恒等の一貫性は0.196(theta=0.05)で(M1-g)の帯0.118〜0.221の内。
+- 黄金検収: 既存の黄金値は不変(既存126本全緑、新規26本を足して152本全緑)。予備黄金値は試験(TestPreliminaryGolden)に固定し一致。既存4点の再学習の恒等段の検定標本プロファイルは(M1-g)と全タスク完全一致(identity_matches_m1g_all=true)。(M1-g)の部品の(linear16)の再計算はしていない(既存値を再利用)ため(0.180146)の再現は該当なし。
+- 使用経路: (--scorer)あり。(nichika-scorer)は旧8段のみ対応のため補間3段は(python)正本で評価(部品JSONの段別scoring_pathに記録、(bit)同一の範囲)。
+- (python)正本との照合: depth1p5x/product を(python)経路で再実行し、(scorer)経路の部品と(elapsed)・scoring_path系を除き全キー完全一致(M1-hの部品の再実行一致)。
+- 速度: (scorer)経路 412.0秒、(python)経路 759.9秒で約1.84倍(部品全体の比。学習・(linear16)再現・測定は(python)のままなので高段だけの比より小さい)。(jobs)8並列の実効速度: 全部品の(elapsed)合計18199.7秒を壁時計約4593秒(最長部品both3xが律速)で処理、実効約3.96倍(8並列に対し頭打ち、both3xの約76分が尻尾)。
+
+部品ごとの(elapsed)と(classification)と回復点:
+  - current/product: elapsed 140.5秒、classification=C、回復点=なし
+  - depth2x/product: elapsed 350.9秒、classification=C、回復点=なし
+  - width2x/product: elapsed 357.2秒、classification=B、回復点=affine20(回復した(λ)=[0.1])
+  - both2x/product: elapsed 862.2秒、classification=B、回復点=linear12(回復した(λ)=[0.0, 0.01, 0.1])
+  - depth1p5x/product: elapsed 412.0秒、classification=C、回復点=なし
+  - width1p5x/product: elapsed 276.0秒、classification=C、回復点=なし
+  - depth3x/product: elapsed 717.9秒、classification=C、回復点=なし
+  - width3x/product: elapsed 1324.2秒、classification=B、回復点=linear12(回復した(λ)=[0.0, 0.01, 0.1])
+  - both3x/product: elapsed 4583.5秒、classification=B、回復点=linear12(回復した(λ)=[0.0, 0.01, 0.1])
+  - current/action: elapsed 264.5秒、classification=C、回復点=なし
+  - depth2x/action: elapsed 370.3秒、classification=C、回復点=なし
+  - width2x/action: elapsed 360.3秒、classification=C、回復点=なし
+  - both2x/action: elapsed 763.1秒、classification=C、回復点=なし
+  - depth1p5x/action: elapsed 483.7秒、classification=C、回復点=なし
+  - width1p5x/action: elapsed 302.1秒、classification=C、回復点=なし
+  - depth3x/action: elapsed 692.8秒、classification=C、回復点=なし
+  - width3x/action: elapsed 1383.1秒、classification=C、回復点=なし
+  - both3x/action: elapsed 4555.4秒、classification=C、回復点=なし
+
+回復点列の表(合成回帰、規模対最小回復容量。action側は全9点で回復なし=(C)):
+
+| 被験体 | 重みパラメータ数 | 隠れ層数 | 隠れ幅 | 最小回復容量 | 段 | 回復した(λ) |
+|---|---|---|---|---|---|---|
+| current | 916 | 2 | 24 | 欠測(回復なし) | - | - |
+| depth1p5x | 1516 | 3 | 24 | 欠測(回復なし) | - | - |
+| width1p5x | 1804 | 2 | 36 | 欠測(回復なし) | - | - |
+| depth2x | 2116 | 4 | 24 | 欠測(回復なし) | - | - |
+| width2x | 2980 | 2 | 48 | 20 | affine20 | [0.1] |
+| depth3x | 3316 | 6 | 24 | 欠測(回復なし) | - | - |
+| width3x | 6196 | 2 | 72 | 12 | linear12 | [0.0, 0.01, 0.1] |
+| both2x | 7684 | 4 | 48 | 12 | linear12 | [0.0, 0.01, 0.1] |
+| both3x | 27220 | 6 | 72 | 12 | linear12 | [0.0, 0.01, 0.1] |
+
+べき乗則(合成回帰、回復点4点: width2x・width3x・both2x・both3x。対数対数の最小二乗):
+- 指数の点推定 -0.196、95%区間 [-0.795, +0.404]。報告専用の判定は「劣線形」(区間の上端が1未満)。作用回帰は回復点0点で判定不能。
+- 感度(判断を仰ぐ材料): 恒等段で既に一貫性が低い both3x(恒等の一貫性0.086、(M1-g)の帯0.118の下に外れる。both2xも恒等で(A))を外すと3点で指数-0.580、区間[-2.215, +1.056]、判定は「線形」に変わる。linear16が受理を持たない2点(width2x・width3x)だけでは2点で判定不能。判定は点の取り方に敏感。
+- 解釈の注意: 回復点の多くが階梯の最下段(線形12=12パラメータ)に張り付いており(width3x・both2x・both3x)、階梯の下端で打ち切られた(床効果)。負の指数は床効果の産物の可能性が高く、「最小回復容量は規模に対して劣線形」とはここから言い切れない。(M1-g)で両x2の回復点だったlinear16が、補間段の追加で線形12に下がった(12より小さい段が無いため真の最小は不明)。回復が出た4点(width2x・width3x・both2x・both3x)はいずれも幅x2以上の点で、深さだけを増やした点(depth1p5x・depth2x・depth3x)と幅x1.5は回復なし(幅の効きが深さの効きと分離して見える)。
+- 判断ゲート: 本書第8節の「恒等段の一貫性が帯から大きく外れる点は外して報告」にboth3x(下側に外れる)が該当しうるが、本測定では点を外さず全点を報告に載せ、上記の感度を併記した。外すかどうかは(Vibe Work)側で判断してください。なお下側の外れは学習の異常ではなく、被験体自体が既に閉包に近づいた(規模が増えた)結果と読める。
+
+残り: (m1h-results/m1h-report.json)と部品(m1h-results/parts)を本コミットに含めた。検収・論文(v1.3)・設計書への反映は(Vibe Work)側。

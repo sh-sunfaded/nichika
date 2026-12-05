@@ -1,0 +1,560 @@
+{
+ "version": "m1h-2026-12-05",
+ "point_key": "width2x",
+ "point_label": "幅x2(隠れ2層・幅48)",
+ "mode": "interp_only",
+ "sizes": [
+  8,
+  48,
+  48,
+  4
+ ],
+ "scale": {
+  "weights": 2980,
+  "hidden_layers": 2,
+  "hidden_width": 48
+ },
+ "seeds": {
+  "subject": 9020,
+  "train": 9120
+ },
+ "task": "action",
+ "steps": 19200,
+ "iters_by_rung": {
+  "linear12": 400,
+  "linear14": 400,
+  "affine18": 400
+ },
+ "identity_per_theta": {
+  "0.05": {
+   "nontriv_med": 0.026626,
+   "consistency_med": 1.042444,
+   "hom_med": 0.016058,
+   "cross_null_med": 1.700069
+  },
+  "0.1": {
+   "nontriv_med": 0.051979,
+   "consistency_med": 1.090134,
+   "hom_med": 0.028786,
+   "cross_null_med": 1.553198
+  },
+  "0.2": {
+   "nontriv_med": 0.100927,
+   "consistency_med": 0.983772,
+   "hom_med": 0.04172,
+   "cross_null_med": 1.734358
+  },
+  "0.4": {
+   "nontriv_med": 0.226658,
+   "consistency_med": 0.959619,
+   "hom_med": 0.100616,
+   "cross_null_med": 1.741097
+  }
+ },
+ "stages": [
+  {
+   "rung": "linear12",
+   "params_count": 12,
+   "lam": 0.0,
+   "iters": 400,
+   "accepts": 25,
+   "opt_score": 0.987409,
+   "opt_cons_max": 0.987409,
+   "opt_ratio_min": 1.193894,
+   "penalty": 1.731973,
+   "params": [
+    0.84972672734553,
+    0.27301300008513213,
+    1.0050119979268421,
+    -0.20596350423627952,
+    -0.2135520165491574,
+    1.1745968168183345,
+    0.1788296128154372,
+    0.044502447798566484,
+    -0.5168123465322599,
+    0.29821864965230593,
+    2.1473095615736137,
+    -0.26027857275686817
+   ],
+   "verdict": "NON_CLOSURE",
+   "per_theta": {
+    "0.05": {
+     "nontriv_med": 0.033734,
+     "consistency_med": 0.989125,
+     "hom_med": 0.021831,
+     "cross_null_med": 1.486874
+    },
+    "0.1": {
+     "nontriv_med": 0.068251,
+     "consistency_med": 0.992483,
+     "hom_med": 0.041758,
+     "cross_null_med": 1.402799
+    },
+    "0.2": {
+     "nontriv_med": 0.123624,
+     "consistency_med": 1.073879,
+     "hom_med": 0.073118,
+     "cross_null_med": 1.517343
+    },
+    "0.4": {
+     "nontriv_med": 0.299522,
+     "consistency_med": 0.953625,
+     "hom_med": 0.14495,
+     "cross_null_med": 1.545338
+    }
+   },
+   "scoring_path": "python"
+  },
+  {
+   "rung": "linear12",
+   "params_count": 12,
+   "lam": 0.01,
+   "iters": 400,
+   "accepts": 28,
+   "opt_score": 1.004502,
+   "opt_cons_max": 0.98731,
+   "opt_ratio_min": 1.199459,
+   "penalty": 1.719216,
+   "params": [
+    0.8596721276111979,
+    0.17764201109327407,
+    0.9676734517075122,
+    -0.06550523286196074,
+    -0.27213490338481444,
+    1.174778555287378,
+    0.13388897742040207,
+    0.03484589119688118,
+    -0.4000558653838614,
+    0.36244323988204274,
+    2.2034170898726644,
+    -0.3168666706181454
+   ],
+   "verdict": "NON_CLOSURE",
+   "per_theta": {
+    "0.05": {
+     "nontriv_med": 0.034004,
+     "consistency_med": 0.985545,
+     "hom_med": 0.02212,
+     "cross_null_med": 1.486776
+    },
+    "0.1": {
+     "nontriv_med": 0.068583,
+     "consistency_med": 0.989706,
+     "hom_med": 0.042141,
+     "cross_null_med": 1.398359
+    },
+    "0.2": {
+     "nontriv_med": 0.124533,
+     "consistency_med": 1.074045,
+     "hom_med": 0.073771,
+     "cross_null_med": 1.510723
+    },
+    "0.4": {
+     "nontriv_med": 0.301297,
+     "consistency_med": 0.955402,
+     "hom_med": 0.146808,
+     "cross_null_med": 1.541869
+    }
+   },
+   "scoring_path": "python"
+  },
+  {
+   "rung": "linear12",
+   "params_count": 12,
+   "lam": 0.1,
+   "iters": 400,
+   "accepts": 13,
+   "opt_score": 1.071328,
+   "opt_cons_max": 1.031341,
+   "opt_ratio_min": 1.031112,
+   "penalty": 0.399867,
+   "params": [
+    1.1045153035127715,
+    -0.04622911100501477,
+    -0.03823486937748644,
+    0.0040364246622600145,
+    0.10907383306281171,
+    1.1202724668523336,
+    0.13691089047923527,
+    -0.032528674233875385,
+    0.17637334433200397,
+    -0.08028038189522918,
+    1.213498428432206,
+    -0.1267087407719028
+   ],
+   "verdict": "NON_CLOSURE",
+   "per_theta": {
+    "0.05": {
+     "nontriv_med": 0.028189,
+     "consistency_med": 1.046342,
+     "hom_med": 0.016012,
+     "cross_null_med": 1.659962
+    },
+    "0.1": {
+     "nontriv_med": 0.054604,
+     "consistency_med": 1.106359,
+     "hom_med": 0.028141,
+     "cross_null_med": 1.593958
+    },
+    "0.2": {
+     "nontriv_med": 0.102179,
+     "consistency_med": 1.029775,
+     "hom_med": 0.04162,
+     "cross_null_med": 1.667655
+    },
+    "0.4": {
+     "nontriv_med": 0.230589,
+     "consistency_med": 0.953587,
+     "hom_med": 0.102472,
+     "cross_null_med": 1.717192
+    }
+   },
+   "scoring_path": "python"
+  },
+  {
+   "rung": "linear14",
+   "params_count": 14,
+   "lam": 0.0,
+   "iters": 400,
+   "accepts": 16,
+   "opt_score": 1.018051,
+   "opt_cons_max": 1.018051,
+   "opt_ratio_min": 1.129901,
+   "penalty": 1.400757,
+   "params": [
+    0.6898085085710268,
+    0.2654936174586688,
+    -0.6573870874155154,
+    -0.019340310820183303,
+    -0.7315549790996768,
+    1.2017934213544963,
+    0.16827485562710612,
+    0.2975840474353874,
+    -0.033055465796706235,
+    0.49898367094447305,
+    1.5420535488086806,
+    -0.19992670254904082,
+    0.11621860113329967,
+    -0.26970111380040673
+   ],
+   "verdict": "NON_CLOSURE",
+   "per_theta": {
+    "0.05": {
+     "nontriv_med": 0.030586,
+     "consistency_med": 1.035196,
+     "hom_med": 0.018408,
+     "cross_null_med": 1.604113
+    },
+    "0.1": {
+     "nontriv_med": 0.061014,
+     "consistency_med": 1.07864,
+     "hom_med": 0.034007,
+     "cross_null_med": 1.565053
+    },
+    "0.2": {
+     "nontriv_med": 0.110524,
+     "consistency_med": 1.059244,
+     "hom_med": 0.057609,
+     "cross_null_med": 1.627095
+    },
+    "0.4": {
+     "nontriv_med": 0.261255,
+     "consistency_med": 0.950413,
+     "hom_med": 0.125732,
+     "cross_null_med": 1.673156
+    }
+   },
+   "scoring_path": "python"
+  },
+  {
+   "rung": "linear14",
+   "params_count": 14,
+   "lam": 0.01,
+   "iters": 400,
+   "accepts": 16,
+   "opt_score": 1.032059,
+   "opt_cons_max": 1.018051,
+   "opt_ratio_min": 1.129901,
+   "penalty": 1.400757,
+   "params": [
+    0.6898085085710268,
+    0.2654936174586688,
+    -0.6573870874155154,
+    -0.019340310820183303,
+    -0.7315549790996768,
+    1.2017934213544963,
+    0.16827485562710612,
+    0.2975840474353874,
+    -0.033055465796706235,
+    0.49898367094447305,
+    1.5420535488086806,
+    -0.19992670254904082,
+    0.11621860113329967,
+    -0.26970111380040673
+   ],
+   "verdict": "NON_CLOSURE",
+   "per_theta": {
+    "0.05": {
+     "nontriv_med": 0.030586,
+     "consistency_med": 1.035196,
+     "hom_med": 0.018408,
+     "cross_null_med": 1.604113
+    },
+    "0.1": {
+     "nontriv_med": 0.061014,
+     "consistency_med": 1.07864,
+     "hom_med": 0.034007,
+     "cross_null_med": 1.565053
+    },
+    "0.2": {
+     "nontriv_med": 0.110524,
+     "consistency_med": 1.059244,
+     "hom_med": 0.057609,
+     "cross_null_med": 1.627095
+    },
+    "0.4": {
+     "nontriv_med": 0.261255,
+     "consistency_med": 0.950413,
+     "hom_med": 0.125732,
+     "cross_null_med": 1.673156
+    }
+   },
+   "scoring_path": "python"
+  },
+  {
+   "rung": "linear14",
+   "params_count": 14,
+   "lam": 0.1,
+   "iters": 400,
+   "accepts": 22,
+   "opt_score": 1.076732,
+   "opt_cons_max": 1.026402,
+   "opt_ratio_min": 1.056367,
+   "penalty": 0.503303,
+   "params": [
+    1.007639623333829,
+    -0.06788574080702815,
+    0.2452082778558311,
+    0.02607787308513873,
+    -0.02899157880941011,
+    1.129270717554173,
+    0.02234765963200623,
+    -0.010792390804959905,
+    -0.11618236328839215,
+    0.06506781213233544,
+    1.272334900243937,
+    -0.13007857712999144,
+    -0.2333155664229422,
+    -0.08010834413712176
+   ],
+   "verdict": "NON_CLOSURE",
+   "per_theta": {
+    "0.05": {
+     "nontriv_med": 0.029174,
+     "consistency_med": 1.035802,
+     "hom_med": 0.016231,
+     "cross_null_med": 1.645129
+    },
+    "0.1": {
+     "nontriv_med": 0.05647,
+     "consistency_med": 1.081828,
+     "hom_med": 0.02881,
+     "cross_null_med": 1.563857
+    },
+    "0.2": {
+     "nontriv_med": 0.104576,
+     "consistency_med": 1.027044,
+     "hom_med": 0.043004,
+     "cross_null_med": 1.624782
+    },
+    "0.4": {
+     "nontriv_med": 0.238,
+     "consistency_med": 0.963366,
+     "hom_med": 0.105495,
+     "cross_null_med": 1.72316
+    }
+   },
+   "scoring_path": "python"
+  },
+  {
+   "rung": "affine18",
+   "params_count": 18,
+   "lam": 0.0,
+   "iters": 400,
+   "accepts": 17,
+   "opt_score": 0.946003,
+   "opt_cons_max": 0.946003,
+   "opt_ratio_min": 1.09026,
+   "penalty": 1.294852,
+   "params": [
+    1.3562803949980955,
+    0.2322793026072111,
+    -0.37316199190239974,
+    -0.25240823968950843,
+    0.06933893067363489,
+    1.09649734628175,
+    0.2743261808749786,
+    -0.20569198811538594,
+    -0.35156731209313075,
+    0.1962605472620287,
+    1.1718344253232085,
+    -0.004297647056634708,
+    0.19041778580031923,
+    0.191996422069075,
+    -0.7212940507371244,
+    0.6087940166332687,
+    -0.26886244975798623,
+    -0.38823959415698167
+   ],
+   "verdict": "NON_CLOSURE",
+   "per_theta": {
+    "0.05": {
+     "nontriv_med": 0.028239,
+     "consistency_med": 0.99444,
+     "hom_med": 0.017068,
+     "cross_null_med": 1.549905
+    },
+    "0.1": {
+     "nontriv_med": 0.053406,
+     "consistency_med": 1.022351,
+     "hom_med": 0.031727,
+     "cross_null_med": 1.563314
+    },
+    "0.2": {
+     "nontriv_med": 0.101022,
+     "consistency_med": 1.057483,
+     "hom_med": 0.065194,
+     "cross_null_med": 1.522282
+    },
+    "0.4": {
+     "nontriv_med": 0.221012,
+     "consistency_med": 0.999809,
+     "hom_med": 0.104323,
+     "cross_null_med": 1.620384
+    }
+   },
+   "scoring_path": "python"
+  },
+  {
+   "rung": "affine18",
+   "params_count": 18,
+   "lam": 0.01,
+   "iters": 400,
+   "accepts": 16,
+   "opt_score": 0.981926,
+   "opt_cons_max": 0.971839,
+   "opt_ratio_min": 1.149923,
+   "penalty": 1.008748,
+   "params": [
+    1.3058843478475042,
+    0.15753004907050275,
+    0.052726494942509236,
+    -0.1424115965239553,
+    -0.10727528805102338,
+    0.9528947969402495,
+    0.030837617472634013,
+    -0.041499814472505454,
+    0.08698987705521516,
+    0.27238303319500107,
+    1.4016446633506416,
+    0.18658095721872606,
+    0.17059614867515077,
+    0.029127785429140046,
+    -0.5667504414042904,
+    0.6760230900676468,
+    -0.13524088801743142,
+    -0.32776785879247783
+   ],
+   "verdict": "NON_CLOSURE",
+   "per_theta": {
+    "0.05": {
+     "nontriv_med": 0.032648,
+     "consistency_med": 1.014776,
+     "hom_med": 0.020851,
+     "cross_null_med": 1.457671
+    },
+    "0.1": {
+     "nontriv_med": 0.062607,
+     "consistency_med": 1.024564,
+     "hom_med": 0.040647,
+     "cross_null_med": 1.557071
+    },
+    "0.2": {
+     "nontriv_med": 0.114029,
+     "consistency_med": 1.042339,
+     "hom_med": 0.06484,
+     "cross_null_med": 1.484587
+    },
+    "0.4": {
+     "nontriv_med": 0.268879,
+     "consistency_med": 0.977644,
+     "hom_med": 0.128339,
+     "cross_null_med": 1.560229
+    }
+   },
+   "scoring_path": "python"
+  },
+  {
+   "rung": "affine18",
+   "params_count": 18,
+   "lam": 0.1,
+   "iters": 400,
+   "accepts": 12,
+   "opt_score": 1.072477,
+   "opt_cons_max": 0.990152,
+   "opt_ratio_min": 1.05625,
+   "penalty": 0.823253,
+   "params": [
+    1.1785681672949566,
+    0.3100845034465661,
+    0.15924353068221872,
+    -0.34263679716569556,
+    0.09934729843201705,
+    1.0601871596542052,
+    -0.2685767727514654,
+    -0.06935636387953309,
+    -0.04088830156587127,
+    -0.023984207785077847,
+    1.1721515805144496,
+    0.10865287333376943,
+    -0.13503030117075698,
+    0.09477400943965743,
+    -0.41069809351088976,
+    0.7674955368537361,
+    -0.1375354094745219,
+    -0.06293039844371225
+   ],
+   "verdict": "NON_CLOSURE",
+   "per_theta": {
+    "0.05": {
+     "nontriv_med": 0.029924,
+     "consistency_med": 1.016377,
+     "hom_med": 0.01275,
+     "cross_null_med": 1.555238
+    },
+    "0.1": {
+     "nontriv_med": 0.057287,
+     "consistency_med": 1.016859,
+     "hom_med": 0.024644,
+     "cross_null_med": 1.567293
+    },
+    "0.2": {
+     "nontriv_med": 0.105966,
+     "consistency_med": 1.049434,
+     "hom_med": 0.047896,
+     "cross_null_med": 1.576485
+    },
+    "0.4": {
+     "nontriv_med": 0.234804,
+     "consistency_med": 1.006802,
+     "hom_med": 0.092231,
+     "cross_null_med": 1.622853
+    }
+   },
+   "scoring_path": "python"
+  }
+ ],
+ "scoring_path": "scorer",
+ "smoke": false,
+ "elapsed_seconds": 360.3
+}
