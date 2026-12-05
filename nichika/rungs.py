@@ -28,6 +28,12 @@ from .quat import E, normalize, perturb, qinv, qmul
 from .subjects import Subject
 from .verdict import NONTRIVIAL_RATIO_FLOOR, classify
 
+# (nichika-scorer)は任意(決定20)。無ければ現行の(python)正本のまま動く。
+try:
+    from nichika_scorer import GaugeScorer as _GaugeScorer
+except ImportError:  # pragma: no cover - 環境依存
+    _GaugeScorer = None
+
 HIDDEN_WIDTHS = (2, 4, 8)
 RUNGS = ("affine20", "hidden24", "hidden48", "hidden96")
 # M1-gの漸近段(仕様会議第2回・決定3): 幅延長(h=16/32)と2層隠れ(h=4/8の2層)。
@@ -267,6 +273,7 @@ def high_optimize(
     cache=None,
     early_reject: bool = True,
     abort_log: list | None = None,
+    scorer=None,
 ) -> HighOpt:
     """1つの(段, lambda)の焼きなまし。スコア=一貫性の最大値+lambda x 恒等距離。
 
@@ -279,6 +286,12 @@ def high_optimize(
     (False)は全掃引角を計算した完全評価(縮小プロトコルで決定不変を実証する
     証明テストの対照側)。(abort_log)は打ち切り回数の観測用で、打ち切った
     反復番号を1件ずつ積む(検査専用、意味論には関与しない)。
+
+    (scorer)は(nichika-scorer)の縫い目(決定20、任意)。(None)なら上記の(python)正本の
+    閉包で、意味論・演算順序は不変。渡されれば((GaugeScorer)互換: (score(params))と
+    (decide(params, best))を持つもの)スコア評価をそこへ委ねる。提案乱数・歩幅・受理判定・
+    丸めは(python)のまま。切り替えは明示的な引数のみ(環境変数は使わない)。
+    (scorer)経路では(abort_log)は記録されない(打ち切りは(scorer.aborts())で観察する)。
     """
     if cache is None:
         cache = build_opt_cache(
@@ -295,6 +308,14 @@ def high_optimize(
         s, cons, ratio, _ = score_params(rung, params, cache, thetas, lam, best=best)
         return s, cons, ratio
 
+    if scorer is not None:
+
+        def score(params, best=None) -> tuple[float, float, float]:
+            """(scorer)経路: (best)なしは完全な3値、ありは受理判定用の(decide)。"""
+            if best is None:
+                return scorer.score(params)
+            return scorer.decide(params, best)
+
     params = pid
     best, best_cons, best_ratio = score(params)
     accepts = 0
@@ -302,9 +323,13 @@ def high_optimize(
         step = max(SIGMA_FLOOR, sigma * (0.5 ** (i / SIGMA_HALFLIFE)))
         cand = tuple(c + rng.gauss(0.0, step) for c in params)
         try:
-            s, cons, ratio, aborted = score_params(
-                rung, cand, cache, thetas, lam, best=best if early_reject else None
-            )
+            if scorer is not None:
+                s, cons, ratio = score(cand, best if early_reject else None)
+                aborted = False
+            else:
+                s, cons, ratio, aborted = score_params(
+                    rung, cand, cache, thetas, lam, best=best if early_reject else None
+                )
         except ValueError:
             continue
         if aborted:
@@ -365,12 +390,19 @@ def high_curve(
     seed: int = 0,
     mode: str = "product",
     q=None,
+    use_scorer: bool = False,
 ) -> HighCurve:
     """全(段, lambda)を最適化し、恒等段と各段を同一測定乱数列で測る。
 
     最適化標本はseed、提案乱数列はseed+1(全(段, lambda)で同一列=
     共通乱数による(lambda)間の比較)、検定測定はseed+2(恒等段と全段で共通)。
+
+    (use_scorer)が真なら各(段, lambda)に(nichika_scorer.GaugeScorer)を構築して
+    (high_optimize)へ渡す((bit)同一、決定20)。既定は(python)正本。未導入で真なら
+    (RuntimeError)(黙って(python)へ落とさない)。
     """
+    if use_scorer and _GaugeScorer is None:
+        raise RuntimeError("use_scorer=Trueだが(nichika_scorer)が導入されていない")
     thetas = [float(t) for t in thetas]
     cache = build_opt_cache(
         f, thetas=thetas, opt_n_x=opt_n_x, opt_n_g=opt_n_g, seed=seed, mode=mode, q=q
@@ -380,9 +412,12 @@ def high_curve(
     for rung in rungs:
         rung_iters = iters if iters_by_rung is None else iters_by_rung[rung]
         for lam in lambdas:
+            scorer = (
+                _GaugeScorer(rung=rung, lam=float(lam), thetas=thetas, cache=cache) if use_scorer else None
+            )
             opt = high_optimize(
                 f, rung=rung, lam=lam, thetas=thetas, iters=rung_iters, sigma=sigma,
-                seed=seed, mode=mode, q=q, cache=cache,
+                seed=seed, mode=mode, q=q, cache=cache, scorer=scorer,
             )
             kappa = make_kappa(rung, opt.params)
 

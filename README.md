@@ -88,6 +88,13 @@ $ python3 scripts/drive_m1g.py assemble             # m1g-results/m1g-report.jso
 
 スコア評価は、暫定値が現在の最良値を下回る見込みが立った時点で残りの掃引角を打ち切ります(早期棄却)。打ち切りは受理判定と較正比ガードの判定を変えないので、結果は全掃引角を計算した場合と完全に一致します(最良値を渡さない呼び出しは常に完全評価を返します)。
 
+任意で`nichika-scorer`(PyPI、C++拡張のsdist)を入れると、焼きなましのスコア評価をC++へ委ねられます。`--scorer`を付けたときだけ有効で、既定は純標準ライブラリのpython正本です(未導入で付けるとエラーにします)。演算順序は変えないのでpython正本とbit同一で、部品のJSONには使用経路(`scoring_path`: python/scorer)を記録します。bit同一は機械ごとの性質なので、導入した機械で黄金試験を走らせてください。
+
+```console
+$ pip install nichika-scorer
+$ python3 scripts/drive_m1g.py run --all --jobs 8 --scorer
+```
+
 ライブラリとして使う:
 
 ```python

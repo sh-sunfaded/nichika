@@ -92,7 +92,7 @@ def train_grid_subject(point: dict, task: str, steps: int = STEPS):
     return subject
 
 
-def high_stages(subject, task: str, *, thetas=DEFAULT_THETAS, n_x: int = 40, n_g: int = 30, opt_n_x: int = OPT_N_X, opt_n_g: int = OPT_N_G, iters_by_rung=None, lambdas=LAMBDAS, rungs=RUNGS + M1G_RUNGS):
+def high_stages(subject, task: str, *, thetas=DEFAULT_THETAS, n_x: int = 40, n_g: int = 30, opt_n_x: int = OPT_N_X, opt_n_g: int = OPT_N_G, iters_by_rung=None, lambdas=LAMBDAS, rungs=RUNGS + M1G_RUNGS, use_scorer: bool = False):
     """全高段(旧4段+漸近段4段)の(lambda)掃引(最適化+検定標本での対応測定)。"""
     q = task_q(task)
     curve = high_curve(
@@ -110,6 +110,7 @@ def high_stages(subject, task: str, *, thetas=DEFAULT_THETAS, n_x: int = 40, n_g
         seed=SEED_OPT,
         mode=task,
         q=q,
+        use_scorer=use_scorer,
     )
     return list(curve.stages)
 
@@ -216,15 +217,19 @@ def run_m1g_point(
     iters_by_rung=None,
     lambdas=LAMBDAS,
     linear_iters: int = LINEAR_ITERS,
+    use_scorer: bool = False,
 ) -> dict:
-    """1格子点(1タスク)の漸近容量曲線。戻り値はJSON直書きの辞書。"""
+    """1格子点(1タスク)の漸近容量曲線。戻り値はJSON直書きの辞書。
+
+    (use_scorer)は高段の評価を(nichika-scorer)へ委ねる(決定20、(bit)同一)。既定は(python)正本。
+    """
     q = task_q(task)
     subject = train_grid_subject(point, task, steps=steps)
     curve16, repro16 = linear16_repro(subject, task, thetas=thetas, n_x=n_x, n_g=n_g, linear_iters=linear_iters)
     profile16, verdict16 = remeasure_linear16(subject, curve16, task, thetas=thetas, n_x=n_x, n_g=n_g)
     stages = high_stages(
         subject, task, thetas=thetas, n_x=n_x, n_g=n_g, opt_n_x=opt_n_x, opt_n_g=opt_n_g,
-        iters_by_rung=iters_by_rung, lambdas=lambdas,
+        iters_by_rung=iters_by_rung, lambdas=lambdas, use_scorer=use_scorer,
     )
     identity_profile = identity_profile_of(subject, task, thetas=thetas, n_x=n_x, n_g=n_g)
     return assemble_point_report(

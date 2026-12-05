@@ -48,7 +48,7 @@ def pending_parts() -> list:
     return out
 
 
-def run_part(point_key: str, task: str, *, smoke: bool = False, force: bool = False) -> str:
+def run_part(point_key: str, task: str, *, smoke: bool = False, force: bool = False, use_scorer: bool = False) -> str:
     point = next(p for p in m1g.GRID if p["key"] == point_key)
     path = part_path(point_key, task)
     if os.path.exists(path) and not force:
@@ -61,26 +61,29 @@ def run_part(point_key: str, task: str, *, smoke: bool = False, force: bool = Fa
     else:
         kwargs = {}
     started = time.time()
-    report = m1g.run_m1g_point(point, task, **kwargs)
+    report = m1g.run_m1g_point(point, task, use_scorer=use_scorer, **kwargs)
+    report["scoring_path"] = "scorer" if use_scorer else "python"
     report["smoke"] = smoke
     report["elapsed_seconds"] = round(time.time() - started, 1)
     os.makedirs(PARTS_DIR, exist_ok=True)
     with open(path, "w", encoding="utf-8") as fh:
         json.dump(report, fh, ensure_ascii=False, indent=1)
-    return f"部品 {point_key}/{task} 完了 ({report['elapsed_seconds']}秒): {path} classification={report['classification']}"
+    return f"部品 {point_key}/{task} 完了 ({report['elapsed_seconds']}秒): {path} classification={report['classification']} 経路={report['scoring_path']}"
 
 
-def _part_command(point_key: str, task: str, *, smoke: bool, force: bool) -> list:
+def _part_command(point_key: str, task: str, *, smoke: bool, force: bool, use_scorer: bool = False) -> list:
     """部品1つを走らせる独立プロセスのコマンド(このスクリプト自身の単独実行)。"""
     cmd = [sys.executable, os.path.abspath(__file__), "run", "--point", point_key, "--task", task]
     if smoke:
         cmd.append("--smoke")
     if force:
         cmd.append("--force")
+    if use_scorer:
+        cmd.append("--scorer")
     return cmd
 
 
-def run_pending(parts, *, jobs: int = 1, smoke: bool = False, force: bool = False) -> int:
+def run_pending(parts, *, jobs: int = 1, smoke: bool = False, force: bool = False, use_scorer: bool = False) -> int:
     """未完了部品を全て実行する。戻り値は失敗した部品の数。
 
     (jobs)が1なら現状どおり順に実行する。(jobs)が2以上なら部品ごとに独立
@@ -90,7 +93,7 @@ def run_pending(parts, *, jobs: int = 1, smoke: bool = False, force: bool = Fals
     """
     if jobs <= 1:
         for point_key, task in parts:
-            print(run_part(point_key, task, smoke=smoke, force=force), flush=True)
+            print(run_part(point_key, task, smoke=smoke, force=force, use_scorer=use_scorer), flush=True)
         return 0
     queue = list(parts)
     running = []
@@ -99,7 +102,7 @@ def run_pending(parts, *, jobs: int = 1, smoke: bool = False, force: bool = Fals
         while queue and len(running) < jobs:
             point_key, task = queue.pop(0)
             proc = subprocess.Popen(
-                _part_command(point_key, task, smoke=smoke, force=force),
+                _part_command(point_key, task, smoke=smoke, force=force, use_scorer=use_scorer),
                 stdout=subprocess.PIPE,
                 stderr=subprocess.PIPE,
                 text=True,
@@ -175,6 +178,7 @@ def main(argv=None) -> int:
     parser.add_argument("--task", choices=TASKS, help="run: 標準タスク")
     parser.add_argument("--smoke", action="store_true", help="run: 縮小プロトコルで配管確認(組立には使えない)")
     parser.add_argument("--force", action="store_true", help="run: 結果ファイルがあっても再実行")
+    parser.add_argument("--scorer", action="store_true", help="run: 高段の評価を(nichika-scorer)(C++)へ委ねる((bit)同一、既定は(python)正本)")
     parser.add_argument("--jobs", type=int, default=1, help="run --all: 部品を並列に走らせるプロセス数(既定1)")
     args = parser.parse_args(argv)
     if args.jobs < 1:
@@ -185,10 +189,10 @@ def main(argv=None) -> int:
         return 0
     if args.command == "run":
         if args.all:
-            return 1 if run_pending(pending_parts(), jobs=args.jobs, smoke=args.smoke, force=args.force) else 0
+            return 1 if run_pending(pending_parts(), jobs=args.jobs, smoke=args.smoke, force=args.force, use_scorer=args.scorer) else 0
         if not args.point or not args.task:
             parser.error("run には --point と --task が要ります(または --all)")
-        print(run_part(args.point, args.task, smoke=args.smoke, force=args.force))
+        print(run_part(args.point, args.task, smoke=args.smoke, force=args.force, use_scorer=args.scorer))
         return 0
     print(assemble())
     return 0
