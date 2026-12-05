@@ -4,7 +4,7 @@ import json
 import os
 import unittest
 
-from nichika import capacity, m1c, m1d, m1e, m1f, m1g, rungs, verdict
+from nichika import capacity, m1c, m1d, m1e, m1f, m1g, m1h, rungs, verdict
 from nichika.measure import DEFAULT_THETAS, TASK2_ANGLES_RAD, TASK2_AXIS
 from nichika.stats import B_DEFAULT, CI_LEVEL
 
@@ -38,9 +38,10 @@ class TestFreeze(unittest.TestCase):
         cls.m1e_block = cls.blocks["m1e-runner-2026-12-04"]
         cls.m1f_block = cls.blocks["m1f-runner-2026-12-04"]
         cls.m1g_block = cls.blocks["m1g-runner-2026-12-04"]
+        cls.m1h_block = cls.blocks["m1h-runner-2026-12-05"]
 
     def test_block_count(self):
-        self.assertEqual(len(self.blocks), 6)
+        self.assertEqual(len(self.blocks), 7)
 
     def test_version(self):
         self.assertEqual(self.block["version"], "m1c-2026-12-03")
@@ -198,6 +199,36 @@ class TestFreeze(unittest.TestCase):
         self.assertEqual(dp["identity_cons_max"], 0.125046)
         self.assertEqual(dp["iters"], 800)
         for name in rungs.M1G_RUNGS:
+            self.assertTrue(dp["per_rung"][name]["recovered"])
+
+    def test_m1h_block_matches_code(self):
+        b = self.m1h_block
+        self.assertEqual(b["grid_reused"], [g["key"] for g in m1h.GRID if g["mode"] == "interp_only"])
+        self.assertEqual([g["key"] for g in b["grid_added"]], [g["key"] for g in m1h.ADDED_GRID])
+        for frozen, live in zip(b["grid_added"], m1h.ADDED_GRID):
+            self.assertEqual(frozen["sizes"], live["sizes"])
+            self.assertEqual(frozen["seeds"]["subject"], live["seed_subject"])
+            self.assertEqual(frozen["seeds"]["train"], live["seed_train"])
+        self.assertEqual(b["training"]["steps"], m1h.STEPS)
+        self.assertEqual(b["task2"]["angle_index"], m1g.TASK2_ANGLE_INDEX)
+        self.assertEqual(b["curve_points"], list(m1h.CURVE_POINTS))
+        self.assertEqual(b["iters_by_rung"], {k: v for k, v in m1h.ITERS_BY_RUNG.items()})
+        for name in rungs.M1H_RUNGS:
+            self.assertEqual(b["interpolation_rungs"][name]["params"], rungs.PARAMS_BY_RUNG[name])
+            self.assertEqual(b["interpolation_rungs"][name]["params"], rungs.M1H_FREE_PREFIX[name])
+        o = b["optimization"]
+        self.assertEqual(o["lambdas"], list(m1h.LAMBDAS))
+        self.assertEqual(o["opt_n_x"], m1g.OPT_N_X)
+        self.assertEqual(o["opt_n_g"], m1g.OPT_N_G)
+        self.assertEqual(o["seeds"]["opt_sample"], m1g.SEED_OPT)
+        self.assertEqual(b["measurement"]["seed"], m1g.SEED_MEASURE)
+        self.assertEqual(b["linear16"]["iters"], m1g.LINEAR_ITERS)
+        self.assertEqual(b["acceptance"]["health_band_product"], [0.118, 0.221])
+        self.assertEqual(b["evaluation"]["scaling_fit"][:12], "回復点(規模, 最小回復容量)"[:12])
+        dp = b["preliminary_check"]["detection_power"]
+        self.assertEqual(dp["identity_cons_max"], 0.125046)
+        self.assertEqual(dp["iters"], 400)
+        for name in rungs.M1H_RUNGS:
             self.assertTrue(dp["per_rung"][name]["recovered"])
 
 

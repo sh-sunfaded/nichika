@@ -72,9 +72,10 @@ JSONブロックは tests/test_freeze.py が読み、SHA-256の再計算と定�
     "nichika/m1e.py": "483b1c470b7f0981f9f2445b8ed1bf11406e357cf64c2b95c4144da86f4a650e",
     "nichika/m1f.py": "ed1109aa23c34944266816442824cd7e0e08564761c8363c0c64f994932a4acb",
     "nichika/m1g.py": "1491b46296a9ca76f938612bf1d031e9b95c2fdb27ead5bc2e08c3bc5a323ae9",
+    "nichika/m1h.py": "a4d0e27ae5bcb4a9e743a675e433cd39e2879380102a2166942248ba46aae50e",
     "nichika/measure.py": "e517314bacf7a4431a798fbc5b12eefe1544495d1ca23fea5868ce58d4fb4048",
     "nichika/quat.py": "68998807afb5254ada3f7388d24f40cde66bbe720c6b343ab826bfee2823706a",
-    "nichika/rungs.py": "87c05e8244b6ffdfa666ca340604622b15251e9a5d49b419b319ef2a6b5e0f17",
+    "nichika/rungs.py": "8fc53ee89cbb23ddb6858ac69e8d53dfcdf3e69e24cfa930474093889698fa2c",
     "nichika/stats.py": "5acc0b9a19f982a124276e7ae3c4dd9d1c4e351ecc34aa4a3c357b22c6fd10ee",
     "nichika/subjects.py": "2b8a2ebe3eb2784bb5dc5f358925d32e7fa204dcf7a95e6058e61bb1d5113099",
     "nichika/verdict.py": "9e5a22202b6b55e5e07694ee12487a06e0eef59211262e87a50b9aaeb9f15317"
@@ -334,5 +335,90 @@ tests/test_freeze.py が定数のコード突合を行う。
       "1.0": "fully pinned to identity (penalty 0.000, accepts 0, hidden192で確認)"
     }
   }
+}
+```
+
+
+## 別凍結ブロック7(M1-h漸近命題評価ランナー)
+
+漸近命題の評価(2026-12-05実装・仕様会議第3回・決定14〜17)。被験体は(M1-g)の4点格子に
+深さ・幅の両軸の追加5点を足した9点、仮説族は補間3段(線形12・線形14・アフィン18)を足した
+容量曲線12点。学習は全点19200ステップ、測定方式・判定は(M1-g)のまま(凍結判定器の直接適用・
+較正比ガード・(λ)掃引0/0.01/0.1・恒等減衰・最適化標本40x30・全段共通の測定乱数列)。
+(M1-g)の既存4点は既存9段の値を(m1g-results)から再利用し補間3段だけを再走査する(被験体は
+凍結乱数列で再学習し、恒等段の測定値が(M1-g)と完全一致することを組立の検収に入れる)。
+追加5点は全12段を走査する。部品は1格子点x1タスク(9点x2タスク=18部品)。
+本測定は部品分割(scripts/drive_m1h.py)で走らせ、tests/test_freeze.py が突合する。
+
+```json
+{
+  "version": "m1h-runner-2026-12-05",
+  "grid_reused": ["current", "depth2x", "width2x", "both2x"],
+  "grid_reused_note": "(M1-g)の4点(乱数種も同一)。既存9段の値はm1g-resultsから再利用、補間3段のみ再走査",
+  "grid_added": [
+    {"key": "depth1p5x", "label": "深さx1.5(隠れ3層・幅24)", "sizes": [8, 24, 24, 24, 4], "seeds": {"subject": 9040, "train": 9140}},
+    {"key": "width1p5x", "label": "幅x1.5(隠れ2層・幅36)", "sizes": [8, 36, 36, 4], "seeds": {"subject": 9050, "train": 9150}},
+    {"key": "depth3x", "label": "深さx3(隠れ6層・幅24)", "sizes": [8, 24, 24, 24, 24, 24, 24, 4], "seeds": {"subject": 9060, "train": 9160}},
+    {"key": "width3x", "label": "幅x3(隠れ2層・幅72)", "sizes": [8, 72, 72, 4], "seeds": {"subject": 9070, "train": 9170}},
+    {"key": "both3x", "label": "両x3(隠れ6層・幅72)", "sizes": [8, 72, 72, 72, 72, 72, 72, 4], "seeds": {"subject": 9080, "train": 9180}}
+  ],
+  "seed_rule": "追加点k(k=0..4): subject=9040+10k, train=9140+10k((M1-g)の採番の続き)",
+  "training": {"steps": 19200, "batch": 16, "lr": 0.05},
+  "task2": {"angle_index": 1, "angle_rad": 1.4},
+  "tasks": {"primary": "product", "addendum": "action"},
+  "curve_points": ["linear12", "linear14", "linear16", "affine18", "affine20", "hidden24", "hidden48", "hidden96", "hidden96x2", "hidden192", "hidden192x2", "hidden384"],
+  "interpolation_rungs": {
+    "linear12": {"params": 12, "free": "affine20ベクトル(A行優先16+b4)の先頭12成分", "fixed": "残りは恒等の値(Aは単位行列の該当成分、bは零)"},
+    "linear14": {"params": 14, "free": "先頭14成分", "fixed": "同上"},
+    "affine18": {"params": 18, "free": "先頭18成分(Aの全16とb0,b1)", "fixed": "同上"},
+    "form": "normalize(A*u + b)、固定成分は恒等の値",
+    "identity_init": "全自由成分を恒等の値で初期化(正確に恒等)。入れ子: linear12 < linear14 < linear16 < affine18 < affine20",
+    "scorer_note": "(nichika-scorer)は旧8段のみ対応。補間段は(--scorer)指定でも(python)正本で評価する(部品JSONの段別scoring_pathに記録)"
+  },
+  "iters_by_rung": {
+    "linear12": 400, "linear14": 400, "affine18": 400,
+    "affine20": 400, "hidden24": 400, "hidden48": 400, "hidden96": 400,
+    "hidden192": 800, "hidden384": 800, "hidden96x2": 800, "hidden192x2": 800
+  },
+  "iters_note": "補間段は予備実測で400反復(全(lambda)で回復・受理陽性)に凍結。旧段・漸近段は(M1-g)と同一",
+  "linear16": {"iters": 1200, "sigma": 0.15, "opt_n_x": 10, "opt_n_g": 10, "seed": 9700, "measure_seed": 9701, "note": "追加5点のみ再現((M1-e)凍結プロトコル)。既存4点は(M1-g)の値を再利用"},
+  "optimization": {
+    "sigma": {"initial": 0.15, "anneal": "half per 100 iters", "floor": 0.01},
+    "opt_n_x": 40,
+    "opt_n_g": 30,
+    "lambdas": [0.0, 0.01, 0.1],
+    "regularization": "identity decay: score = max consistency over thetas + lambda * identity_distance",
+    "ratio_guard": "NONTRIVIAL_RATIO_FLOOR (0.05)",
+    "seeds": {"opt_sample": 9800, "proposal": "opt_sample+1 (shared across all (rung, lambda))"}
+  },
+  "measurement": {"seed": 9802, "paired": "identity, linear16-remeasure and all stages share one seed"},
+  "evaluation": {
+    "min_recovery_capacity": "容量曲線(昇順)で検定標本の回復(A)を与える最小のパラメータ数の段。(lambda)掃引は全(lambda)を通して最小を取り、回復に寄与した(lambda)を記録。回復なしは欠測",
+    "subject_scale": "重みパラメータ数(重み+バイアス)を主軸、隠れ層数と隠れ幅を併記",
+    "scaling_fit": "回復点(規模, 最小回復容量)に対数対数の最小二乗でべき乗則を当てはめ、指数の点推定と95%のt区間を報告",
+    "judgments": {"sublinear": "指数の区間の上端が1未満(劣線形)", "linear": "区間が1を跨ぐ(線形)", "superlinear": "区間の下端が1超(優線形)", "undecidable": "回復点が2点未満、またはちょうど2点で区間が定義できない(判定不能)"},
+    "judgment_role": "報告専用。(M2)設計時の採決材料であり、この測定だけで研究計画は書き換えない。判定不能でも決定14の順は変わらない"
+  },
+  "acceptance": {
+    "identity_reproduction": "既存4点の再学習で恒等段の検定標本プロファイルが(M1-g)と完全一致",
+    "health_band_product": [0.118, 0.221],
+    "health_note": "追加点の恒等段一貫性が(M1-g)の合成回帰の帯から大きく外れる点は外して報告する。最初に学習した1点(depth1p5x)のproductは0.196(theta=0.05)で帯内"
+  },
+  "preliminary_check": {
+    "detection_power": {
+      "subject": "same-family distortion of ExactProductSubject (seed=123, scale=0.1)",
+      "identity_cons_max": 0.125046,
+      "iters": 400,
+      "per_rung": {
+        "linear12": {"opt_cons_max": 0.083819, "accepts": 19, "recovered": true},
+        "linear14": {"opt_cons_max": 0.087374, "accepts": 16, "recovered": true},
+        "affine18": {"opt_cons_max": 0.080616, "accepts": 11, "recovered": true}
+      },
+      "lambda_0.01": {"linear12": [0.084876, 19], "linear14": [0.086144, 11], "affine18": [0.080616, 11]},
+      "lambda_0.1": {"linear12": [0.090933, 15], "linear14": [0.087048, 18], "affine18": [0.080481, 13]},
+      "note": "全補間段・全(lambda)で恒等0.125046から回復=true、受理も陽性(lambda 0は(opt_cons_max)と受理数)"
+    }
+  },
+  "preregistration": "(M1-g)の登録文言を継承する。回復点のある被験体は(B)扱い、回復点の被験体規模対最小回復容量のべき乗則を報告専用に当てはめる。判定文言は(M2)設計時の採決材料とし、この測定だけで研究計画は書き換えない。"
 }
 ```

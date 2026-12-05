@@ -36,7 +36,16 @@ RUNGS = ("affine20", "hidden24", "hidden48", "hidden96")
 # M1-gの漸近段(仕様会議第2回・決定3): 幅延長(h=16/32)と2層隠れ(h=4/8の2層)。
 M1G_HIDDEN_WIDTHS = (16, 32)
 M1G_RUNGS = ("hidden192", "hidden384", "hidden96x2", "hidden192x2")
+# M1-hの補間段(仕様会議第3回・決定16): 回復境界付近(線形16・アフィン20の間と下)を埋める。
+# いずれもアフィン20ベクトル(A行優先16+b4)の先頭(n)成分だけを自由とし、残りは恒等の値
+# (Aは単位行列、bは零)に固定する入れ子の部分族。恒等初期化は正確に恒等で、(n)=16は(linear16)の
+# 自由度に当たる。
+M1H_RUNGS = ("linear12", "linear14", "affine18")
+M1H_FREE_PREFIX = {"linear12": 12, "linear14": 14, "affine18": 18}
 PARAMS_BY_RUNG = {
+    "linear12": 12,
+    "linear14": 14,
+    "affine18": 18,
     "affine20": 20,
     "hidden24": 24,
     "hidden48": 48,
@@ -84,6 +93,8 @@ def identity_params(rung: str) -> tuple[float, ...]:
     if rung == "affine20":
         A = tuple((1.0 if i == j else 0.0) for i in range(4) for j in range(4))
         return A + (0.0, 0.0, 0.0, 0.0)
+    if rung in M1H_FREE_PREFIX:
+        return identity_params("affine20")[: M1H_FREE_PREFIX[rung]]
     h = _layer_width(rung)
     n_layers = 2 if rung.endswith("x2") else 1
     out = []
@@ -101,6 +112,11 @@ def identity_distance(rung: str, params: Sequence[float]) -> float:
 
 def make_kappa(rung: str, params: Sequence[float]) -> Callable:
     """パラメータからゲージ写像kappa(単位四元数->単位四元数)を作る。"""
+    if rung in M1H_FREE_PREFIX:
+        n = M1H_FREE_PREFIX[rung]
+        if len(params) != n:
+            raise ValueError(f"段{rung}のパラメータ数が不正: {len(params)}")
+        return make_kappa("affine20", tuple(params) + identity_params("affine20")[n:])
     if rung == "affine20":
         if len(params) != 20:
             raise ValueError(f"段affine20のパラメータ数が不正: {len(params)}")
@@ -406,8 +422,11 @@ def high_curve(
     for rung in rungs:
         rung_iters = iters if iters_by_rung is None else iters_by_rung[rung]
         for lam in lambdas:
+            # (nichika-scorer)が知る段は旧8段のみ。M1-hの補間段は(python)正本で評価する((bit)同一の範囲内)。
             scorer = (
-                _GaugeScorer(rung=rung, lam=float(lam), thetas=thetas, cache=cache) if use_scorer else None
+                _GaugeScorer(rung=rung, lam=float(lam), thetas=thetas, cache=cache)
+                if use_scorer and rung not in M1H_FREE_PREFIX
+                else None
             )
             opt = high_optimize(
                 f, rung=rung, lam=lam, thetas=thetas, iters=rung_iters, sigma=sigma,
