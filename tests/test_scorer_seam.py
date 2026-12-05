@@ -5,6 +5,7 @@
 全8段x(lambda)0/0.01/0.1の24条件で完全一致することを検査する。
 (nichika_scorer)が無い機械ではスキップする(現行の純標準ライブラリ検収を保つ)。
 """
+import os
 import unittest
 
 from nichika.rungs import M1G_RUNGS, RUNGS, build_opt_cache, high_optimize
@@ -15,6 +16,15 @@ try:
     from nichika_scorer import GaugeScorer
 except ImportError:
     GaugeScorer = None
+
+# CI(と検収機)は(NICHIKA_REQUIRE_SCORER=1)で未導入を失敗にする(前提化)。
+REQUIRED = os.environ.get("NICHIKA_REQUIRE_SCORER") == "1"
+
+
+class TestScorerRequired(unittest.TestCase):
+    def test_installed_when_required(self):
+        if REQUIRED:
+            self.assertIsNotNone(GaugeScorer, "nichika_scorerが前提だが未導入")
 
 
 @unittest.skipIf(GaugeScorer is None, "nichika_scorer未導入")
