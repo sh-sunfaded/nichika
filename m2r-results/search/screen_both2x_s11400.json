@@ -1,0 +1,57 @@
+{
+ "version": "m2r2-2026-12-14",
+ "kind": "screen",
+ "candidate": {
+  "key": "both2x_s11400",
+  "label": "両x2(隠れ4層・幅48)・11400ステップ",
+  "sizes": [
+   8,
+   48,
+   48,
+   48,
+   48,
+   4
+  ],
+  "steps": 11400,
+  "seed_subject": 22230,
+  "seed_train": 22330
+ },
+ "steps": 11400,
+ "scale": {
+  "weights": 7684,
+  "hidden_layers": 4,
+  "hidden_width": 48
+ },
+ "identity_per_theta": {
+  "0.05": {
+   "nontriv_med": 0.025108,
+   "consistency_med": 0.145474,
+   "hom_med": 0.000741,
+   "cross_null_med": 1.336451
+  },
+  "0.1": {
+   "nontriv_med": 0.050181,
+   "consistency_med": 0.150175,
+   "hom_med": 0.001388,
+   "cross_null_med": 1.28034
+  },
+  "0.2": {
+   "nontriv_med": 0.100529,
+   "consistency_med": 0.148669,
+   "hom_med": 0.002801,
+   "cross_null_med": 1.249679
+  },
+  "0.4": {
+   "nontriv_med": 0.200628,
+   "consistency_med": 0.141931,
+   "hom_med": 0.005666,
+   "cross_null_med": 1.438545
+  }
+ },
+ "identity_verdict": "NON_CLOSURE",
+ "identity_cons_max": 0.150175,
+ "identity_nonclosed": true,
+ "scoring_path": "python",
+ "smoke": false,
+ "elapsed_seconds": 237.4
+}

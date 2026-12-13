@@ -4,7 +4,7 @@ import json
 import os
 import unittest
 
-from nichika import capacity, m1c, m1d, m1e, m1f, m1g, m1h, m2, m2r, rungs, verdict
+from nichika import capacity, m1c, m1d, m1e, m1f, m1g, m1h, m2, m2r, m2r2, rungs, verdict
 from nichika.measure import DEFAULT_THETAS, TASK2_ANGLES_RAD, TASK2_AXIS
 from nichika.stats import B_DEFAULT, CI_LEVEL
 
@@ -41,9 +41,10 @@ class TestFreeze(unittest.TestCase):
         cls.m1h_block = cls.blocks["m1h-runner-2026-12-05"]
         cls.m2_block = cls.blocks["m2-runner-2026-12-05"]
         cls.m2r_block = cls.blocks["m2r-runner-2026-12-06"]
+        cls.m2r2_block = cls.blocks["m2r2-runner-2026-12-14"]
 
     def test_block_count(self):
-        self.assertEqual(len(self.blocks), 9)
+        self.assertEqual(len(self.blocks), 10)
 
     def test_version(self):
         self.assertEqual(self.block["version"], "m1c-2026-12-03")
@@ -287,6 +288,31 @@ class TestFreeze(unittest.TestCase):
         self.assertEqual(b["judgments"]["main_rule"], m2r.MAIN_RULE)
         self.assertEqual(b["preliminary_check"]["detection_power"]["control_pos_rate"], 1.0)
         self.assertEqual(b["preliminary_check"]["detection_power"]["control_neg_rate"], 0.0)
+
+    def test_m2r2_block_matches_code(self):
+        b = self.m2r2_block
+        root = os.path.join(os.path.dirname(__file__), "..")
+        for rel, expected in b["analysis_files"].items():
+            actual = hashlib.sha256(open(os.path.join(root, rel), "rb").read()).hexdigest()
+            self.assertEqual(actual, expected, rel)
+        self.assertNotIn("nichika/m2r2.py", self.block["analysis_files"])
+        self.assertNotIn("nichika/m2r2.py", self.m2r_block["analysis_files"])
+        self.assertEqual(b["search"]["candidates"], [dict(c) for c in m2r2.EXTRA_CANDIDATES])
+        self.assertEqual(set(b["search"]["identity_cons_max"]), set(m2r2.EXTRA_KEYS))
+        self.assertEqual(b["selection"]["selected"], m2r2.SECOND_POINTS[0])
+        self.assertEqual([s["key"] for s in b["subjects"]["second"]], list(m2r2.SECOND_POINTS))
+        for s in b["subjects"]["second"]:
+            k = m2r2.load_kappa(s["key"])
+            self.assertEqual((k["rung"], k["lam"]), (s["kappa_rung"], s["lam"]))
+            self.assertEqual(m2r.params_sha(k["params"]), s["kappa_params_sha"])
+            self.assertAlmostEqual(k["absorption"], s["absorption"], places=5)
+            self.assertEqual(m2r2.proposal_seed_base(s["key"]), s["seed_base"])
+            self.assertIn(s["seed_base"], m2r.SEED_BASE_SUBJECTS)
+            c = m2r2.candidate(s["key"])
+            self.assertEqual((c["sizes"], c["steps"], c["seed_subject"], c["seed_train"]), (s["sizes"], s["steps"], s["seed_subject"], s["seed_train"]))
+        self.assertEqual(b["judgments"]["main"], [m2r.VERDICT_RISE, m2r.VERDICT_NO_RISE])
+        self.assertEqual(b["judgments"]["main_rule"], m2r.MAIN_RULE)
+        self.assertEqual(b["judgments"]["points"], list(m2r2.MAIN_POINTS))
 
 
 if __name__ == "__main__":

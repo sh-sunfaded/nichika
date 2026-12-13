@@ -1,0 +1,57 @@
+{
+ "version": "m2r2-2026-12-14",
+ "kind": "screen",
+ "candidate": {
+  "key": "both2x_s10500",
+  "label": "両x2(隠れ4層・幅48)・10500ステップ",
+  "sizes": [
+   8,
+   48,
+   48,
+   48,
+   48,
+   4
+  ],
+  "steps": 10500,
+  "seed_subject": 22290,
+  "seed_train": 22390
+ },
+ "steps": 10500,
+ "scale": {
+  "weights": 7684,
+  "hidden_layers": 4,
+  "hidden_width": 48
+ },
+ "identity_per_theta": {
+  "0.05": {
+   "nontriv_med": 0.024842,
+   "consistency_med": 0.180921,
+   "hom_med": 0.000651,
+   "cross_null_med": 1.322138
+  },
+  "0.1": {
+   "nontriv_med": 0.04959,
+   "consistency_med": 0.181053,
+   "hom_med": 0.001683,
+   "cross_null_med": 1.292901
+  },
+  "0.2": {
+   "nontriv_med": 0.099143,
+   "consistency_med": 0.174879,
+   "hom_med": 0.002699,
+   "cross_null_med": 1.266666
+  },
+  "0.4": {
+   "nontriv_med": 0.197372,
+   "consistency_med": 0.167982,
+   "hom_med": 0.005334,
+   "cross_null_med": 1.473623
+  }
+ },
+ "identity_verdict": "NON_CLOSURE",
+ "identity_cons_max": 0.181053,
+ "identity_nonclosed": true,
+ "scoring_path": "python",
+ "smoke": false,
+ "elapsed_seconds": 195.8
+}

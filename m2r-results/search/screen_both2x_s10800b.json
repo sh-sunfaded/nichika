@@ -1,0 +1,57 @@
+{
+ "version": "m2r2-2026-12-14",
+ "kind": "screen",
+ "candidate": {
+  "key": "both2x_s10800b",
+  "label": "両x2(隠れ4層・幅48)・10800ステップ(別の乱数種)",
+  "sizes": [
+   8,
+   48,
+   48,
+   48,
+   48,
+   4
+  ],
+  "steps": 10800,
+  "seed_subject": 22260,
+  "seed_train": 22360
+ },
+ "steps": 10800,
+ "scale": {
+  "weights": 7684,
+  "hidden_layers": 4,
+  "hidden_width": 48
+ },
+ "identity_per_theta": {
+  "0.05": {
+   "nontriv_med": 0.024693,
+   "consistency_med": 0.155691,
+   "hom_med": 0.000433,
+   "cross_null_med": 1.336616
+  },
+  "0.1": {
+   "nontriv_med": 0.049523,
+   "consistency_med": 0.15674,
+   "hom_med": 0.001078,
+   "cross_null_med": 1.239978
+  },
+  "0.2": {
+   "nontriv_med": 0.098944,
+   "consistency_med": 0.157827,
+   "hom_med": 0.002083,
+   "cross_null_med": 1.276104
+  },
+  "0.4": {
+   "nontriv_med": 0.198169,
+   "consistency_med": 0.157526,
+   "hom_med": 0.00433,
+   "cross_null_med": 1.450076
+  }
+ },
+ "identity_verdict": "NON_CLOSURE",
+ "identity_cons_max": 0.157827,
+ "identity_nonclosed": true,
+ "scoring_path": "python",
+ "smoke": false,
+ "elapsed_seconds": 210.2
+}
