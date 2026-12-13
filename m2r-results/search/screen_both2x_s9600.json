@@ -1,0 +1,57 @@
+{
+ "version": "m2r-2026-12-06",
+ "kind": "screen",
+ "candidate": {
+  "key": "both2x_s9600",
+  "label": "両x2(隠れ4層・幅48)・9600ステップ",
+  "sizes": [
+   8,
+   48,
+   48,
+   48,
+   48,
+   4
+  ],
+  "steps": 9600,
+  "seed_subject": 22020,
+  "seed_train": 22120
+ },
+ "steps": 9600,
+ "scale": {
+  "weights": 7684,
+  "hidden_layers": 4,
+  "hidden_width": 48
+ },
+ "identity_per_theta": {
+  "0.05": {
+   "nontriv_med": 0.024474,
+   "consistency_med": 0.171687,
+   "hom_med": 0.000475,
+   "cross_null_med": 1.310185
+  },
+  "0.1": {
+   "nontriv_med": 0.048997,
+   "consistency_med": 0.173117,
+   "hom_med": 0.001099,
+   "cross_null_med": 1.276007
+  },
+  "0.2": {
+   "nontriv_med": 0.097665,
+   "consistency_med": 0.174059,
+   "hom_med": 0.00272,
+   "cross_null_med": 1.238868
+  },
+  "0.4": {
+   "nontriv_med": 0.19564,
+   "consistency_med": 0.165032,
+   "hom_med": 0.004096,
+   "cross_null_med": 1.462426
+  }
+ },
+ "identity_verdict": "NON_CLOSURE",
+ "identity_cons_max": 0.174059,
+ "identity_nonclosed": true,
+ "scoring_path": "python",
+ "smoke": false,
+ "elapsed_seconds": 169.5
+}

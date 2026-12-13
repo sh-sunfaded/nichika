@@ -505,3 +505,380 @@ tests/test_freeze.py が定数のコード突合を行う。
   "preregistration": "(M2)の定性文言(決定17)=(B)の被験体(幅x2・両x2)に(kappa)付き提案器の受理率は上昇する。照合して外れた場合は(M1)の容量曲線の解釈を再審する(1.11)。"
 }
 ```
+
+
+## 別凍結ブロック9(M2R再照合ランナー)
+
+(M2)再照合(2026-12-06起票・仕様会議第5回・決定27〜30、実装と封印は2026-12-14)。修正定義(恒等段が非閉包の被験体
+のみ回復点を持つ)で新規被験体を探索し、回復点を持った被験体に(M2)と同一の受理率ベンチを当てる。受理器・
+提案の単位・標本規模・対照は(M2)と同一。被験体と(kappa)の段・(lambda)・提案の乱数種の基点・予備実測の値を
+本測定の前に封印する。nichika/m2r.py は本ブロックに新規採録(ブロック1は変更しない)。tests/test_freeze.py が突合する。
+
+```json
+{
+  "version": "m2r-runner-2026-12-06",
+  "task": "product",
+  "analysis_files": {
+    "nichika/m2r.py": "211bbde2e58ad0dff3ac83b3c7be15088ebd744f4ee9245e65b7b517cdc21361"
+  },
+  "modified_definition": {
+    "rule": "回復点の成立条件に恒等段が非閉包(検定標本の一貫性の掃引角最大が閾値0.15超)を追加。閾値以下は回復点なし(決定27)",
+    "identity_threshold": 0.15,
+    "identity_reading": "恒等段=(kappa)なしの被験体、検定標本40x30(SEED_MEASURE 9802)の一貫性の掃引角最大"
+  },
+  "search": {
+    "axes": [
+      "学習ステップの短縮(候補軸1)",
+      "幅の変更(候補軸2、幅60)"
+    ],
+    "candidates": [
+      {
+        "key": "width3x_s9600",
+        "label": "幅x3(隠れ2層・幅72)・9600ステップ",
+        "sizes": [
+          8,
+          72,
+          72,
+          4
+        ],
+        "steps": 9600,
+        "seed_subject": 22000,
+        "seed_train": 22100
+      },
+      {
+        "key": "width3x_s4800",
+        "label": "幅x3(隠れ2層・幅72)・4800ステップ",
+        "sizes": [
+          8,
+          72,
+          72,
+          4
+        ],
+        "steps": 4800,
+        "seed_subject": 22010,
+        "seed_train": 22110
+      },
+      {
+        "key": "both2x_s9600",
+        "label": "両x2(隠れ4層・幅48)・9600ステップ",
+        "sizes": [
+          8,
+          48,
+          48,
+          48,
+          48,
+          4
+        ],
+        "steps": 9600,
+        "seed_subject": 22020,
+        "seed_train": 22120
+      },
+      {
+        "key": "both2x_s4800",
+        "label": "両x2(隠れ4層・幅48)・4800ステップ",
+        "sizes": [
+          8,
+          48,
+          48,
+          48,
+          48,
+          4
+        ],
+        "steps": 4800,
+        "seed_subject": 22030,
+        "seed_train": 22130
+      },
+      {
+        "key": "both2x_s12000",
+        "label": "両x2(隠れ4層・幅48)・12000ステップ",
+        "sizes": [
+          8,
+          48,
+          48,
+          48,
+          48,
+          4
+        ],
+        "steps": 12000,
+        "seed_subject": 22040,
+        "seed_train": 22140
+      },
+      {
+        "key": "width3x_s7200",
+        "label": "幅x3(隠れ2層・幅72)・7200ステップ",
+        "sizes": [
+          8,
+          72,
+          72,
+          4
+        ],
+        "steps": 7200,
+        "seed_subject": 22050,
+        "seed_train": 22150
+      },
+      {
+        "key": "width2x_s14400",
+        "label": "幅x2(隠れ2層・幅48)・14400ステップ",
+        "sizes": [
+          8,
+          48,
+          48,
+          4
+        ],
+        "steps": 14400,
+        "seed_subject": 22060,
+        "seed_train": 22160
+      },
+      {
+        "key": "width2x_s9600",
+        "label": "幅x2(隠れ2層・幅48)・9600ステップ",
+        "sizes": [
+          8,
+          48,
+          48,
+          4
+        ],
+        "steps": 9600,
+        "seed_subject": 22070,
+        "seed_train": 22170
+      },
+      {
+        "key": "both2x_s10800",
+        "label": "両x2(隠れ4層・幅48)・10800ステップ",
+        "sizes": [
+          8,
+          48,
+          48,
+          48,
+          48,
+          4
+        ],
+        "steps": 10800,
+        "seed_subject": 22080,
+        "seed_train": 22180
+      },
+      {
+        "key": "width3x_s8400",
+        "label": "幅x3(隠れ2層・幅72)・8400ステップ",
+        "sizes": [
+          8,
+          72,
+          72,
+          4
+        ],
+        "steps": 8400,
+        "seed_subject": 22090,
+        "seed_train": 22190
+      },
+      {
+        "key": "width2x_s16800",
+        "label": "幅x2(隠れ2層・幅48)・16800ステップ",
+        "sizes": [
+          8,
+          48,
+          48,
+          4
+        ],
+        "steps": 16800,
+        "seed_subject": 22200,
+        "seed_train": 22300
+      },
+      {
+        "key": "width2p5x_s14400",
+        "label": "幅x2.5(隠れ2層・幅60)・14400ステップ",
+        "sizes": [
+          8,
+          60,
+          60,
+          4
+        ],
+        "steps": 14400,
+        "seed_subject": 22210,
+        "seed_train": 22310
+      }
+    ],
+    "seed_rule": "候補番号k=10b+j(j=0..9)に対しsubject=22000+200b+10j、train=22100+200b+10j。既存の採番(M2の帯12000〜17200)の続きで独立",
+    "ladder": "(M1-h)と同一の全格子(12段、(lambda)掃引0/0.01/0.1、焼きなまし、較正比ガード)。評価器の経路は(scorer)、補間段はpython",
+    "identity_cons_max": {
+      "width3x_s9600": 0.149204,
+      "width3x_s4800": 0.231249,
+      "both2x_s9600": 0.174059,
+      "both2x_s4800": 0.188772,
+      "both2x_s12000": 0.141058,
+      "width3x_s7200": 0.181232,
+      "width2x_s14400": 0.173265,
+      "width2x_s9600": 0.207887,
+      "both2x_s10800": 0.153846,
+      "width3x_s8400": 0.162554,
+      "width2x_s16800": 0.163906,
+      "width2p5x_s14400": 0.165277
+    },
+    "ladder_result": {
+      "width3x_s9600": {
+        "status": "identity_closed",
+        "rung": null,
+        "recovered_lambdas": []
+      },
+      "width3x_s4800": {
+        "status": "no_recovery",
+        "rung": null,
+        "recovered_lambdas": []
+      },
+      "both2x_s9600": {
+        "status": "no_recovery",
+        "rung": null,
+        "recovered_lambdas": []
+      },
+      "both2x_s4800": {
+        "status": "no_recovery",
+        "rung": null,
+        "recovered_lambdas": []
+      },
+      "both2x_s12000": {
+        "status": "identity_closed",
+        "rung": null,
+        "recovered_lambdas": []
+      },
+      "width3x_s7200": {
+        "status": "no_recovery",
+        "rung": null,
+        "recovered_lambdas": []
+      },
+      "width2x_s14400": {
+        "status": "no_recovery",
+        "rung": null,
+        "recovered_lambdas": []
+      },
+      "width2x_s9600": {
+        "status": "no_recovery",
+        "rung": null,
+        "recovered_lambdas": []
+      },
+      "both2x_s10800": {
+        "status": "recovered",
+        "rung": "affine20",
+        "recovered_lambdas": [
+          0.0,
+          0.1
+        ]
+      },
+      "width3x_s8400": {
+        "status": "no_recovery",
+        "rung": null,
+        "recovered_lambdas": []
+      },
+      "width2x_s16800": {
+        "status": "no_recovery",
+        "rung": null,
+        "recovered_lambdas": []
+      },
+      "width2p5x_s14400": {
+        "status": "no_recovery",
+        "rung": null,
+        "recovered_lambdas": []
+      }
+    }
+  },
+  "subjects": {
+    "main": [
+      {
+        "key": "both2x_s10800",
+        "sizes": [
+          8,
+          48,
+          48,
+          48,
+          48,
+          4
+        ],
+        "steps": 10800,
+        "seed_subject": 22080,
+        "seed_train": 22180,
+        "kappa_rung": "affine20",
+        "lam": 0.0,
+        "kappa_params_sha": "9dab6f1dd20b47e9",
+        "identity_cons": 0.153846,
+        "recovered_cons": 0.149597,
+        "absorption": 0.027619,
+        "source": "m2r-results/search/ladder_both2x_s10800.json"
+      }
+    ],
+    "kappa_rung_rule": "修正定義の最小回復容量の段",
+    "lambda_rule": "回復した(lambda)のうち最適化スコアが最良(最小)のもの",
+    "second_subject": "1点目の結果を見て本人に確認(判断ゲート)。追加時の提案基点は19000"
+  },
+  "proposal": {
+    "r": 500,
+    "n_x": 6,
+    "n_g": 4,
+    "thetas": [
+      0.05,
+      0.1,
+      0.2,
+      0.4
+    ],
+    "acceptor": "classify (frozen, M1-c): accept iff verdict A on the whole sweep",
+    "unit": "(M2)と同一(1提案=掃引角4点x攪動4個x入力標本6個、独立な乱数種)"
+  },
+  "seeds": {
+    "proposal": "基点+提案番号(0..R-1)",
+    "base_subjects": [
+      18000,
+      19000
+    ],
+    "base_controls": {
+      "control_pos": 20000,
+      "control_neg": 21000
+    },
+    "negative_control_subject": 17100,
+    "bootstrap": 21500
+  },
+  "pairing": "(kappa)なし/付きは同一の乱数種(試験で機械保証)",
+  "controls": {
+    "positive": "ExactProductSubject((M2)と同一)",
+    "negative": "学習なしの乱数NN([8,24,24,4]、seed 17100、(M2)と同一)"
+  },
+  "interval": {
+    "rate": "Wilson 95%",
+    "difference": "提案番号で対応づけた対応ブートストラップ(percentile、B=2000、seed 21500)95%",
+    "rise_rule": "差の区間の下端が0超=上昇"
+  },
+  "absorption": {
+    "formula": "(恒等段の一貫性-回復段の一貫性)/恒等段の一貫性(決定25)",
+    "reading": "探索の容量階梯部品の検定標本の一貫性を掃引角最大で読み、再計算しない"
+  },
+  "judgments": {
+    "main": [
+      "上昇した",
+      "上昇しなかった"
+    ],
+    "main_rule": "測った新規点の全てで受理率差の区間の下端が0超なら「上昇した」、1点でも0超でなければ「上昇しなかった」"
+  },
+  "parts": {
+    "search": "m2r-results/search/screen_<key>.json, ladder_<key>.json",
+    "main": "m2r-results/parts/<key>.json(被験体1点と対照2種の計3部品)",
+    "report": "m2r-results/m2r-report.json"
+  },
+  "preliminary_check": {
+    "detection_power": {
+      "size": "n_x=6, n_g=4, R=100",
+      "control_pos_rate": 1.0,
+      "control_neg_rate": 0.0
+    },
+    "ceiling_floor": {
+      "size": "n_x=6, n_g=4, R=100, base 18000",
+      "both2x_s10800": {
+        "plain": 0.34,
+        "with_kappa": 0.4,
+        "diff": 0.06,
+        "ci": [
+          -0.06,
+          0.17
+        ]
+      },
+      "note": "(kappa)なしは天井・床に張り付かないので標本規模と(R)は(M2)のまま。予備実測の値で本測定の結果ではない"
+    }
+  },
+  "preregistration": "決定27=修正定義の分類(B)(恒等段が非閉包で回復点を持つ被験体)にラッパー(kappa)を付けた提案器は、(M2)の受理率ベンチで受理率が上昇する。決定17は不成立の履歴として残置。"
+}
+```

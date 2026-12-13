@@ -1,0 +1,55 @@
+{
+ "version": "m2r-2026-12-06",
+ "kind": "screen",
+ "candidate": {
+  "key": "width3x_s9600",
+  "label": "幅x3(隠れ2層・幅72)・9600ステップ",
+  "sizes": [
+   8,
+   72,
+   72,
+   4
+  ],
+  "steps": 9600,
+  "seed_subject": 22000,
+  "seed_train": 22100
+ },
+ "steps": 9600,
+ "scale": {
+  "weights": 6196,
+  "hidden_layers": 2,
+  "hidden_width": 72
+ },
+ "identity_per_theta": {
+  "0.05": {
+   "nontriv_med": 0.025021,
+   "consistency_med": 0.142635,
+   "hom_med": 0.000699,
+   "cross_null_med": 1.350891
+  },
+  "0.1": {
+   "nontriv_med": 0.049863,
+   "consistency_med": 0.149204,
+   "hom_med": 0.00139,
+   "cross_null_med": 1.287198
+  },
+  "0.2": {
+   "nontriv_med": 0.099778,
+   "consistency_med": 0.142984,
+   "hom_med": 0.002784,
+   "cross_null_med": 1.277612
+  },
+  "0.4": {
+   "nontriv_med": 0.199322,
+   "consistency_med": 0.144628,
+   "hom_med": 0.004649,
+   "cross_null_med": 1.449268
+  }
+ },
+ "identity_verdict": "A",
+ "identity_cons_max": 0.149204,
+ "identity_nonclosed": false,
+ "scoring_path": "python",
+ "smoke": false,
+ "elapsed_seconds": 103.9
+}
