@@ -1,0 +1,180 @@
+{
+ "version": "t1-runner-2026-12-14",
+ "generated": "2026-12-13",
+ "registration": {
+  "document": "THEORY-TRUST.md",
+  "section": "8.2",
+  "commit": "345a98642f0048c7700bd60c058497719214a0bb",
+  "block_sha256": "5548e6cc2bec3c4d919887495d9ce0f96e8a98ca86bb4d66ec9f860a993afb41"
+ },
+ "protocol": {
+  "r": 500,
+  "n_x": 6,
+  "n_g": 4,
+  "thetas": [
+   0.05,
+   0.1,
+   0.2,
+   0.4
+  ],
+  "task": "product"
+ },
+ "subjects": {
+  "width2x_s21600": {
+   "label": "T1",
+   "seed_base": 50000,
+   "identity": {
+    "identity_cons_max": 0.150779,
+    "recorded": 0.150779,
+    "registered_M": 0.150779,
+    "match": true
+   },
+   "plain": {
+    "n": 500,
+    "accepted": 216,
+    "rate": 0.432,
+    "wilson": [
+     0.3892622534060545,
+     0.47577465691295
+    ],
+    "cons_max_median": 0.1532885
+   },
+   "p1_interval": [
+    120,
+    337
+   ],
+   "kappa": {
+    "point_key": "width2x_s21600",
+    "rung": "linear12",
+    "lam": 0.1,
+    "identity_cons": 0.150779,
+    "recovered_cons": 0.149023,
+    "absorption": 0.01164618415031276,
+    "recovered_lambdas": [
+     0.1
+    ],
+    "source": "m2r-results/search/ladder_width2x_s21600.json"
+   },
+   "kappa_params_sha": "6d7e9c662d5a6548",
+   "with_kappa": {
+    "n": 500,
+    "accepted": 208,
+    "rate": 0.416,
+    "wilson": [
+     0.37359746646616937,
+     0.45968342275142443
+    ],
+    "cons_max_median": 0.153876
+   },
+   "difference": {
+    "diff": -0.016,
+    "ci_low": -0.042,
+    "ci_high": 0.006,
+    "gained": 15,
+    "lost": 23,
+    "n": 500,
+    "ci_level": 0.95,
+    "method": "paired percentile bootstrap"
+   },
+   "kappa_role": "報告専用(符号は予言していない)"
+  },
+  "width2x_s19200": {
+   "label": "T2",
+   "seed_base": 51000,
+   "identity": {
+    "identity_cons_max": 0.151492,
+    "recorded": 0.151492,
+    "registered_M": 0.151492,
+    "match": true
+   },
+   "plain": {
+    "n": 500,
+    "accepted": 134,
+    "rate": 0.268,
+    "wilson": [
+     0.2310539731603579,
+     0.30848372086918663
+    ],
+    "cons_max_median": 0.1645415
+   },
+   "p1_interval": [
+    112,
+    333
+   ],
+   "kappa": {
+    "point_key": "width2x_s19200",
+    "rung": "hidden384",
+    "lam": 0.0,
+    "identity_cons": 0.151492,
+    "recovered_cons": 0.148608,
+    "absorption": 0.019037308900800028,
+    "recovered_lambdas": [
+     0.0
+    ],
+    "source": "m2r-results/search/ladder_width2x_s19200.json"
+   },
+   "kappa_params_sha": "9a31497c14cb460d",
+   "with_kappa": {
+    "n": 500,
+    "accepted": 118,
+    "rate": 0.236,
+    "wilson": [
+     0.20088129521156084,
+     0.27514435661516223
+    ],
+    "cons_max_median": 0.16638350000000002
+   },
+   "difference": {
+    "diff": -0.032,
+    "ci_low": -0.062,
+    "ci_high": -0.002,
+    "gained": 19,
+    "lost": 35,
+    "n": 500,
+    "ci_level": 0.95,
+    "method": "paired percentile bootstrap"
+   },
+   "kappa_role": "報告専用(符号は予言していない)"
+  },
+  "both2x_s10800b": {
+   "label": "T3",
+   "seed_base": 52000,
+   "identity": {
+    "identity_cons_max": 0.157827,
+    "recorded": 0.157827,
+    "registered_M": 0.157827,
+    "match": true
+   },
+   "plain": {
+    "n": 500,
+    "accepted": 158,
+    "rate": 0.316,
+    "wilson": [
+     0.27678362782353494,
+     0.3580221295102418
+    ],
+    "cons_max_median": 0.16090949999999998
+   },
+   "p1_interval": [
+    66,
+    264
+   ]
+  }
+ },
+ "identity_rule": "学習し直した恒等段の一貫性(検定標本の掃引角最大、小数6桁)が探索の記録と一致しない構成があれば判定を出さない",
+ "f5_rule": "P1・P2のいずれかが「不支持」なら、第4段階の設計は保ったまま理論を修正する(段階の再設計はしない)。修正は新しい理論文書と新しい事前登録で行い、外れた予測文言と判定は履歴として残す。両方「支持」なら理論は修正しない。",
+ "judgement": {
+  "P1": {
+   "inside": {
+    "width2x_s21600": true,
+    "width2x_s19200": true,
+    "both2x_s10800b": true
+   },
+   "verdict": "支持"
+  },
+  "P2": {
+   "total": 508,
+   "verdict": "支持"
+  }
+ }
+}
