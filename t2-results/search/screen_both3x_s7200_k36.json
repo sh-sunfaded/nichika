@@ -1,0 +1,57 @@
+{
+ "version": "t2-2026-12-14",
+ "kind": "screen",
+ "candidate": {
+  "key": "both3x_s7200_k36",
+  "label": "両x3(隠れ6層・幅72)・7200ステップ(候補番号36)",
+  "sizes": [
+   8,
+   72,
+   72,
+   72,
+   72,
+   72,
+   72,
+   4
+  ],
+  "steps": 7200,
+  "seed_subject": 22660,
+  "seed_train": 22760,
+  "candidate_number": 36
+ },
+ "steps": 7200,
+ "scale": {
+  "weights": 27220,
+  "hidden_layers": 6,
+  "hidden_width": 72
+ },
+ "identity_per_theta": {
+  "0.05": {
+   "nontriv_med": 0.024525,
+   "consistency_med": 0.126461,
+   "hom_med": 0.000451,
+   "cross_null_med": 1.338261
+  },
+  "0.1": {
+   "nontriv_med": 0.04901,
+   "consistency_med": 0.126915,
+   "hom_med": 0.001032,
+   "cross_null_med": 1.276572
+  },
+  "0.2": {
+   "nontriv_med": 0.097926,
+   "consistency_med": 0.127042,
+   "hom_med": 0.001402,
+   "cross_null_med": 1.260403
+  },
+  "0.4": {
+   "nontriv_med": 0.195677,
+   "consistency_med": 0.12498,
+   "hom_med": 0.003866,
+   "cross_null_med": 1.466282
+  }
+ },
+ "identity_verdict": "A",
+ "identity_cons_max": 0.127042,
+ "elapsed_seconds": 419.9
+}

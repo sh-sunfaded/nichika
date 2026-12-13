@@ -1,0 +1,57 @@
+{
+ "version": "t2-2026-12-14",
+ "kind": "screen",
+ "candidate": {
+  "key": "both3x_s14400_k39",
+  "label": "両x3(隠れ6層・幅72)・14400ステップ(候補番号39)",
+  "sizes": [
+   8,
+   72,
+   72,
+   72,
+   72,
+   72,
+   72,
+   4
+  ],
+  "steps": 14400,
+  "seed_subject": 22690,
+  "seed_train": 22790,
+  "candidate_number": 39
+ },
+ "steps": 14400,
+ "scale": {
+  "weights": 27220,
+  "hidden_layers": 6,
+  "hidden_width": 72
+ },
+ "identity_per_theta": {
+  "0.05": {
+   "nontriv_med": 0.024965,
+   "consistency_med": 0.106174,
+   "hom_med": 0.000338,
+   "cross_null_med": 1.324035
+  },
+  "0.1": {
+   "nontriv_med": 0.049862,
+   "consistency_med": 0.105016,
+   "hom_med": 0.000577,
+   "cross_null_med": 1.291443
+  },
+  "0.2": {
+   "nontriv_med": 0.099838,
+   "consistency_med": 0.107968,
+   "hom_med": 0.001763,
+   "cross_null_med": 1.248222
+  },
+  "0.4": {
+   "nontriv_med": 0.199012,
+   "consistency_med": 0.106389,
+   "hom_med": 0.002892,
+   "cross_null_med": 1.465373
+  }
+ },
+ "identity_verdict": "A",
+ "identity_cons_max": 0.107968,
+ "elapsed_seconds": 847.5
+}

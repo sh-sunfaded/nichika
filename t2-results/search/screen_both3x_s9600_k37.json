@@ -1,0 +1,57 @@
+{
+ "version": "t2-2026-12-14",
+ "kind": "screen",
+ "candidate": {
+  "key": "both3x_s9600_k37",
+  "label": "両x3(隠れ6層・幅72)・9600ステップ(候補番号37)",
+  "sizes": [
+   8,
+   72,
+   72,
+   72,
+   72,
+   72,
+   72,
+   4
+  ],
+  "steps": 9600,
+  "seed_subject": 22670,
+  "seed_train": 22770,
+  "candidate_number": 37
+ },
+ "steps": 9600,
+ "scale": {
+  "weights": 27220,
+  "hidden_layers": 6,
+  "hidden_width": 72
+ },
+ "identity_per_theta": {
+  "0.05": {
+   "nontriv_med": 0.024701,
+   "consistency_med": 0.147188,
+   "hom_med": 0.00056,
+   "cross_null_med": 1.304237
+  },
+  "0.1": {
+   "nontriv_med": 0.049416,
+   "consistency_med": 0.145351,
+   "hom_med": 0.001084,
+   "cross_null_med": 1.273445
+  },
+  "0.2": {
+   "nontriv_med": 0.099231,
+   "consistency_med": 0.143489,
+   "hom_med": 0.003013,
+   "cross_null_med": 1.254069
+  },
+  "0.4": {
+   "nontriv_med": 0.197747,
+   "consistency_med": 0.140356,
+   "hom_med": 0.005083,
+   "cross_null_med": 1.43221
+  }
+ },
+ "identity_verdict": "A",
+ "identity_cons_max": 0.147188,
+ "elapsed_seconds": 549.8
+}

@@ -1,0 +1,57 @@
+{
+ "version": "t2-2026-12-14",
+ "kind": "screen",
+ "candidate": {
+  "key": "both3x_s12000_k38",
+  "label": "両x3(隠れ6層・幅72)・12000ステップ(候補番号38)",
+  "sizes": [
+   8,
+   72,
+   72,
+   72,
+   72,
+   72,
+   72,
+   4
+  ],
+  "steps": 12000,
+  "seed_subject": 22680,
+  "seed_train": 22780,
+  "candidate_number": 38
+ },
+ "steps": 12000,
+ "scale": {
+  "weights": 27220,
+  "hidden_layers": 6,
+  "hidden_width": 72
+ },
+ "identity_per_theta": {
+  "0.05": {
+   "nontriv_med": 0.024879,
+   "consistency_med": 0.101598,
+   "hom_med": 0.000422,
+   "cross_null_med": 1.338167
+  },
+  "0.1": {
+   "nontriv_med": 0.049643,
+   "consistency_med": 0.100059,
+   "hom_med": 0.000977,
+   "cross_null_med": 1.279487
+  },
+  "0.2": {
+   "nontriv_med": 0.099456,
+   "consistency_med": 0.098891,
+   "hom_med": 0.002333,
+   "cross_null_med": 1.26973
+  },
+  "0.4": {
+   "nontriv_med": 0.199521,
+   "consistency_med": 0.099531,
+   "hom_med": 0.005185,
+   "cross_null_med": 1.446983
+  }
+ },
+ "identity_verdict": "A",
+ "identity_cons_max": 0.101598,
+ "elapsed_seconds": 717.6
+}
