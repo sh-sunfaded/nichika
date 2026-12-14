@@ -1,0 +1,951 @@
+{
+ "version": "t3-2026-12-14",
+ "generated": "2026-12-14",
+ "registration": {
+  "document": "THEORY-TRUST.md",
+  "section": "8.6",
+  "commit": "24e94c8beb95b2683679f321fec801a041bfc899",
+  "block_sha256": "bbbc0dd87eb7bb40c63eab063b102f6af13d468231bec58230e84103bf865cd2",
+  "file_sha256_at_seal": "35ed744152ed2f4fe87e97807dce75e488fe6327a05dedaa95f8d8d2f10e6764"
+ },
+ "protocol": {
+  "r": 500,
+  "n_x": 6,
+  "n_g": 4,
+  "thetas": [
+   0.05,
+   0.1,
+   0.2,
+   0.4
+  ],
+  "task": "product",
+  "boot_b": 2000,
+  "boot_seed": 74500
+ },
+ "subjects": {
+  "both3x_k69": {
+   "selection": {
+    "point": "V1",
+    "subject": "both3x_k69",
+    "source": "t3-results/search",
+    "rung": "affine20",
+    "lam": 0.0,
+    "M_plain": 0.167423,
+    "M_kappa": 0.131403,
+    "D": 5.1579,
+    "phi_D": 1.0,
+    "sign_pred": 1,
+    "seed_base": 60000
+   },
+   "seed_base": 60000,
+   "m_check": {
+    "identity_cons_max": 0.167423,
+    "kappa_cons_max": 0.131403,
+    "selected_M_plain": 0.167423,
+    "selected_M_kappa": 0.131403,
+    "match": true
+   },
+   "kappa_params_sha": "65073223011d3663",
+   "plain": {
+    "n": 500,
+    "accepted": 69,
+    "rate": 0.138,
+    "wilson": [
+     0.11051800870339493,
+     0.17100201387718747
+    ],
+    "cons_max_median": 0.172954
+   },
+   "with_kappa": {
+    "n": 500,
+    "accepted": 427,
+    "rate": 0.854,
+    "wilson": [
+     0.8203507334933232,
+     0.882251233375389
+    ],
+    "cons_max_median": 0.130967
+   },
+   "difference": {
+    "diff": 0.716,
+    "ci_low": 0.674,
+    "ci_high": 0.756,
+    "gained": 361,
+    "lost": 3,
+    "n": 500,
+    "ci_level": 0.95,
+    "method": "paired percentile bootstrap"
+   },
+   "p6_interval": [
+    19,
+    166
+   ]
+  },
+  "both3x_k74": {
+   "selection": {
+    "point": "V2",
+    "subject": "both3x_k74",
+    "source": "t3-results/search",
+    "rung": "affine20",
+    "lam": 0.1,
+    "M_plain": 0.170848,
+    "M_kappa": 0.140979,
+    "D": 4.2771,
+    "phi_D": 1.0,
+    "sign_pred": 1,
+    "seed_base": 61000
+   },
+   "seed_base": 61000,
+   "m_check": {
+    "identity_cons_max": 0.170848,
+    "kappa_cons_max": 0.140979,
+    "selected_M_plain": 0.170848,
+    "selected_M_kappa": 0.140979,
+    "match": true
+   },
+   "kappa_params_sha": "755cd7446b706a3a",
+   "plain": {
+    "n": 500,
+    "accepted": 174,
+    "rate": 0.348,
+    "wilson": [
+     0.307550301749137,
+     0.3907674977874611
+    ],
+    "cons_max_median": 0.157601
+   },
+   "with_kappa": {
+    "n": 500,
+    "accepted": 338,
+    "rate": 0.676,
+    "wilson": [
+     0.6337715140479474,
+     0.7155447180675707
+    ],
+    "cons_max_median": 0.1401485
+   },
+   "difference": {
+    "diff": 0.328,
+    "ci_low": 0.28,
+    "ci_high": 0.376,
+    "gained": 187,
+    "lost": 23,
+    "n": 500,
+    "ci_level": 0.95,
+    "method": "paired percentile bootstrap"
+   },
+   "p6_interval": [
+    11,
+    139
+   ]
+  },
+  "both3x_k81": {
+   "selection": {
+    "point": "V3",
+    "subject": "both3x_k81",
+    "source": "t3-results/search",
+    "rung": "affine18",
+    "lam": 0.01,
+    "M_plain": 0.16485,
+    "M_kappa": 0.14191,
+    "D": 3.2849,
+    "phi_D": 0.9995,
+    "sign_pred": 1,
+    "seed_base": 62000
+   },
+   "seed_base": 62000,
+   "m_check": {
+    "identity_cons_max": 0.16485,
+    "kappa_cons_max": 0.14191,
+    "selected_M_plain": 0.16485,
+    "selected_M_kappa": 0.14191,
+    "match": true
+   },
+   "kappa_params_sha": "3b12f64082baad2a",
+   "plain": {
+    "n": 500,
+    "accepted": 140,
+    "rate": 0.28,
+    "wilson": [
+     0.24243604275980354,
+     0.3209186670957991
+    ],
+    "cons_max_median": 0.1630505
+   },
+   "with_kappa": {
+    "n": 500,
+    "accepted": 274,
+    "rate": 0.548,
+    "wilson": [
+     0.504175400779044,
+     0.5910926625251882
+    ],
+    "cons_max_median": 0.14759
+   },
+   "difference": {
+    "diff": 0.268,
+    "ci_low": 0.224,
+    "ci_high": 0.312,
+    "gained": 150,
+    "lost": 16,
+    "n": 500,
+    "ci_level": 0.95,
+    "method": "paired percentile bootstrap"
+   },
+   "p6_interval": [
+    28,
+    192
+   ]
+  },
+  "both3x_k83": {
+   "selection": {
+    "point": "V4",
+    "subject": "both3x_k83",
+    "source": "t3-results/search",
+    "rung": "affine20",
+    "lam": 0.1,
+    "M_plain": 0.155001,
+    "M_kappa": 0.132786,
+    "D": 3.1811,
+    "phi_D": 0.9993,
+    "sign_pred": 1,
+    "seed_base": 63000
+   },
+   "seed_base": 63000,
+   "m_check": {
+    "identity_cons_max": 0.155001,
+    "kappa_cons_max": 0.132786,
+    "selected_M_plain": 0.155001,
+    "selected_M_kappa": 0.132786,
+    "match": true
+   },
+   "kappa_params_sha": "32265dcf775a7bb9",
+   "plain": {
+    "n": 500,
+    "accepted": 388,
+    "rate": 0.776,
+    "wilson": [
+     0.7374303350057959,
+     0.8103610289935391
+    ],
+    "cons_max_median": 0.1366675
+   },
+   "with_kappa": {
+    "n": 500,
+    "accepted": 435,
+    "rate": 0.87,
+    "wilson": [
+     0.8376786381458893,
+     0.8966793498242339
+    ],
+    "cons_max_median": 0.12956849999999998
+   },
+   "difference": {
+    "diff": 0.094,
+    "ci_low": 0.058,
+    "ci_high": 0.132,
+    "gained": 69,
+    "lost": 22,
+    "n": 500,
+    "ci_level": 0.95,
+    "method": "paired percentile bootstrap"
+   },
+   "p6_interval": [
+    84,
+    295
+   ]
+  },
+  "both3x_k55": {
+   "selection": {
+    "point": "V5",
+    "subject": "both3x_k55",
+    "source": "t3-results/search",
+    "rung": "affine20",
+    "lam": 0.1,
+    "M_plain": 0.149626,
+    "M_kappa": 0.127547,
+    "D": 3.1616,
+    "phi_D": 0.9992,
+    "sign_pred": 1,
+    "seed_base": 64000
+   },
+   "seed_base": 64000,
+   "m_check": {
+    "identity_cons_max": 0.149626,
+    "kappa_cons_max": 0.127547,
+    "selected_M_plain": 0.149626,
+    "selected_M_kappa": 0.127547,
+    "match": true
+   },
+   "kappa_params_sha": "92d5f0ea8910f2cc",
+   "plain": {
+    "n": 500,
+    "accepted": 275,
+    "rate": 0.55,
+    "wilson": [
+     0.5061772173891333,
+     0.5930603485527753
+    ],
+    "cons_max_median": 0.1480805
+   },
+   "with_kappa": {
+    "n": 500,
+    "accepted": 380,
+    "rate": 0.76,
+    "wilson": [
+     0.7206732026691933,
+     0.795362140228731
+    ],
+    "cons_max_median": 0.1358555
+   },
+   "difference": {
+    "diff": 0.21,
+    "ci_low": 0.164,
+    "ci_high": 0.256,
+    "gained": 133,
+    "lost": 28,
+    "n": 500,
+    "ci_level": 0.95,
+    "method": "paired percentile bootstrap"
+   },
+   "p6_interval": [
+    131,
+    345
+   ]
+  },
+  "both3x_k68": {
+   "selection": {
+    "point": "V6",
+    "subject": "both3x_k68",
+    "source": "t3-results/search",
+    "rung": "hidden384",
+    "lam": 0.0,
+    "M_plain": 0.122392,
+    "M_kappa": 0.141959,
+    "D": 2.8019,
+    "phi_D": 0.9975,
+    "sign_pred": -1,
+    "seed_base": 65000
+   },
+   "seed_base": 65000,
+   "m_check": {
+    "identity_cons_max": 0.122392,
+    "kappa_cons_max": 0.141959,
+    "selected_M_plain": 0.122392,
+    "selected_M_kappa": 0.141959,
+    "match": true
+   },
+   "kappa_params_sha": "ac9c66d246d77fb4",
+   "plain": {
+    "n": 500,
+    "accepted": 477,
+    "rate": 0.954,
+    "wilson": [
+     0.9319222070267744,
+     0.969154891725755
+    ],
+    "cons_max_median": 0.12054400000000001
+   },
+   "with_kappa": {
+    "n": 500,
+    "accepted": 347,
+    "rate": 0.694,
+    "wilson": [
+     0.6522552192932837,
+     0.7327865365613214
+    ],
+    "cons_max_median": 0.1379215
+   },
+   "difference": {
+    "diff": -0.26,
+    "ci_low": -0.3,
+    "ci_high": -0.222,
+    "gained": 3,
+    "lost": 133,
+    "n": 500,
+    "ci_level": 0.95,
+    "method": "paired percentile bootstrap"
+   },
+   "p6_interval": [
+    399,
+    494
+   ]
+  },
+  "both3x_k66": {
+   "selection": {
+    "point": "V7",
+    "subject": "both3x_k66",
+    "source": "t3-results/search",
+    "rung": "hidden192x2",
+    "lam": 0.0,
+    "M_plain": 0.129453,
+    "M_kappa": 0.148006,
+    "D": 2.6567,
+    "phi_D": 0.9961,
+    "sign_pred": -1,
+    "seed_base": 66000
+   },
+   "seed_base": 66000,
+   "m_check": {
+    "identity_cons_max": 0.129453,
+    "kappa_cons_max": 0.148006,
+    "selected_M_plain": 0.129453,
+    "selected_M_kappa": 0.148006,
+    "match": true
+   },
+   "kappa_params_sha": "41de2702f8570e11",
+   "plain": {
+    "n": 500,
+    "accepted": 375,
+    "rate": 0.75,
+    "wilson": [
+     0.7102363261901139,
+     0.7859515035194287
+    ],
+    "cons_max_median": 0.137819
+   },
+   "with_kappa": {
+    "n": 500,
+    "accepted": 177,
+    "rate": 0.354,
+    "wilson": [
+     0.31334230488712544,
+     0.3968840025625018
+    ],
+    "cons_max_median": 0.16167399999999998
+   },
+   "difference": {
+    "diff": -0.396,
+    "ci_low": -0.446,
+    "ci_high": -0.348,
+    "gained": 20,
+    "lost": 218,
+    "n": 500,
+    "ci_level": 0.95,
+    "method": "paired percentile bootstrap"
+   },
+   "p6_interval": [
+    339,
+    480
+   ]
+  },
+  "both3x_k52": {
+   "selection": {
+    "point": "V8",
+    "subject": "both3x_k52",
+    "source": "t3-results/search",
+    "rung": "affine20",
+    "lam": 0.1,
+    "M_plain": 0.144776,
+    "M_kappa": 0.127392,
+    "D": 2.4893,
+    "phi_D": 0.9936,
+    "sign_pred": 1,
+    "seed_base": 67000
+   },
+   "seed_base": 67000,
+   "m_check": {
+    "identity_cons_max": 0.144776,
+    "kappa_cons_max": 0.127392,
+    "selected_M_plain": 0.144776,
+    "selected_M_kappa": 0.127392,
+    "match": true
+   },
+   "kappa_params_sha": "df063a2b4618cef0",
+   "plain": {
+    "n": 500,
+    "accepted": 274,
+    "rate": 0.548,
+    "wilson": [
+     0.504175400779044,
+     0.5910926625251882
+    ],
+    "cons_max_median": 0.1470635
+   },
+   "with_kappa": {
+    "n": 500,
+    "accepted": 431,
+    "rate": 0.862,
+    "wilson": [
+     0.8289979861228126,
+     0.8894819912966051
+    ],
+    "cons_max_median": 0.1310145
+   },
+   "difference": {
+    "diff": 0.314,
+    "ci_low": 0.268,
+    "ci_high": 0.362,
+    "gained": 173,
+    "lost": 16,
+    "n": 500,
+    "ci_level": 0.95,
+    "method": "paired percentile bootstrap"
+   },
+   "p6_interval": [
+    176,
+    394
+   ]
+  },
+  "both3x_k62": {
+   "selection": {
+    "point": "V9",
+    "subject": "both3x_k62",
+    "source": "t3-results/search",
+    "rung": "linear14",
+    "lam": 0.01,
+    "M_plain": 0.130021,
+    "M_kappa": 0.145934,
+    "D": 2.2787,
+    "phi_D": 0.9887,
+    "sign_pred": -1,
+    "seed_base": 68000
+   },
+   "seed_base": 68000,
+   "m_check": {
+    "identity_cons_max": 0.130021,
+    "kappa_cons_max": 0.145934,
+    "selected_M_plain": 0.130021,
+    "selected_M_kappa": 0.145934,
+    "match": true
+   },
+   "kappa_params_sha": "d267742829405a30",
+   "plain": {
+    "n": 500,
+    "accepted": 409,
+    "rate": 0.818,
+    "wilson": [
+     0.7817973643668829,
+     0.8493535550236552
+    ],
+    "cons_max_median": 0.132334
+   },
+   "with_kappa": {
+    "n": 500,
+    "accepted": 292,
+    "rate": 0.584,
+    "wilson": [
+     0.5403165772485755,
+     0.6264025335338307
+    ],
+    "cons_max_median": 0.145184
+   },
+   "difference": {
+    "diff": -0.234,
+    "ci_low": -0.274,
+    "ci_high": -0.196,
+    "gained": 8,
+    "lost": 125,
+    "n": 500,
+    "ci_level": 0.95,
+    "method": "paired percentile bootstrap"
+   },
+   "p6_interval": [
+    333,
+    478
+   ]
+  },
+  "both3x_k57": {
+   "selection": {
+    "point": "V10",
+    "subject": "both3x_k57",
+    "source": "t3-results/search",
+    "rung": "affine20",
+    "lam": 0.0,
+    "M_plain": 0.15243,
+    "M_kappa": 0.136919,
+    "D": 2.2211,
+    "phi_D": 0.9868,
+    "sign_pred": 1,
+    "seed_base": 69000
+   },
+   "seed_base": 69000,
+   "m_check": {
+    "identity_cons_max": 0.15243,
+    "kappa_cons_max": 0.136919,
+    "selected_M_plain": 0.15243,
+    "selected_M_kappa": 0.136919,
+    "match": true
+   },
+   "kappa_params_sha": "5f661189c293bae3",
+   "plain": {
+    "n": 500,
+    "accepted": 273,
+    "rate": 0.546,
+    "wilson": [
+     0.5021742870055715,
+     0.5891242736609844
+    ],
+    "cons_max_median": 0.14854699999999998
+   },
+   "with_kappa": {
+    "n": 500,
+    "accepted": 354,
+    "rate": 0.708,
+    "wilson": [
+     0.6666807678672768,
+     0.7461475064510625
+    ],
+    "cons_max_median": 0.13875500000000002
+   },
+   "difference": {
+    "diff": 0.162,
+    "ci_low": 0.12,
+    "ci_high": 0.206,
+    "gained": 112,
+    "lost": 31,
+    "n": 500,
+    "ci_level": 0.95,
+    "method": "paired percentile bootstrap"
+   },
+   "p6_interval": [
+    103,
+    323
+   ]
+  },
+  "both3x_k73": {
+   "selection": {
+    "point": "V11",
+    "subject": "both3x_k73",
+    "source": "t3-results/search",
+    "rung": "affine20",
+    "lam": 0.1,
+    "M_plain": 0.141307,
+    "M_kappa": 0.125919,
+    "D": 2.2035,
+    "phi_D": 0.9862,
+    "sign_pred": 1,
+    "seed_base": 70000
+   },
+   "seed_base": 70000,
+   "m_check": {
+    "identity_cons_max": 0.141307,
+    "kappa_cons_max": 0.125919,
+    "selected_M_plain": 0.141307,
+    "selected_M_kappa": 0.125919,
+    "match": true
+   },
+   "kappa_params_sha": "19a04579c11f96c8",
+   "plain": {
+    "n": 500,
+    "accepted": 377,
+    "rate": 0.754,
+    "wilson": [
+     0.7144078264053466,
+     0.7897190085795487
+    ],
+    "cons_max_median": 0.138029
+   },
+   "with_kappa": {
+    "n": 500,
+    "accepted": 438,
+    "rate": 0.876,
+    "wilson": [
+     0.8442125868387284,
+     0.9020539090444238
+    ],
+    "cons_max_median": 0.1293455
+   },
+   "difference": {
+    "diff": 0.122,
+    "ci_low": 0.086,
+    "ci_high": 0.16,
+    "gained": 78,
+    "lost": 17,
+    "n": 500,
+    "ci_level": 0.95,
+    "method": "paired percentile bootstrap"
+   },
+   "p6_interval": [
+    219,
+    418
+   ]
+  },
+  "both3x_k75": {
+   "selection": {
+    "point": "V12",
+    "subject": "both3x_k75",
+    "source": "t3-results/search",
+    "rung": "hidden96x2",
+    "lam": 0.0,
+    "M_plain": 0.123896,
+    "M_kappa": 0.13842,
+    "D": 2.0798,
+    "phi_D": 0.9812,
+    "sign_pred": -1,
+    "seed_base": 71000
+   },
+   "seed_base": 71000,
+   "m_check": {
+    "identity_cons_max": 0.123896,
+    "kappa_cons_max": 0.13842,
+    "selected_M_plain": 0.123896,
+    "selected_M_kappa": 0.13842,
+    "match": true
+   },
+   "kappa_params_sha": "8046bb0d110631de",
+   "plain": {
+    "n": 500,
+    "accepted": 457,
+    "rate": 0.914,
+    "wilson": [
+     0.8861601882556522,
+     0.9355268577433504
+    ],
+    "cons_max_median": 0.1250965
+   },
+   "with_kappa": {
+    "n": 500,
+    "accepted": 334,
+    "rate": 0.668,
+    "wilson": [
+     0.6255786631200301,
+     0.7078595584447825
+    ],
+    "cons_max_median": 0.13918350000000002
+   },
+   "difference": {
+    "diff": -0.246,
+    "ci_low": -0.29,
+    "ci_high": -0.204,
+    "gained": 11,
+    "lost": 134,
+    "n": 500,
+    "ci_level": 0.95,
+    "method": "paired percentile bootstrap"
+   },
+   "p6_interval": [
+    387,
+    491
+   ]
+  },
+  "both3x_k67": {
+   "selection": {
+    "point": "V13",
+    "subject": "both3x_k67",
+    "source": "t3-results/search",
+    "rung": "affine20",
+    "lam": 0.01,
+    "M_plain": 0.146601,
+    "M_kappa": 0.132353,
+    "D": 2.0402,
+    "phi_D": 0.9793,
+    "sign_pred": 1,
+    "seed_base": 72000
+   },
+   "seed_base": 72000,
+   "m_check": {
+    "identity_cons_max": 0.146601,
+    "kappa_cons_max": 0.132353,
+    "selected_M_plain": 0.146601,
+    "selected_M_kappa": 0.132353,
+    "match": true
+   },
+   "kappa_params_sha": "22d3579e4628d0a9",
+   "plain": {
+    "n": 500,
+    "accepted": 317,
+    "rate": 0.634,
+    "wilson": [
+     0.5909042812929842,
+     0.6750523954313307
+    ],
+    "cons_max_median": 0.1428495
+   },
+   "with_kappa": {
+    "n": 500,
+    "accepted": 404,
+    "rate": 0.808,
+    "wilson": [
+     0.7711796245637129,
+     0.8401237816384438
+    ],
+    "cons_max_median": 0.131631
+   },
+   "difference": {
+    "diff": 0.174,
+    "ci_low": 0.134,
+    "ci_high": 0.216,
+    "gained": 112,
+    "lost": 25,
+    "n": 500,
+    "ci_level": 0.95,
+    "method": "paired percentile bootstrap"
+   },
+   "p6_interval": [
+    160,
+    377
+   ]
+  }
+ },
+ "controls": {
+  "control_pos": {
+   "n": 500,
+   "accepted": 500,
+   "rate": 1.0,
+   "wilson": [
+    0.9923756594190853,
+    1.0
+   ],
+   "cons_max_median": 0.0
+  },
+  "control_neg": {
+   "n": 500,
+   "accepted": 0,
+   "rate": 0.0,
+   "wilson": [
+    4.336808689942018e-19,
+    0.007624340580914839
+   ],
+   "cons_max_median": 1.8298225
+  }
+ },
+ "controls_separate": true,
+ "check_rule": "学習し直した恒等段と(kappa)段の一貫性(検定標本の掃引角最大、小数6桁)が選定表と一致しない点があれば判定を出さない",
+ "judgement": {
+  "P5": {
+   "per_point": {
+    "both3x_k69": "一致",
+    "both3x_k74": "一致",
+    "both3x_k81": "一致",
+    "both3x_k83": "一致",
+    "both3x_k55": "一致",
+    "both3x_k68": "一致",
+    "both3x_k66": "一致",
+    "both3x_k52": "一致",
+    "both3x_k62": "一致",
+    "both3x_k57": "一致",
+    "both3x_k73": "一致",
+    "both3x_k75": "一致",
+    "both3x_k67": "一致"
+   },
+   "matches": 13,
+   "expected": 12.9073,
+   "verdict": "支持"
+  },
+  "P6": {
+   "inside": {
+    "both3x_k69": true,
+    "both3x_k74": false,
+    "both3x_k81": true,
+    "both3x_k83": false,
+    "both3x_k55": true,
+    "both3x_k68": true,
+    "both3x_k66": true,
+    "both3x_k52": true,
+    "both3x_k62": true,
+    "both3x_k57": true,
+    "both3x_k73": true,
+    "both3x_k75": true,
+    "both3x_k67": true
+   },
+   "cumulative": {
+    "n": 21,
+    "hits": 19,
+    "critical_hits": 17,
+    "p_value": 0.28302815518291585,
+    "rejected": false,
+    "prior": [
+     {
+      "task": "T1",
+      "subject": "width2x_s21600",
+      "interval": [
+       120,
+       337
+      ],
+      "accepted": 216,
+      "inside": true
+     },
+     {
+      "task": "T1",
+      "subject": "width2x_s19200",
+      "interval": [
+       112,
+       333
+      ],
+      "accepted": 134,
+      "inside": true
+     },
+     {
+      "task": "T1",
+      "subject": "both2x_s10800b",
+      "interval": [
+       66,
+       264
+      ],
+      "accepted": 158,
+      "inside": true
+     },
+     {
+      "task": "T2",
+      "subject": "both3x_k44",
+      "interval": [
+       372,
+       489
+      ],
+      "accepted": 406,
+      "inside": true
+     },
+     {
+      "task": "T2",
+      "subject": "both3x_k41",
+      "interval": [
+       358,
+       486
+      ],
+      "accepted": 466,
+      "inside": true
+     },
+     {
+      "task": "T2",
+      "subject": "width2x",
+      "interval": [
+       21,
+       171
+      ],
+      "accepted": 128,
+      "inside": true
+     },
+     {
+      "task": "T2",
+      "subject": "both3x_k46",
+      "interval": [
+       320,
+       471
+      ],
+      "accepted": 408,
+      "inside": true
+     },
+     {
+      "task": "T2",
+      "subject": "both3x_k45",
+      "interval": [
+       362,
+       485
+      ],
+      "accepted": 408,
+      "inside": true
+     }
+    ]
+   },
+   "verdict": "不支持"
+  }
+ },
+ "part_sha256": {
+  "t3-results/parts/both3x_k69.json": "903d4eca6e886069f511d8f4852d6c56c5870e523fb458f0096bba9e387efca5",
+  "t3-results/parts/both3x_k74.json": "c8e450d6a7900a9be64e075eaa3214278b8883bc25a32d1cd2a3578f7c2e417e",
+  "t3-results/parts/both3x_k81.json": "6fd05d05f6c7fa7033f75f6fce9cbbf52fa1e537332076b7f7c0fe830881db69",
+  "t3-results/parts/both3x_k83.json": "400e33ecb029c7cd32992f031fbdc9f2aa421558152cf3682e26202b26be072a",
+  "t3-results/parts/both3x_k55.json": "9bf451a1dafa65a8de68f0f75c4d6d3eabcab959fc88ed88bb6853424ea191c7",
+  "t3-results/parts/both3x_k68.json": "72e5deab976214c61122f95c0e70b32de74b40686b229c8e35d471aa91996ef5",
+  "t3-results/parts/both3x_k66.json": "c3d80f70f5a80b511a82429b7a382dc5ae11b85c3cdddc6567510390686b098d",
+  "t3-results/parts/both3x_k52.json": "fa9476e3123247acfc845d8e52d59151ee00b4c583355331cb8192cd55cfbfdc",
+  "t3-results/parts/both3x_k62.json": "6e08d3c528519ea65ab40a9ca4d339b46d655bdc80a709f05829afdd1613dc36",
+  "t3-results/parts/both3x_k57.json": "f86c52f180359c11f458b90f680fdcee974f77e2bedd0de5c7422b648eba100a",
+  "t3-results/parts/both3x_k73.json": "bae0a9ff5f0ffb645642e1973e26e9e3ec7098cae394edfa72baeacf9f5c5fad",
+  "t3-results/parts/both3x_k75.json": "a7db59357662c0f48378fdf1ad1f757d35412e3b74fd2f599e1e6228490d4287",
+  "t3-results/parts/both3x_k67.json": "832a5a4a3ff1ce91b08ab380b5d12fe869caeac3d1e050549b0b1a5e26e518ad",
+  "t3-results/parts/control_pos.json": "bf74cbccb251c45303abcf272d2ee647ec25f60e05b4e4642fbc892cf8ec2687",
+  "t3-results/parts/control_neg.json": "f58a314fe648ccd20210e0f28d125b25ce06f2f43a8a9c7b51b7d06ac0a812a8"
+ }
+}
