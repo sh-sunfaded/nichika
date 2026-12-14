@@ -1,0 +1,374 @@
+{
+ "version": "t2-2026-12-14",
+ "generated": "2026-12-14",
+ "registration": {
+  "document": "THEORY-TRUST.md",
+  "section": "8.4",
+  "commit": "016635d4a01dd6de17e9a8b3673fabc126adfbdd",
+  "block_sha256": "4e2bd088e3cadf4ad7d4a2f74c7343143e646142b6bca35afa420f354b63ba8e",
+  "file_sha256_at_seal": "e8002c9bef4db0a8fe802deec851a8a8d2d5837789fed600273ea49f8e478b3b"
+ },
+ "protocol": {
+  "r": 500,
+  "n_x": 6,
+  "n_g": 4,
+  "thetas": [
+   0.05,
+   0.1,
+   0.2,
+   0.4
+  ],
+  "task": "product",
+  "boot_b": 2000,
+  "boot_seed": 59500
+ },
+ "subjects": {
+  "both3x_k44": {
+   "selection": {
+    "point": "U1",
+    "subject": "both3x_k44",
+    "source": "t2-results/search",
+    "rung": "hidden24",
+    "lam": 0.0,
+    "M_plain": 0.125533,
+    "M_kappa": 0.148842,
+    "D": 3.3377,
+    "phi_D": 0.9996,
+    "sign_pred": -1,
+    "seed_base": 53000
+   },
+   "seed_base": 53000,
+   "m_check": {
+    "identity_cons_max": 0.125533,
+    "kappa_cons_max": 0.148842,
+    "selected_M_plain": 0.125533,
+    "selected_M_kappa": 0.148842,
+    "match": true
+   },
+   "kappa_params_sha": "fdd999d5ac935bbf",
+   "plain": {
+    "n": 500,
+    "accepted": 406,
+    "rate": 0.812,
+    "wilson": [
+     0.7754223753807223,
+     0.8438200360967869
+    ],
+    "cons_max_median": 0.131633
+   },
+   "with_kappa": {
+    "n": 500,
+    "accepted": 271,
+    "rate": 0.542,
+    "wilson": [
+     0.49817416483049864,
+     0.5851853905607045
+    ],
+    "cons_max_median": 0.1470405
+   },
+   "difference": {
+    "diff": -0.27,
+    "ci_low": -0.312,
+    "ci_high": -0.228,
+    "gained": 11,
+    "lost": 146,
+    "n": 500,
+    "ci_level": 0.95,
+    "method": "paired percentile bootstrap"
+   },
+   "p4_interval": [
+    372,
+    489
+   ]
+  },
+  "both3x_k41": {
+   "selection": {
+    "point": "U2",
+    "subject": "both3x_k41",
+    "source": "t2-results/search",
+    "rung": "hidden384",
+    "lam": 0.0,
+    "M_plain": 0.127432,
+    "M_kappa": 0.149819,
+    "D": 3.2057,
+    "phi_D": 0.9993,
+    "sign_pred": -1,
+    "seed_base": 54000
+   },
+   "seed_base": 54000,
+   "m_check": {
+    "identity_cons_max": 0.127432,
+    "kappa_cons_max": 0.149819,
+    "selected_M_plain": 0.127432,
+    "selected_M_kappa": 0.149819,
+    "match": true
+   },
+   "kappa_params_sha": "e2aa5a0f066a1278",
+   "plain": {
+    "n": 500,
+    "accepted": 466,
+    "rate": 0.932,
+    "wilson": [
+     0.906479077036752,
+     0.9509334927013379
+    ],
+    "cons_max_median": 0.1236295
+   },
+   "with_kappa": {
+    "n": 500,
+    "accepted": 299,
+    "rate": 0.598,
+    "wilson": [
+     0.5544343692487097,
+     0.640071259997431
+    ],
+    "cons_max_median": 0.145567
+   },
+   "difference": {
+    "diff": -0.334,
+    "ci_low": -0.376,
+    "ci_high": -0.294,
+    "gained": 2,
+    "lost": 169,
+    "n": 500,
+    "ci_level": 0.95,
+    "method": "paired percentile bootstrap"
+   },
+   "p4_interval": [
+    358,
+    486
+   ]
+  },
+  "width2x": {
+   "selection": {
+    "point": "U3",
+    "subject": "width2x",
+    "source": "m1g-results/m1g-report.json",
+    "rung": "affine20",
+    "lam": 0.1,
+    "M_plain": 0.166747,
+    "M_kappa": 0.14727,
+    "D": 2.789,
+    "phi_D": 0.9974,
+    "sign_pred": 1,
+    "seed_base": 55000
+   },
+   "seed_base": 55000,
+   "m_check": {
+    "identity_cons_max": 0.166747,
+    "kappa_cons_max": 0.14727,
+    "selected_M_plain": 0.166747,
+    "selected_M_kappa": 0.14727,
+    "match": true
+   },
+   "kappa_params_sha": "9bf0ccbc2116acdc",
+   "plain": {
+    "n": 500,
+    "accepted": 128,
+    "rate": 0.256,
+    "wilson": [
+     0.2197077079214847,
+     0.29601297028200185
+    ],
+    "cons_max_median": 0.16439700000000002
+   },
+   "with_kappa": {
+    "n": 500,
+    "accepted": 147,
+    "rate": 0.294,
+    "wilson": [
+     0.2557584871482218,
+     0.3353827411711151
+    ],
+    "cons_max_median": 0.1618145
+   },
+   "difference": {
+    "diff": 0.038,
+    "ci_low": 0.002,
+    "ci_high": 0.078,
+    "gained": 54,
+    "lost": 35,
+    "n": 500,
+    "ci_level": 0.95,
+    "method": "paired percentile bootstrap"
+   },
+   "p4_interval": [
+    21,
+    171
+   ]
+  },
+  "both3x_k46": {
+   "selection": {
+    "point": "U4",
+    "subject": "both3x_k46",
+    "source": "t2-results/search",
+    "rung": "hidden192x2",
+    "lam": 0.0,
+    "M_plain": 0.131674,
+    "M_kappa": 0.147334,
+    "D": 2.2424,
+    "phi_D": 0.9875,
+    "sign_pred": -1,
+    "seed_base": 56000
+   },
+   "seed_base": 56000,
+   "m_check": {
+    "identity_cons_max": 0.131674,
+    "kappa_cons_max": 0.147334,
+    "selected_M_plain": 0.131674,
+    "selected_M_kappa": 0.147334,
+    "match": true
+   },
+   "kappa_params_sha": "3e91e90551daf558",
+   "plain": {
+    "n": 500,
+    "accepted": 408,
+    "rate": 0.816,
+    "wilson": [
+     0.7796708959018862,
+     0.8475105208509756
+    ],
+    "cons_max_median": 0.130687
+   },
+   "with_kappa": {
+    "n": 500,
+    "accepted": 291,
+    "rate": 0.582,
+    "wilson": [
+     0.5383026558892227,
+     0.6244469522555073
+    ],
+    "cons_max_median": 0.1436975
+   },
+   "difference": {
+    "diff": -0.234,
+    "ci_low": -0.274,
+    "ci_high": -0.194,
+    "gained": 9,
+    "lost": 126,
+    "n": 500,
+    "ci_level": 0.95,
+    "method": "paired percentile bootstrap"
+   },
+   "p4_interval": [
+    320,
+    471
+   ]
+  },
+  "both3x_k45": {
+   "selection": {
+    "point": "U5",
+    "subject": "both3x_k45",
+    "source": "t2-results/search",
+    "rung": "linear14",
+    "lam": 0.01,
+    "M_plain": 0.126938,
+    "M_kappa": 0.141461,
+    "D": 2.0796,
+    "phi_D": 0.9812,
+    "sign_pred": -1,
+    "seed_base": 57000
+   },
+   "seed_base": 57000,
+   "m_check": {
+    "identity_cons_max": 0.126938,
+    "kappa_cons_max": 0.141461,
+    "selected_M_plain": 0.126938,
+    "selected_M_kappa": 0.141461,
+    "match": true
+   },
+   "kappa_params_sha": "4fb82e39170dbd26",
+   "plain": {
+    "n": 500,
+    "accepted": 408,
+    "rate": 0.816,
+    "wilson": [
+     0.7796708959018862,
+     0.8475105208509756
+    ],
+    "cons_max_median": 0.13250450000000003
+   },
+   "with_kappa": {
+    "n": 500,
+    "accepted": 360,
+    "rate": 0.72,
+    "wilson": [
+     0.679081332904201,
+     0.7575639572401965
+    ],
+    "cons_max_median": 0.1389235
+   },
+   "difference": {
+    "diff": -0.096,
+    "ci_low": -0.128,
+    "ci_high": -0.066,
+    "gained": 10,
+    "lost": 58,
+    "n": 500,
+    "ci_level": 0.95,
+    "method": "paired percentile bootstrap"
+   },
+   "p4_interval": [
+    362,
+    485
+   ]
+  }
+ },
+ "controls": {
+  "control_pos": {
+   "n": 500,
+   "accepted": 500,
+   "rate": 1.0,
+   "wilson": [
+    0.9923756594190853,
+    1.0
+   ],
+   "cons_max_median": 0.0
+  },
+  "control_neg": {
+   "n": 500,
+   "accepted": 0,
+   "rate": 0.0,
+   "wilson": [
+    4.336808689942018e-19,
+    0.007624340580914839
+   ],
+   "cons_max_median": 1.828963
+  }
+ },
+ "controls_separate": true,
+ "check_rule": "学習し直した恒等段と(kappa)段の一貫性(検定標本の掃引角最大、小数6桁)が選定表と一致しない点があれば判定を出さない",
+ "judgement": {
+  "P3": {
+   "per_point": {
+    "both3x_k44": "一致",
+    "both3x_k41": "一致",
+    "width2x": "一致",
+    "both3x_k46": "一致",
+    "both3x_k45": "一致"
+   },
+   "matches": 5,
+   "expected": 4.965,
+   "verdict": "支持"
+  },
+  "P4": {
+   "inside": {
+    "both3x_k44": true,
+    "both3x_k41": true,
+    "width2x": true,
+    "both3x_k46": true,
+    "both3x_k45": true
+   },
+   "verdict": "支持"
+  }
+ },
+ "part_sha256": {
+  "t2-results/parts/both3x_k44.json": "baaa26d114754d0b61569b57c67e6d9e6d55a14912c2d667e53cd833531f45a3",
+  "t2-results/parts/both3x_k41.json": "8b231d0f03e68bf7e826cbf5447403a54d48a84766fde6fa4c817f884ee330ba",
+  "t2-results/parts/width2x.json": "2190d03234d1bcb1a309c03d4172bbdfad499932cd62363007602f0f5abf973f",
+  "t2-results/parts/both3x_k46.json": "0c64e8b4bdeb5544c44c0c4b5893a6f8546ce8c34d9982b25d5c5965d0263dfc",
+  "t2-results/parts/both3x_k45.json": "7e2abf2ead0f8127b4e9ce80252f4bfc8b5c13492413319c56dc0efc51d384d7",
+  "t2-results/parts/control_pos.json": "4b4bf4730acf56b79578b1d21ff0f53300bccb7182c2cdfd96c047b2e73c4020",
+  "t2-results/parts/control_neg.json": "4cc166f4bdd7b656137413160d9f014704a9bc68014f657e5f7409d12edec84c"
+ }
+}
