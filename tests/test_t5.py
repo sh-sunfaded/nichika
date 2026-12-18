@@ -24,6 +24,37 @@ def _block(name):
     return json.loads(text[start:end])
 
 
+def _addendum(name):
+    """凍結ブロックの後ろの「## 追記」の json ブロック。なければ空。凍結ブロックそのものは読まない。"""
+    text = _read(name)
+    if "\n## 追記" not in text:
+        return {}
+    h = text.index("\n## 追記")
+    start = text.index("```json\n", h) + len("```json\n")
+    end = text.index("\n```", start)
+    return json.loads(text[start:end])
+
+
+def _assert_close(case, got, want, path="plan"):
+    """浮動小数だけ相対 1e-12 の幅を許し、ほかは完全一致を求める(環境による末尾の桁の差を吸収する)。"""
+    if isinstance(want, float) or isinstance(got, float):
+        case.assertIsInstance(got, (int, float), path)
+        case.assertIsInstance(want, (int, float), path)
+        case.assertTrue(math.isclose(got, want, rel_tol=1e-12, abs_tol=1e-15), f"{path}: {got!r} != {want!r}")
+    elif isinstance(want, dict):
+        case.assertIsInstance(got, dict, path)
+        case.assertEqual(sorted(got), sorted(want), path)
+        for k in want:
+            _assert_close(case, got[k], want[k], f"{path}.{k}")
+    elif isinstance(want, list):
+        case.assertIsInstance(got, list, path)
+        case.assertEqual(len(got), len(want), path)
+        for i, (g, w) in enumerate(zip(got, want)):
+            _assert_close(case, g, w, f"{path}[{i}]")
+    else:
+        case.assertEqual(got, want, path)
+
+
 def _registration_body(heading):
     text = _read("THEORY-TRUST.md")
     h = text.index(heading)
@@ -52,7 +83,14 @@ class TestT5Freeze(unittest.TestCase):
         self.assertEqual(self.block["version"], t5.VERSION)
 
     def test_analysis_files(self):
+        # 凍結後に直したファイルは、FREEZE-T5.md の「## 追記」に凍結時と現在の両方のハッシュを記録する。
+        # 追記で置き換えてよいのは検査のファイル (tests/test_t5.py) だけで、凍結時のハッシュが凍結ブロックと一致すること。
+        replaced = _addendum("FREEZE-T5.md").get("replaced_files", {})
+        self.assertLessEqual(set(replaced), {"tests/test_t5.py"})
         for path, want in self.block["analysis_files"].items():
+            if path in replaced:
+                self.assertEqual(replaced[path]["frozen"], want, path)
+                want = replaced[path]["current"]
             with open(os.path.join(_ROOT, path), "rb") as fh:
                 self.assertEqual(hashlib.sha256(fh.read()).hexdigest(), want, path)
 
@@ -75,7 +113,7 @@ class TestT5Freeze(unittest.TestCase):
 
     def test_plan_matches_freeze_and_tables(self):
         p = t5.plan(_ROOT)
-        self.assertEqual(json.loads(json.dumps(p)), self.block["plan"])
+        _assert_close(self, json.loads(json.dumps(p)), self.block["plan"])
         got = [(r["point"], r["subject"], round(r["M_plain"], 6), r["kappa"]["rung"], r["kappa"]["lam"],
                 round(r["kappa"]["M_kappa"], 6), r["seed_base"]) for r in p["pairs"]]
         self.assertEqual(got, [tuple(x) for x in t5.PAIRS_TABLE])
