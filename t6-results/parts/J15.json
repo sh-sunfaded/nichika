@@ -1,0 +1,7091 @@
+{
+ "version": "t6-2026-12-18",
+ "part_key": "J15",
+ "r": 500,
+ "n_x": 6,
+ "n_g": 4,
+ "thetas": [
+  0.05,
+  0.1,
+  0.2,
+  0.4
+ ],
+ "kind": "pair",
+ "row": {
+  "point": "J15",
+  "subject": "both3x_k64",
+  "family": "both3x",
+  "group": "rev1",
+  "source": "t3-results/search",
+  "file": "t3-results/search/ladder_both3x_k64.json",
+  "train": {
+   "sizes": [
+    8,
+    72,
+    72,
+    72,
+    72,
+    72,
+    72,
+    4
+   ],
+   "seed_subject": 23240,
+   "seed_train": 23340,
+   "steps": 7200
+  },
+  "M_plain": 0.132869,
+  "kappa": {
+   "rung": "affine20",
+   "lam": 0.01,
+   "stage_verdict": "A",
+   "M_kappa": 0.138534,
+   "D": 1.287548930375198,
+   "loc_plain": 0.8076127141982928,
+   "loc_kappa": 0.7398916829354926
+  },
+  "delta_M": 0.005665000000000003,
+  "seed_base": 147000,
+  "interval_plain": [
+   263,
+   476
+  ],
+  "interval_kappa": [
+   218,
+   463
+  ]
+ },
+ "seed_base": 147000,
+ "m_check": {
+  "identity_cons_max": 0.132869,
+  "registered_M_plain": 0.132869,
+  "kappa_cons_max": 0.138534,
+  "registered_M_kappa": 0.138534,
+  "match": true
+ },
+ "plain": [
+  {
+   "seed": 147000,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.134635,
+   "hom_max": 0.016001
+  },
+  {
+   "seed": 147001,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.085541,
+   "hom_max": 0.015537
+  },
+  {
+   "seed": 147002,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.171061,
+   "hom_max": 0.012038
+  },
+  {
+   "seed": 147003,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.129895,
+   "hom_max": 0.009406
+  },
+  {
+   "seed": 147004,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.13548,
+   "hom_max": 0.005272
+  },
+  {
+   "seed": 147005,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.180959,
+   "hom_max": 0.0241
+  },
+  {
+   "seed": 147006,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.156333,
+   "hom_max": 0.01934
+  },
+  {
+   "seed": 147007,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.102167,
+   "hom_max": 0.005992
+  },
+  {
+   "seed": 147008,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.117381,
+   "hom_max": 0.012661
+  },
+  {
+   "seed": 147009,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.166218,
+   "hom_max": 0.008787
+  },
+  {
+   "seed": 147010,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.162689,
+   "hom_max": 0.014211
+  },
+  {
+   "seed": 147011,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.166639,
+   "hom_max": 0.010288
+  },
+  {
+   "seed": 147012,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.13001,
+   "hom_max": 0.008434
+  },
+  {
+   "seed": 147013,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.142369,
+   "hom_max": 0.01412
+  },
+  {
+   "seed": 147014,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.121677,
+   "hom_max": 0.008425
+  },
+  {
+   "seed": 147015,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.150484,
+   "hom_max": 0.008584
+  },
+  {
+   "seed": 147016,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.152187,
+   "hom_max": 0.010217
+  },
+  {
+   "seed": 147017,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.131879,
+   "hom_max": 0.015312
+  },
+  {
+   "seed": 147018,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.131961,
+   "hom_max": 0.012379
+  },
+  {
+   "seed": 147019,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.167301,
+   "hom_max": 0.01403
+  },
+  {
+   "seed": 147020,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.116915,
+   "hom_max": 0.015946
+  },
+  {
+   "seed": 147021,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.133588,
+   "hom_max": 0.014414
+  },
+  {
+   "seed": 147022,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.120166,
+   "hom_max": 0.008838
+  },
+  {
+   "seed": 147023,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.157302,
+   "hom_max": 0.008951
+  },
+  {
+   "seed": 147024,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.150594,
+   "hom_max": 0.013475
+  },
+  {
+   "seed": 147025,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.142823,
+   "hom_max": 0.0103
+  },
+  {
+   "seed": 147026,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.150952,
+   "hom_max": 0.007878
+  },
+  {
+   "seed": 147027,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.134716,
+   "hom_max": 0.011575
+  },
+  {
+   "seed": 147028,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.126814,
+   "hom_max": 0.018028
+  },
+  {
+   "seed": 147029,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.139597,
+   "hom_max": 0.014377
+  },
+  {
+   "seed": 147030,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.148006,
+   "hom_max": 0.007796
+  },
+  {
+   "seed": 147031,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.116369,
+   "hom_max": 0.008714
+  },
+  {
+   "seed": 147032,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.155545,
+   "hom_max": 0.019117
+  },
+  {
+   "seed": 147033,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.15178,
+   "hom_max": 0.010247
+  },
+  {
+   "seed": 147034,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.155574,
+   "hom_max": 0.014779
+  },
+  {
+   "seed": 147035,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.133221,
+   "hom_max": 0.007544
+  },
+  {
+   "seed": 147036,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.106,
+   "hom_max": 0.01704
+  },
+  {
+   "seed": 147037,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.131182,
+   "hom_max": 0.009162
+  },
+  {
+   "seed": 147038,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.147891,
+   "hom_max": 0.018364
+  },
+  {
+   "seed": 147039,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.120504,
+   "hom_max": 0.015941
+  },
+  {
+   "seed": 147040,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.105769,
+   "hom_max": 0.012192
+  },
+  {
+   "seed": 147041,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.158272,
+   "hom_max": 0.007218
+  },
+  {
+   "seed": 147042,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.121022,
+   "hom_max": 0.01523
+  },
+  {
+   "seed": 147043,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.121128,
+   "hom_max": 0.009015
+  },
+  {
+   "seed": 147044,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.123416,
+   "hom_max": 0.011669
+  },
+  {
+   "seed": 147045,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.129525,
+   "hom_max": 0.013721
+  },
+  {
+   "seed": 147046,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.138893,
+   "hom_max": 0.007619
+  },
+  {
+   "seed": 147047,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.1861,
+   "hom_max": 0.012715
+  },
+  {
+   "seed": 147048,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.103974,
+   "hom_max": 0.010033
+  },
+  {
+   "seed": 147049,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.128259,
+   "hom_max": 0.013862
+  },
+  {
+   "seed": 147050,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.128646,
+   "hom_max": 0.01338
+  },
+  {
+   "seed": 147051,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.15323,
+   "hom_max": 0.014392
+  },
+  {
+   "seed": 147052,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.134681,
+   "hom_max": 0.012798
+  },
+  {
+   "seed": 147053,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.13887,
+   "hom_max": 0.008111
+  },
+  {
+   "seed": 147054,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.1162,
+   "hom_max": 0.006957
+  },
+  {
+   "seed": 147055,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.118527,
+   "hom_max": 0.00549
+  },
+  {
+   "seed": 147056,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.141917,
+   "hom_max": 0.008847
+  },
+  {
+   "seed": 147057,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.15733,
+   "hom_max": 0.006944
+  },
+  {
+   "seed": 147058,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.140143,
+   "hom_max": 0.017646
+  },
+  {
+   "seed": 147059,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.123708,
+   "hom_max": 0.01799
+  },
+  {
+   "seed": 147060,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.2035,
+   "hom_max": 0.014275
+  },
+  {
+   "seed": 147061,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.119839,
+   "hom_max": 0.010328
+  },
+  {
+   "seed": 147062,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.112476,
+   "hom_max": 0.010227
+  },
+  {
+   "seed": 147063,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.166579,
+   "hom_max": 0.01077
+  },
+  {
+   "seed": 147064,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.147451,
+   "hom_max": 0.009223
+  },
+  {
+   "seed": 147065,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.132507,
+   "hom_max": 0.009429
+  },
+  {
+   "seed": 147066,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.140014,
+   "hom_max": 0.015856
+  },
+  {
+   "seed": 147067,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.187784,
+   "hom_max": 0.013518
+  },
+  {
+   "seed": 147068,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.110643,
+   "hom_max": 0.012503
+  },
+  {
+   "seed": 147069,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.152016,
+   "hom_max": 0.011294
+  },
+  {
+   "seed": 147070,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.171553,
+   "hom_max": 0.008398
+  },
+  {
+   "seed": 147071,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.117901,
+   "hom_max": 0.013291
+  },
+  {
+   "seed": 147072,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.136658,
+   "hom_max": 0.016241
+  },
+  {
+   "seed": 147073,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.135752,
+   "hom_max": 0.011917
+  },
+  {
+   "seed": 147074,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.154332,
+   "hom_max": 0.011034
+  },
+  {
+   "seed": 147075,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.127002,
+   "hom_max": 0.008003
+  },
+  {
+   "seed": 147076,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.134015,
+   "hom_max": 0.015755
+  },
+  {
+   "seed": 147077,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.111894,
+   "hom_max": 0.010141
+  },
+  {
+   "seed": 147078,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.121079,
+   "hom_max": 0.014063
+  },
+  {
+   "seed": 147079,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.114937,
+   "hom_max": 0.010459
+  },
+  {
+   "seed": 147080,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.152091,
+   "hom_max": 0.010264
+  },
+  {
+   "seed": 147081,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.119977,
+   "hom_max": 0.01684
+  },
+  {
+   "seed": 147082,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.124254,
+   "hom_max": 0.012357
+  },
+  {
+   "seed": 147083,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.1184,
+   "hom_max": 0.009941
+  },
+  {
+   "seed": 147084,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.144934,
+   "hom_max": 0.010899
+  },
+  {
+   "seed": 147085,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.118753,
+   "hom_max": 0.008441
+  },
+  {
+   "seed": 147086,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.116757,
+   "hom_max": 0.013928
+  },
+  {
+   "seed": 147087,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.129451,
+   "hom_max": 0.012259
+  },
+  {
+   "seed": 147088,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.139051,
+   "hom_max": 0.011329
+  },
+  {
+   "seed": 147089,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.151133,
+   "hom_max": 0.016362
+  },
+  {
+   "seed": 147090,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.181071,
+   "hom_max": 0.011841
+  },
+  {
+   "seed": 147091,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.130658,
+   "hom_max": 0.012441
+  },
+  {
+   "seed": 147092,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.152811,
+   "hom_max": 0.013789
+  },
+  {
+   "seed": 147093,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.108643,
+   "hom_max": 0.009205
+  },
+  {
+   "seed": 147094,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.151609,
+   "hom_max": 0.014223
+  },
+  {
+   "seed": 147095,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.13974,
+   "hom_max": 0.021803
+  },
+  {
+   "seed": 147096,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.141975,
+   "hom_max": 0.009858
+  },
+  {
+   "seed": 147097,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.143,
+   "hom_max": 0.010072
+  },
+  {
+   "seed": 147098,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.141008,
+   "hom_max": 0.01794
+  },
+  {
+   "seed": 147099,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.124369,
+   "hom_max": 0.00939
+  },
+  {
+   "seed": 147100,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.151918,
+   "hom_max": 0.022157
+  },
+  {
+   "seed": 147101,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.122831,
+   "hom_max": 0.019276
+  },
+  {
+   "seed": 147102,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.157061,
+   "hom_max": 0.009538
+  },
+  {
+   "seed": 147103,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.140504,
+   "hom_max": 0.010897
+  },
+  {
+   "seed": 147104,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.135556,
+   "hom_max": 0.016118
+  },
+  {
+   "seed": 147105,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.157738,
+   "hom_max": 0.011731
+  },
+  {
+   "seed": 147106,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.156514,
+   "hom_max": 0.0129
+  },
+  {
+   "seed": 147107,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.157756,
+   "hom_max": 0.022983
+  },
+  {
+   "seed": 147108,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.149491,
+   "hom_max": 0.01701
+  },
+  {
+   "seed": 147109,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.162233,
+   "hom_max": 0.017306
+  },
+  {
+   "seed": 147110,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.154271,
+   "hom_max": 0.011175
+  },
+  {
+   "seed": 147111,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.109021,
+   "hom_max": 0.012011
+  },
+  {
+   "seed": 147112,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.134029,
+   "hom_max": 0.015075
+  },
+  {
+   "seed": 147113,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.128199,
+   "hom_max": 0.014698
+  },
+  {
+   "seed": 147114,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.151552,
+   "hom_max": 0.01313
+  },
+  {
+   "seed": 147115,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.151246,
+   "hom_max": 0.010053
+  },
+  {
+   "seed": 147116,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.11572,
+   "hom_max": 0.012172
+  },
+  {
+   "seed": 147117,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.136676,
+   "hom_max": 0.010549
+  },
+  {
+   "seed": 147118,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.131294,
+   "hom_max": 0.009066
+  },
+  {
+   "seed": 147119,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.134152,
+   "hom_max": 0.010602
+  },
+  {
+   "seed": 147120,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.146946,
+   "hom_max": 0.017908
+  },
+  {
+   "seed": 147121,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.127317,
+   "hom_max": 0.010688
+  },
+  {
+   "seed": 147122,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.154324,
+   "hom_max": 0.014376
+  },
+  {
+   "seed": 147123,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.145246,
+   "hom_max": 0.019278
+  },
+  {
+   "seed": 147124,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.117088,
+   "hom_max": 0.008697
+  },
+  {
+   "seed": 147125,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.15298,
+   "hom_max": 0.013124
+  },
+  {
+   "seed": 147126,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.114778,
+   "hom_max": 0.014645
+  },
+  {
+   "seed": 147127,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.122859,
+   "hom_max": 0.008097
+  },
+  {
+   "seed": 147128,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.137366,
+   "hom_max": 0.010213
+  },
+  {
+   "seed": 147129,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.129747,
+   "hom_max": 0.011502
+  },
+  {
+   "seed": 147130,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.126306,
+   "hom_max": 0.010437
+  },
+  {
+   "seed": 147131,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.142138,
+   "hom_max": 0.017467
+  },
+  {
+   "seed": 147132,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.133471,
+   "hom_max": 0.012672
+  },
+  {
+   "seed": 147133,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.13838,
+   "hom_max": 0.020778
+  },
+  {
+   "seed": 147134,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.146472,
+   "hom_max": 0.010771
+  },
+  {
+   "seed": 147135,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.139511,
+   "hom_max": 0.010641
+  },
+  {
+   "seed": 147136,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.128584,
+   "hom_max": 0.026226
+  },
+  {
+   "seed": 147137,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.136745,
+   "hom_max": 0.008847
+  },
+  {
+   "seed": 147138,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.152381,
+   "hom_max": 0.013894
+  },
+  {
+   "seed": 147139,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.156307,
+   "hom_max": 0.011295
+  },
+  {
+   "seed": 147140,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.114606,
+   "hom_max": 0.011143
+  },
+  {
+   "seed": 147141,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.136617,
+   "hom_max": 0.009634
+  },
+  {
+   "seed": 147142,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.124913,
+   "hom_max": 0.014377
+  },
+  {
+   "seed": 147143,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.153844,
+   "hom_max": 0.009367
+  },
+  {
+   "seed": 147144,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.130282,
+   "hom_max": 0.020887
+  },
+  {
+   "seed": 147145,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.115153,
+   "hom_max": 0.012906
+  },
+  {
+   "seed": 147146,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.114263,
+   "hom_max": 0.014524
+  },
+  {
+   "seed": 147147,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.135881,
+   "hom_max": 0.010919
+  },
+  {
+   "seed": 147148,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.105248,
+   "hom_max": 0.009492
+  },
+  {
+   "seed": 147149,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.140131,
+   "hom_max": 0.008751
+  },
+  {
+   "seed": 147150,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.116781,
+   "hom_max": 0.008395
+  },
+  {
+   "seed": 147151,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.1446,
+   "hom_max": 0.011988
+  },
+  {
+   "seed": 147152,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.146482,
+   "hom_max": 0.016095
+  },
+  {
+   "seed": 147153,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.120988,
+   "hom_max": 0.011364
+  },
+  {
+   "seed": 147154,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.146574,
+   "hom_max": 0.009132
+  },
+  {
+   "seed": 147155,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.133123,
+   "hom_max": 0.014125
+  },
+  {
+   "seed": 147156,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.122468,
+   "hom_max": 0.010033
+  },
+  {
+   "seed": 147157,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.140145,
+   "hom_max": 0.015482
+  },
+  {
+   "seed": 147158,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.155562,
+   "hom_max": 0.016011
+  },
+  {
+   "seed": 147159,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.122167,
+   "hom_max": 0.020655
+  },
+  {
+   "seed": 147160,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.140108,
+   "hom_max": 0.016086
+  },
+  {
+   "seed": 147161,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.14889,
+   "hom_max": 0.005278
+  },
+  {
+   "seed": 147162,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.115376,
+   "hom_max": 0.014934
+  },
+  {
+   "seed": 147163,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.144211,
+   "hom_max": 0.007243
+  },
+  {
+   "seed": 147164,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.141719,
+   "hom_max": 0.012077
+  },
+  {
+   "seed": 147165,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.16824,
+   "hom_max": 0.011381
+  },
+  {
+   "seed": 147166,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.16343,
+   "hom_max": 0.013667
+  },
+  {
+   "seed": 147167,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.135586,
+   "hom_max": 0.014418
+  },
+  {
+   "seed": 147168,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.142588,
+   "hom_max": 0.010277
+  },
+  {
+   "seed": 147169,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.116754,
+   "hom_max": 0.022649
+  },
+  {
+   "seed": 147170,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.141074,
+   "hom_max": 0.012625
+  },
+  {
+   "seed": 147171,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.167707,
+   "hom_max": 0.012578
+  },
+  {
+   "seed": 147172,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.14649,
+   "hom_max": 0.016839
+  },
+  {
+   "seed": 147173,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.128432,
+   "hom_max": 0.015787
+  },
+  {
+   "seed": 147174,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.116919,
+   "hom_max": 0.00542
+  },
+  {
+   "seed": 147175,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.143415,
+   "hom_max": 0.011569
+  },
+  {
+   "seed": 147176,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.157697,
+   "hom_max": 0.01535
+  },
+  {
+   "seed": 147177,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.128143,
+   "hom_max": 0.0201
+  },
+  {
+   "seed": 147178,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.127987,
+   "hom_max": 0.015134
+  },
+  {
+   "seed": 147179,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.147563,
+   "hom_max": 0.013772
+  },
+  {
+   "seed": 147180,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.152069,
+   "hom_max": 0.017963
+  },
+  {
+   "seed": 147181,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.128957,
+   "hom_max": 0.011352
+  },
+  {
+   "seed": 147182,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.164068,
+   "hom_max": 0.019724
+  },
+  {
+   "seed": 147183,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.129505,
+   "hom_max": 0.011593
+  },
+  {
+   "seed": 147184,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.146985,
+   "hom_max": 0.013403
+  },
+  {
+   "seed": 147185,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.145192,
+   "hom_max": 0.008016
+  },
+  {
+   "seed": 147186,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.153408,
+   "hom_max": 0.010789
+  },
+  {
+   "seed": 147187,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.117813,
+   "hom_max": 0.018035
+  },
+  {
+   "seed": 147188,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.162959,
+   "hom_max": 0.006372
+  },
+  {
+   "seed": 147189,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.133203,
+   "hom_max": 0.011322
+  },
+  {
+   "seed": 147190,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.157865,
+   "hom_max": 0.014519
+  },
+  {
+   "seed": 147191,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.126832,
+   "hom_max": 0.0095
+  },
+  {
+   "seed": 147192,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.148884,
+   "hom_max": 0.010951
+  },
+  {
+   "seed": 147193,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.179392,
+   "hom_max": 0.012342
+  },
+  {
+   "seed": 147194,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.106968,
+   "hom_max": 0.012091
+  },
+  {
+   "seed": 147195,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.142696,
+   "hom_max": 0.016011
+  },
+  {
+   "seed": 147196,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.167393,
+   "hom_max": 0.018077
+  },
+  {
+   "seed": 147197,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.135997,
+   "hom_max": 0.009821
+  },
+  {
+   "seed": 147198,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.153231,
+   "hom_max": 0.010003
+  },
+  {
+   "seed": 147199,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.121263,
+   "hom_max": 0.004691
+  },
+  {
+   "seed": 147200,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.160631,
+   "hom_max": 0.012935
+  },
+  {
+   "seed": 147201,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.135037,
+   "hom_max": 0.012742
+  },
+  {
+   "seed": 147202,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.128152,
+   "hom_max": 0.010322
+  },
+  {
+   "seed": 147203,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.144029,
+   "hom_max": 0.019929
+  },
+  {
+   "seed": 147204,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.13987,
+   "hom_max": 0.011291
+  },
+  {
+   "seed": 147205,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.148417,
+   "hom_max": 0.013141
+  },
+  {
+   "seed": 147206,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.133028,
+   "hom_max": 0.007772
+  },
+  {
+   "seed": 147207,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.145218,
+   "hom_max": 0.011237
+  },
+  {
+   "seed": 147208,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.104666,
+   "hom_max": 0.010188
+  },
+  {
+   "seed": 147209,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.126558,
+   "hom_max": 0.010743
+  },
+  {
+   "seed": 147210,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.102148,
+   "hom_max": 0.014237
+  },
+  {
+   "seed": 147211,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.134888,
+   "hom_max": 0.01047
+  },
+  {
+   "seed": 147212,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.120386,
+   "hom_max": 0.016308
+  },
+  {
+   "seed": 147213,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.143601,
+   "hom_max": 0.008206
+  },
+  {
+   "seed": 147214,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.125121,
+   "hom_max": 0.007883
+  },
+  {
+   "seed": 147215,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.126037,
+   "hom_max": 0.009269
+  },
+  {
+   "seed": 147216,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.115531,
+   "hom_max": 0.016126
+  },
+  {
+   "seed": 147217,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.143928,
+   "hom_max": 0.008218
+  },
+  {
+   "seed": 147218,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.197255,
+   "hom_max": 0.007817
+  },
+  {
+   "seed": 147219,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.12851,
+   "hom_max": 0.005272
+  },
+  {
+   "seed": 147220,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.130469,
+   "hom_max": 0.00971
+  },
+  {
+   "seed": 147221,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.142355,
+   "hom_max": 0.010274
+  },
+  {
+   "seed": 147222,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.142166,
+   "hom_max": 0.012399
+  },
+  {
+   "seed": 147223,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.158455,
+   "hom_max": 0.008527
+  },
+  {
+   "seed": 147224,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.13343,
+   "hom_max": 0.01274
+  },
+  {
+   "seed": 147225,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.117616,
+   "hom_max": 0.009313
+  },
+  {
+   "seed": 147226,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.175184,
+   "hom_max": 0.012609
+  },
+  {
+   "seed": 147227,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.152774,
+   "hom_max": 0.022518
+  },
+  {
+   "seed": 147228,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.139581,
+   "hom_max": 0.011152
+  },
+  {
+   "seed": 147229,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.13495,
+   "hom_max": 0.007891
+  },
+  {
+   "seed": 147230,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.122271,
+   "hom_max": 0.006887
+  },
+  {
+   "seed": 147231,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.122159,
+   "hom_max": 0.011956
+  },
+  {
+   "seed": 147232,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.139325,
+   "hom_max": 0.01143
+  },
+  {
+   "seed": 147233,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.107811,
+   "hom_max": 0.008921
+  },
+  {
+   "seed": 147234,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.104976,
+   "hom_max": 0.008991
+  },
+  {
+   "seed": 147235,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.136913,
+   "hom_max": 0.015681
+  },
+  {
+   "seed": 147236,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.110041,
+   "hom_max": 0.013655
+  },
+  {
+   "seed": 147237,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.12816,
+   "hom_max": 0.010027
+  },
+  {
+   "seed": 147238,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.125099,
+   "hom_max": 0.017844
+  },
+  {
+   "seed": 147239,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.126614,
+   "hom_max": 0.008656
+  },
+  {
+   "seed": 147240,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.116267,
+   "hom_max": 0.008794
+  },
+  {
+   "seed": 147241,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.156248,
+   "hom_max": 0.013392
+  },
+  {
+   "seed": 147242,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.133757,
+   "hom_max": 0.010427
+  },
+  {
+   "seed": 147243,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.132174,
+   "hom_max": 0.011365
+  },
+  {
+   "seed": 147244,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.140311,
+   "hom_max": 0.012923
+  },
+  {
+   "seed": 147245,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.136028,
+   "hom_max": 0.009413
+  },
+  {
+   "seed": 147246,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.162004,
+   "hom_max": 0.0133
+  },
+  {
+   "seed": 147247,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.124112,
+   "hom_max": 0.0092
+  },
+  {
+   "seed": 147248,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.136087,
+   "hom_max": 0.017505
+  },
+  {
+   "seed": 147249,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.123739,
+   "hom_max": 0.009619
+  },
+  {
+   "seed": 147250,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.110404,
+   "hom_max": 0.008827
+  },
+  {
+   "seed": 147251,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.114272,
+   "hom_max": 0.006452
+  },
+  {
+   "seed": 147252,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.107482,
+   "hom_max": 0.012638
+  },
+  {
+   "seed": 147253,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.148822,
+   "hom_max": 0.013854
+  },
+  {
+   "seed": 147254,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.124654,
+   "hom_max": 0.010192
+  },
+  {
+   "seed": 147255,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.132204,
+   "hom_max": 0.007836
+  },
+  {
+   "seed": 147256,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.120028,
+   "hom_max": 0.011667
+  },
+  {
+   "seed": 147257,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.13046,
+   "hom_max": 0.019549
+  },
+  {
+   "seed": 147258,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.122875,
+   "hom_max": 0.013745
+  },
+  {
+   "seed": 147259,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.142048,
+   "hom_max": 0.011585
+  },
+  {
+   "seed": 147260,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.130799,
+   "hom_max": 0.011115
+  },
+  {
+   "seed": 147261,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.132515,
+   "hom_max": 0.018131
+  },
+  {
+   "seed": 147262,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.113798,
+   "hom_max": 0.011713
+  },
+  {
+   "seed": 147263,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.140569,
+   "hom_max": 0.014449
+  },
+  {
+   "seed": 147264,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.123788,
+   "hom_max": 0.019015
+  },
+  {
+   "seed": 147265,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.15734,
+   "hom_max": 0.013513
+  },
+  {
+   "seed": 147266,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.118789,
+   "hom_max": 0.017291
+  },
+  {
+   "seed": 147267,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.129533,
+   "hom_max": 0.017121
+  },
+  {
+   "seed": 147268,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.150674,
+   "hom_max": 0.014892
+  },
+  {
+   "seed": 147269,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.147735,
+   "hom_max": 0.013727
+  },
+  {
+   "seed": 147270,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.140376,
+   "hom_max": 0.005347
+  },
+  {
+   "seed": 147271,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.142181,
+   "hom_max": 0.010224
+  },
+  {
+   "seed": 147272,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.139237,
+   "hom_max": 0.02055
+  },
+  {
+   "seed": 147273,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.140776,
+   "hom_max": 0.013046
+  },
+  {
+   "seed": 147274,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.106913,
+   "hom_max": 0.010903
+  },
+  {
+   "seed": 147275,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.199778,
+   "hom_max": 0.008802
+  },
+  {
+   "seed": 147276,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.149134,
+   "hom_max": 0.012298
+  },
+  {
+   "seed": 147277,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.147623,
+   "hom_max": 0.021293
+  },
+  {
+   "seed": 147278,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.125217,
+   "hom_max": 0.01085
+  },
+  {
+   "seed": 147279,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.181764,
+   "hom_max": 0.017788
+  },
+  {
+   "seed": 147280,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.149528,
+   "hom_max": 0.018074
+  },
+  {
+   "seed": 147281,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.143924,
+   "hom_max": 0.010026
+  },
+  {
+   "seed": 147282,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.138449,
+   "hom_max": 0.01401
+  },
+  {
+   "seed": 147283,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.12323,
+   "hom_max": 0.015399
+  },
+  {
+   "seed": 147284,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.164215,
+   "hom_max": 0.009995
+  },
+  {
+   "seed": 147285,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.141709,
+   "hom_max": 0.017153
+  },
+  {
+   "seed": 147286,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.146219,
+   "hom_max": 0.008851
+  },
+  {
+   "seed": 147287,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.143672,
+   "hom_max": 0.006298
+  },
+  {
+   "seed": 147288,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.122742,
+   "hom_max": 0.012551
+  },
+  {
+   "seed": 147289,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.146706,
+   "hom_max": 0.017206
+  },
+  {
+   "seed": 147290,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.098905,
+   "hom_max": 0.022299
+  },
+  {
+   "seed": 147291,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.116951,
+   "hom_max": 0.012955
+  },
+  {
+   "seed": 147292,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.173694,
+   "hom_max": 0.018118
+  },
+  {
+   "seed": 147293,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.122317,
+   "hom_max": 0.013626
+  },
+  {
+   "seed": 147294,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.131733,
+   "hom_max": 0.008135
+  },
+  {
+   "seed": 147295,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.154251,
+   "hom_max": 0.009136
+  },
+  {
+   "seed": 147296,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.154937,
+   "hom_max": 0.005001
+  },
+  {
+   "seed": 147297,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.144097,
+   "hom_max": 0.01756
+  },
+  {
+   "seed": 147298,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.152968,
+   "hom_max": 0.008335
+  },
+  {
+   "seed": 147299,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.113835,
+   "hom_max": 0.012126
+  },
+  {
+   "seed": 147300,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.124307,
+   "hom_max": 0.008074
+  },
+  {
+   "seed": 147301,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.145895,
+   "hom_max": 0.01925
+  },
+  {
+   "seed": 147302,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.180076,
+   "hom_max": 0.014755
+  },
+  {
+   "seed": 147303,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.139047,
+   "hom_max": 0.023939
+  },
+  {
+   "seed": 147304,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.152935,
+   "hom_max": 0.009894
+  },
+  {
+   "seed": 147305,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.125653,
+   "hom_max": 0.010825
+  },
+  {
+   "seed": 147306,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.124544,
+   "hom_max": 0.017247
+  },
+  {
+   "seed": 147307,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.116331,
+   "hom_max": 0.008888
+  },
+  {
+   "seed": 147308,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.123167,
+   "hom_max": 0.018286
+  },
+  {
+   "seed": 147309,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.113147,
+   "hom_max": 0.006733
+  },
+  {
+   "seed": 147310,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.130662,
+   "hom_max": 0.008476
+  },
+  {
+   "seed": 147311,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.133925,
+   "hom_max": 0.016942
+  },
+  {
+   "seed": 147312,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.134843,
+   "hom_max": 0.014532
+  },
+  {
+   "seed": 147313,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.119488,
+   "hom_max": 0.00611
+  },
+  {
+   "seed": 147314,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.142352,
+   "hom_max": 0.013889
+  },
+  {
+   "seed": 147315,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.136267,
+   "hom_max": 0.016193
+  },
+  {
+   "seed": 147316,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.130971,
+   "hom_max": 0.021167
+  },
+  {
+   "seed": 147317,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.131685,
+   "hom_max": 0.016457
+  },
+  {
+   "seed": 147318,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.13745,
+   "hom_max": 0.011749
+  },
+  {
+   "seed": 147319,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.16904,
+   "hom_max": 0.009264
+  },
+  {
+   "seed": 147320,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.129737,
+   "hom_max": 0.013183
+  },
+  {
+   "seed": 147321,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.110222,
+   "hom_max": 0.019402
+  },
+  {
+   "seed": 147322,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.15181,
+   "hom_max": 0.01568
+  },
+  {
+   "seed": 147323,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.150796,
+   "hom_max": 0.009961
+  },
+  {
+   "seed": 147324,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.129956,
+   "hom_max": 0.006798
+  },
+  {
+   "seed": 147325,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.163302,
+   "hom_max": 0.008211
+  },
+  {
+   "seed": 147326,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.161449,
+   "hom_max": 0.005011
+  },
+  {
+   "seed": 147327,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.134588,
+   "hom_max": 0.011995
+  },
+  {
+   "seed": 147328,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.160236,
+   "hom_max": 0.008086
+  },
+  {
+   "seed": 147329,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.105566,
+   "hom_max": 0.016587
+  },
+  {
+   "seed": 147330,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.150384,
+   "hom_max": 0.012818
+  },
+  {
+   "seed": 147331,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.138589,
+   "hom_max": 0.010573
+  },
+  {
+   "seed": 147332,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.123421,
+   "hom_max": 0.012
+  },
+  {
+   "seed": 147333,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.097488,
+   "hom_max": 0.007411
+  },
+  {
+   "seed": 147334,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.12983,
+   "hom_max": 0.007481
+  },
+  {
+   "seed": 147335,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.15279,
+   "hom_max": 0.012871
+  },
+  {
+   "seed": 147336,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.115987,
+   "hom_max": 0.017357
+  },
+  {
+   "seed": 147337,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.127926,
+   "hom_max": 0.011153
+  },
+  {
+   "seed": 147338,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.122738,
+   "hom_max": 0.019995
+  },
+  {
+   "seed": 147339,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.114432,
+   "hom_max": 0.017485
+  },
+  {
+   "seed": 147340,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.155501,
+   "hom_max": 0.011025
+  },
+  {
+   "seed": 147341,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.119596,
+   "hom_max": 0.013355
+  },
+  {
+   "seed": 147342,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.146127,
+   "hom_max": 0.006404
+  },
+  {
+   "seed": 147343,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.10075,
+   "hom_max": 0.021835
+  },
+  {
+   "seed": 147344,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.122862,
+   "hom_max": 0.010246
+  },
+  {
+   "seed": 147345,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.113937,
+   "hom_max": 0.010018
+  },
+  {
+   "seed": 147346,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.149366,
+   "hom_max": 0.008783
+  },
+  {
+   "seed": 147347,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.101615,
+   "hom_max": 0.0077
+  },
+  {
+   "seed": 147348,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.15059,
+   "hom_max": 0.010803
+  },
+  {
+   "seed": 147349,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.11819,
+   "hom_max": 0.012689
+  },
+  {
+   "seed": 147350,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.170405,
+   "hom_max": 0.009432
+  },
+  {
+   "seed": 147351,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.15048,
+   "hom_max": 0.006961
+  },
+  {
+   "seed": 147352,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.143361,
+   "hom_max": 0.01249
+  },
+  {
+   "seed": 147353,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.154877,
+   "hom_max": 0.017634
+  },
+  {
+   "seed": 147354,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.117856,
+   "hom_max": 0.011167
+  },
+  {
+   "seed": 147355,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.106141,
+   "hom_max": 0.015918
+  },
+  {
+   "seed": 147356,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.145716,
+   "hom_max": 0.014713
+  },
+  {
+   "seed": 147357,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.119401,
+   "hom_max": 0.013771
+  },
+  {
+   "seed": 147358,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.119672,
+   "hom_max": 0.011868
+  },
+  {
+   "seed": 147359,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.186903,
+   "hom_max": 0.009295
+  },
+  {
+   "seed": 147360,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.121069,
+   "hom_max": 0.009943
+  },
+  {
+   "seed": 147361,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.146209,
+   "hom_max": 0.01129
+  },
+  {
+   "seed": 147362,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.132545,
+   "hom_max": 0.010035
+  },
+  {
+   "seed": 147363,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.131724,
+   "hom_max": 0.015616
+  },
+  {
+   "seed": 147364,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.121941,
+   "hom_max": 0.010336
+  },
+  {
+   "seed": 147365,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.140009,
+   "hom_max": 0.009347
+  },
+  {
+   "seed": 147366,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.132969,
+   "hom_max": 0.016386
+  },
+  {
+   "seed": 147367,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.109909,
+   "hom_max": 0.009424
+  },
+  {
+   "seed": 147368,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.122536,
+   "hom_max": 0.013806
+  },
+  {
+   "seed": 147369,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.14898,
+   "hom_max": 0.011917
+  },
+  {
+   "seed": 147370,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.169103,
+   "hom_max": 0.010473
+  },
+  {
+   "seed": 147371,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.123005,
+   "hom_max": 0.021143
+  },
+  {
+   "seed": 147372,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.118012,
+   "hom_max": 0.018908
+  },
+  {
+   "seed": 147373,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.136025,
+   "hom_max": 0.012764
+  },
+  {
+   "seed": 147374,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.100496,
+   "hom_max": 0.013457
+  },
+  {
+   "seed": 147375,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.129496,
+   "hom_max": 0.011053
+  },
+  {
+   "seed": 147376,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.165787,
+   "hom_max": 0.009078
+  },
+  {
+   "seed": 147377,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.141331,
+   "hom_max": 0.009163
+  },
+  {
+   "seed": 147378,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.137606,
+   "hom_max": 0.003556
+  },
+  {
+   "seed": 147379,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.124921,
+   "hom_max": 0.009226
+  },
+  {
+   "seed": 147380,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.133234,
+   "hom_max": 0.014577
+  },
+  {
+   "seed": 147381,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.155969,
+   "hom_max": 0.010127
+  },
+  {
+   "seed": 147382,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.159588,
+   "hom_max": 0.01751
+  },
+  {
+   "seed": 147383,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.116085,
+   "hom_max": 0.008555
+  },
+  {
+   "seed": 147384,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.123395,
+   "hom_max": 0.005165
+  },
+  {
+   "seed": 147385,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.145845,
+   "hom_max": 0.009206
+  },
+  {
+   "seed": 147386,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.150057,
+   "hom_max": 0.012117
+  },
+  {
+   "seed": 147387,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.133985,
+   "hom_max": 0.009504
+  },
+  {
+   "seed": 147388,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.113728,
+   "hom_max": 0.010197
+  },
+  {
+   "seed": 147389,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.116212,
+   "hom_max": 0.008028
+  },
+  {
+   "seed": 147390,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.131813,
+   "hom_max": 0.009377
+  },
+  {
+   "seed": 147391,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.126774,
+   "hom_max": 0.009354
+  },
+  {
+   "seed": 147392,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.125082,
+   "hom_max": 0.00818
+  },
+  {
+   "seed": 147393,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.117584,
+   "hom_max": 0.016687
+  },
+  {
+   "seed": 147394,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.142625,
+   "hom_max": 0.01358
+  },
+  {
+   "seed": 147395,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.130792,
+   "hom_max": 0.007624
+  },
+  {
+   "seed": 147396,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.111903,
+   "hom_max": 0.009211
+  },
+  {
+   "seed": 147397,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.125861,
+   "hom_max": 0.011931
+  },
+  {
+   "seed": 147398,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.170346,
+   "hom_max": 0.012626
+  },
+  {
+   "seed": 147399,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.141544,
+   "hom_max": 0.01591
+  },
+  {
+   "seed": 147400,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.128368,
+   "hom_max": 0.016721
+  },
+  {
+   "seed": 147401,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.151177,
+   "hom_max": 0.009207
+  },
+  {
+   "seed": 147402,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.125301,
+   "hom_max": 0.006124
+  },
+  {
+   "seed": 147403,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.134518,
+   "hom_max": 0.012565
+  },
+  {
+   "seed": 147404,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.147285,
+   "hom_max": 0.013869
+  },
+  {
+   "seed": 147405,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.166131,
+   "hom_max": 0.00913
+  },
+  {
+   "seed": 147406,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.12229,
+   "hom_max": 0.013813
+  },
+  {
+   "seed": 147407,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.135931,
+   "hom_max": 0.007606
+  },
+  {
+   "seed": 147408,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.139763,
+   "hom_max": 0.011462
+  },
+  {
+   "seed": 147409,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.11122,
+   "hom_max": 0.009828
+  },
+  {
+   "seed": 147410,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.147351,
+   "hom_max": 0.009142
+  },
+  {
+   "seed": 147411,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.177822,
+   "hom_max": 0.012198
+  },
+  {
+   "seed": 147412,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.136443,
+   "hom_max": 0.011578
+  },
+  {
+   "seed": 147413,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.112419,
+   "hom_max": 0.011569
+  },
+  {
+   "seed": 147414,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.126798,
+   "hom_max": 0.010966
+  },
+  {
+   "seed": 147415,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.169444,
+   "hom_max": 0.014261
+  },
+  {
+   "seed": 147416,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.122669,
+   "hom_max": 0.007837
+  },
+  {
+   "seed": 147417,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.151178,
+   "hom_max": 0.013586
+  },
+  {
+   "seed": 147418,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.147036,
+   "hom_max": 0.013306
+  },
+  {
+   "seed": 147419,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.14748,
+   "hom_max": 0.008975
+  },
+  {
+   "seed": 147420,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.130287,
+   "hom_max": 0.012053
+  },
+  {
+   "seed": 147421,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.158148,
+   "hom_max": 0.006324
+  },
+  {
+   "seed": 147422,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.158304,
+   "hom_max": 0.013854
+  },
+  {
+   "seed": 147423,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.140042,
+   "hom_max": 0.01216
+  },
+  {
+   "seed": 147424,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.116396,
+   "hom_max": 0.012316
+  },
+  {
+   "seed": 147425,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.136546,
+   "hom_max": 0.005446
+  },
+  {
+   "seed": 147426,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.149907,
+   "hom_max": 0.010219
+  },
+  {
+   "seed": 147427,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.100138,
+   "hom_max": 0.015898
+  },
+  {
+   "seed": 147428,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.14195,
+   "hom_max": 0.007712
+  },
+  {
+   "seed": 147429,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.128434,
+   "hom_max": 0.010817
+  },
+  {
+   "seed": 147430,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.129565,
+   "hom_max": 0.00877
+  },
+  {
+   "seed": 147431,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.153585,
+   "hom_max": 0.01967
+  },
+  {
+   "seed": 147432,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.108469,
+   "hom_max": 0.017392
+  },
+  {
+   "seed": 147433,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.133105,
+   "hom_max": 0.008095
+  },
+  {
+   "seed": 147434,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.13101,
+   "hom_max": 0.009089
+  },
+  {
+   "seed": 147435,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.13505,
+   "hom_max": 0.015677
+  },
+  {
+   "seed": 147436,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.132307,
+   "hom_max": 0.014151
+  },
+  {
+   "seed": 147437,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.161539,
+   "hom_max": 0.012144
+  },
+  {
+   "seed": 147438,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.144505,
+   "hom_max": 0.00943
+  },
+  {
+   "seed": 147439,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.111977,
+   "hom_max": 0.010587
+  },
+  {
+   "seed": 147440,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.134188,
+   "hom_max": 0.016916
+  },
+  {
+   "seed": 147441,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.160753,
+   "hom_max": 0.012061
+  },
+  {
+   "seed": 147442,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.170057,
+   "hom_max": 0.019979
+  },
+  {
+   "seed": 147443,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.126353,
+   "hom_max": 0.009554
+  },
+  {
+   "seed": 147444,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.127698,
+   "hom_max": 0.01102
+  },
+  {
+   "seed": 147445,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.137666,
+   "hom_max": 0.009383
+  },
+  {
+   "seed": 147446,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.145753,
+   "hom_max": 0.015291
+  },
+  {
+   "seed": 147447,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.129302,
+   "hom_max": 0.015093
+  },
+  {
+   "seed": 147448,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.132999,
+   "hom_max": 0.015501
+  },
+  {
+   "seed": 147449,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.098693,
+   "hom_max": 0.009123
+  },
+  {
+   "seed": 147450,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.128977,
+   "hom_max": 0.015309
+  },
+  {
+   "seed": 147451,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.155715,
+   "hom_max": 0.00791
+  },
+  {
+   "seed": 147452,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.135776,
+   "hom_max": 0.013086
+  },
+  {
+   "seed": 147453,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.141726,
+   "hom_max": 0.008797
+  },
+  {
+   "seed": 147454,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.138127,
+   "hom_max": 0.013514
+  },
+  {
+   "seed": 147455,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.155535,
+   "hom_max": 0.017826
+  },
+  {
+   "seed": 147456,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.112975,
+   "hom_max": 0.019394
+  },
+  {
+   "seed": 147457,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.126768,
+   "hom_max": 0.022337
+  },
+  {
+   "seed": 147458,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.135348,
+   "hom_max": 0.011455
+  },
+  {
+   "seed": 147459,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.103885,
+   "hom_max": 0.012007
+  },
+  {
+   "seed": 147460,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.146647,
+   "hom_max": 0.009098
+  },
+  {
+   "seed": 147461,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.100691,
+   "hom_max": 0.012189
+  },
+  {
+   "seed": 147462,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.158413,
+   "hom_max": 0.009675
+  },
+  {
+   "seed": 147463,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.124756,
+   "hom_max": 0.012929
+  },
+  {
+   "seed": 147464,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.149769,
+   "hom_max": 0.010286
+  },
+  {
+   "seed": 147465,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.128143,
+   "hom_max": 0.011116
+  },
+  {
+   "seed": 147466,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.150645,
+   "hom_max": 0.02362
+  },
+  {
+   "seed": 147467,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.141515,
+   "hom_max": 0.01843
+  },
+  {
+   "seed": 147468,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.144368,
+   "hom_max": 0.009711
+  },
+  {
+   "seed": 147469,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.132753,
+   "hom_max": 0.016548
+  },
+  {
+   "seed": 147470,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.152555,
+   "hom_max": 0.01611
+  },
+  {
+   "seed": 147471,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.121491,
+   "hom_max": 0.013551
+  },
+  {
+   "seed": 147472,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.132341,
+   "hom_max": 0.017611
+  },
+  {
+   "seed": 147473,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.132308,
+   "hom_max": 0.018828
+  },
+  {
+   "seed": 147474,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.124332,
+   "hom_max": 0.01528
+  },
+  {
+   "seed": 147475,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.135999,
+   "hom_max": 0.009716
+  },
+  {
+   "seed": 147476,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.114743,
+   "hom_max": 0.005725
+  },
+  {
+   "seed": 147477,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.185953,
+   "hom_max": 0.006207
+  },
+  {
+   "seed": 147478,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.138115,
+   "hom_max": 0.016259
+  },
+  {
+   "seed": 147479,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.16541,
+   "hom_max": 0.010966
+  },
+  {
+   "seed": 147480,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.165336,
+   "hom_max": 0.010363
+  },
+  {
+   "seed": 147481,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.156501,
+   "hom_max": 0.012686
+  },
+  {
+   "seed": 147482,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.13753,
+   "hom_max": 0.019069
+  },
+  {
+   "seed": 147483,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.142285,
+   "hom_max": 0.015659
+  },
+  {
+   "seed": 147484,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.119138,
+   "hom_max": 0.011281
+  },
+  {
+   "seed": 147485,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.154147,
+   "hom_max": 0.019795
+  },
+  {
+   "seed": 147486,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.114497,
+   "hom_max": 0.00922
+  },
+  {
+   "seed": 147487,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.134534,
+   "hom_max": 0.015362
+  },
+  {
+   "seed": 147488,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.136552,
+   "hom_max": 0.009926
+  },
+  {
+   "seed": 147489,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.112429,
+   "hom_max": 0.014998
+  },
+  {
+   "seed": 147490,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.141261,
+   "hom_max": 0.01234
+  },
+  {
+   "seed": 147491,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.143661,
+   "hom_max": 0.012292
+  },
+  {
+   "seed": 147492,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.127165,
+   "hom_max": 0.016932
+  },
+  {
+   "seed": 147493,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.113681,
+   "hom_max": 0.011758
+  },
+  {
+   "seed": 147494,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.134186,
+   "hom_max": 0.010872
+  },
+  {
+   "seed": 147495,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.145769,
+   "hom_max": 0.012477
+  },
+  {
+   "seed": 147496,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.148103,
+   "hom_max": 0.014376
+  },
+  {
+   "seed": 147497,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.15075,
+   "hom_max": 0.018807
+  },
+  {
+   "seed": 147498,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.141657,
+   "hom_max": 0.013057
+  },
+  {
+   "seed": 147499,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.166886,
+   "hom_max": 0.01375
+  }
+ ],
+ "plain_summary": {
+  "n": 500,
+  "accepted": 382,
+  "rate": 0.764,
+  "wilson": [
+   0.7248556433848378,
+   0.7991187047884393
+  ],
+  "cons_max_median": 0.135764
+ },
+ "kappa_params_sha": "854edaadad78451d",
+ "with_kappa": [
+  {
+   "seed": 147000,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.115478,
+   "hom_max": 0.016663
+  },
+  {
+   "seed": 147001,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.120248,
+   "hom_max": 0.015136
+  },
+  {
+   "seed": 147002,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.176499,
+   "hom_max": 0.012445
+  },
+  {
+   "seed": 147003,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.147959,
+   "hom_max": 0.009149
+  },
+  {
+   "seed": 147004,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.132726,
+   "hom_max": 0.006891
+  },
+  {
+   "seed": 147005,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.182002,
+   "hom_max": 0.025488
+  },
+  {
+   "seed": 147006,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.143268,
+   "hom_max": 0.019779
+  },
+  {
+   "seed": 147007,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.107416,
+   "hom_max": 0.006796
+  },
+  {
+   "seed": 147008,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.106928,
+   "hom_max": 0.011328
+  },
+  {
+   "seed": 147009,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.153574,
+   "hom_max": 0.010076
+  },
+  {
+   "seed": 147010,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.179666,
+   "hom_max": 0.014045
+  },
+  {
+   "seed": 147011,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.180471,
+   "hom_max": 0.009812
+  },
+  {
+   "seed": 147012,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.136958,
+   "hom_max": 0.00658
+  },
+  {
+   "seed": 147013,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.126467,
+   "hom_max": 0.016453
+  },
+  {
+   "seed": 147014,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.117448,
+   "hom_max": 0.00966
+  },
+  {
+   "seed": 147015,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.164363,
+   "hom_max": 0.008972
+  },
+  {
+   "seed": 147016,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.148262,
+   "hom_max": 0.010486
+  },
+  {
+   "seed": 147017,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.13823,
+   "hom_max": 0.016548
+  },
+  {
+   "seed": 147018,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.147354,
+   "hom_max": 0.011454
+  },
+  {
+   "seed": 147019,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.184148,
+   "hom_max": 0.014518
+  },
+  {
+   "seed": 147020,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.130169,
+   "hom_max": 0.015818
+  },
+  {
+   "seed": 147021,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.140089,
+   "hom_max": 0.01498
+  },
+  {
+   "seed": 147022,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.12052,
+   "hom_max": 0.009247
+  },
+  {
+   "seed": 147023,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.152477,
+   "hom_max": 0.00879
+  },
+  {
+   "seed": 147024,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.157249,
+   "hom_max": 0.011378
+  },
+  {
+   "seed": 147025,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.142694,
+   "hom_max": 0.012643
+  },
+  {
+   "seed": 147026,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.129322,
+   "hom_max": 0.006763
+  },
+  {
+   "seed": 147027,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.130273,
+   "hom_max": 0.012195
+  },
+  {
+   "seed": 147028,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.133646,
+   "hom_max": 0.015731
+  },
+  {
+   "seed": 147029,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.141585,
+   "hom_max": 0.013021
+  },
+  {
+   "seed": 147030,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.142481,
+   "hom_max": 0.006925
+  },
+  {
+   "seed": 147031,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.121048,
+   "hom_max": 0.009897
+  },
+  {
+   "seed": 147032,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.147011,
+   "hom_max": 0.019913
+  },
+  {
+   "seed": 147033,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.157594,
+   "hom_max": 0.009783
+  },
+  {
+   "seed": 147034,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.164802,
+   "hom_max": 0.015868
+  },
+  {
+   "seed": 147035,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.138469,
+   "hom_max": 0.007143
+  },
+  {
+   "seed": 147036,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.120364,
+   "hom_max": 0.013626
+  },
+  {
+   "seed": 147037,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.128914,
+   "hom_max": 0.00858
+  },
+  {
+   "seed": 147038,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.16756,
+   "hom_max": 0.018368
+  },
+  {
+   "seed": 147039,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.136425,
+   "hom_max": 0.016271
+  },
+  {
+   "seed": 147040,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.131935,
+   "hom_max": 0.014041
+  },
+  {
+   "seed": 147041,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.160494,
+   "hom_max": 0.007844
+  },
+  {
+   "seed": 147042,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.13134,
+   "hom_max": 0.013684
+  },
+  {
+   "seed": 147043,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.163467,
+   "hom_max": 0.008658
+  },
+  {
+   "seed": 147044,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.133063,
+   "hom_max": 0.01263
+  },
+  {
+   "seed": 147045,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.125169,
+   "hom_max": 0.013084
+  },
+  {
+   "seed": 147046,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.142136,
+   "hom_max": 0.006871
+  },
+  {
+   "seed": 147047,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.151105,
+   "hom_max": 0.015511
+  },
+  {
+   "seed": 147048,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.109279,
+   "hom_max": 0.008736
+  },
+  {
+   "seed": 147049,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.128846,
+   "hom_max": 0.014152
+  },
+  {
+   "seed": 147050,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.161298,
+   "hom_max": 0.015157
+  },
+  {
+   "seed": 147051,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.186238,
+   "hom_max": 0.019445
+  },
+  {
+   "seed": 147052,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.139357,
+   "hom_max": 0.011633
+  },
+  {
+   "seed": 147053,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.154667,
+   "hom_max": 0.006601
+  },
+  {
+   "seed": 147054,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.120002,
+   "hom_max": 0.007568
+  },
+  {
+   "seed": 147055,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.103168,
+   "hom_max": 0.007339
+  },
+  {
+   "seed": 147056,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.144153,
+   "hom_max": 0.008851
+  },
+  {
+   "seed": 147057,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.14469,
+   "hom_max": 0.009141
+  },
+  {
+   "seed": 147058,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.150026,
+   "hom_max": 0.01611
+  },
+  {
+   "seed": 147059,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.110911,
+   "hom_max": 0.014974
+  },
+  {
+   "seed": 147060,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.160896,
+   "hom_max": 0.01514
+  },
+  {
+   "seed": 147061,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.127247,
+   "hom_max": 0.009307
+  },
+  {
+   "seed": 147062,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.105526,
+   "hom_max": 0.008887
+  },
+  {
+   "seed": 147063,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.188932,
+   "hom_max": 0.013399
+  },
+  {
+   "seed": 147064,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.113143,
+   "hom_max": 0.011667
+  },
+  {
+   "seed": 147065,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.11911,
+   "hom_max": 0.010511
+  },
+  {
+   "seed": 147066,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.143745,
+   "hom_max": 0.015104
+  },
+  {
+   "seed": 147067,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.183938,
+   "hom_max": 0.01425
+  },
+  {
+   "seed": 147068,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.12653,
+   "hom_max": 0.009147
+  },
+  {
+   "seed": 147069,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.157946,
+   "hom_max": 0.012229
+  },
+  {
+   "seed": 147070,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.156671,
+   "hom_max": 0.008909
+  },
+  {
+   "seed": 147071,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.130534,
+   "hom_max": 0.015217
+  },
+  {
+   "seed": 147072,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.142805,
+   "hom_max": 0.014614
+  },
+  {
+   "seed": 147073,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.121769,
+   "hom_max": 0.013601
+  },
+  {
+   "seed": 147074,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.161445,
+   "hom_max": 0.013749
+  },
+  {
+   "seed": 147075,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.126761,
+   "hom_max": 0.010571
+  },
+  {
+   "seed": 147076,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.141756,
+   "hom_max": 0.016542
+  },
+  {
+   "seed": 147077,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.100089,
+   "hom_max": 0.008791
+  },
+  {
+   "seed": 147078,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.116423,
+   "hom_max": 0.011076
+  },
+  {
+   "seed": 147079,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.091997,
+   "hom_max": 0.011096
+  },
+  {
+   "seed": 147080,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.149187,
+   "hom_max": 0.011204
+  },
+  {
+   "seed": 147081,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.123548,
+   "hom_max": 0.014603
+  },
+  {
+   "seed": 147082,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.13384,
+   "hom_max": 0.010988
+  },
+  {
+   "seed": 147083,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.124901,
+   "hom_max": 0.007894
+  },
+  {
+   "seed": 147084,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.135929,
+   "hom_max": 0.010735
+  },
+  {
+   "seed": 147085,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.123165,
+   "hom_max": 0.009244
+  },
+  {
+   "seed": 147086,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.109018,
+   "hom_max": 0.013333
+  },
+  {
+   "seed": 147087,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.126911,
+   "hom_max": 0.014
+  },
+  {
+   "seed": 147088,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.140525,
+   "hom_max": 0.010183
+  },
+  {
+   "seed": 147089,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.146669,
+   "hom_max": 0.014884
+  },
+  {
+   "seed": 147090,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.156698,
+   "hom_max": 0.011426
+  },
+  {
+   "seed": 147091,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.133346,
+   "hom_max": 0.011309
+  },
+  {
+   "seed": 147092,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.133995,
+   "hom_max": 0.015604
+  },
+  {
+   "seed": 147093,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.115367,
+   "hom_max": 0.00782
+  },
+  {
+   "seed": 147094,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.140692,
+   "hom_max": 0.011712
+  },
+  {
+   "seed": 147095,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.143602,
+   "hom_max": 0.020957
+  },
+  {
+   "seed": 147096,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.135405,
+   "hom_max": 0.010328
+  },
+  {
+   "seed": 147097,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.154127,
+   "hom_max": 0.011881
+  },
+  {
+   "seed": 147098,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.125865,
+   "hom_max": 0.017386
+  },
+  {
+   "seed": 147099,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.139881,
+   "hom_max": 0.009633
+  },
+  {
+   "seed": 147100,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.17114,
+   "hom_max": 0.022704
+  },
+  {
+   "seed": 147101,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.138773,
+   "hom_max": 0.022551
+  },
+  {
+   "seed": 147102,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.165744,
+   "hom_max": 0.01321
+  },
+  {
+   "seed": 147103,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.171987,
+   "hom_max": 0.013368
+  },
+  {
+   "seed": 147104,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.146342,
+   "hom_max": 0.016831
+  },
+  {
+   "seed": 147105,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.14824,
+   "hom_max": 0.011455
+  },
+  {
+   "seed": 147106,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.162067,
+   "hom_max": 0.013014
+  },
+  {
+   "seed": 147107,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.132395,
+   "hom_max": 0.023521
+  },
+  {
+   "seed": 147108,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.16239,
+   "hom_max": 0.016999
+  },
+  {
+   "seed": 147109,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.158163,
+   "hom_max": 0.016867
+  },
+  {
+   "seed": 147110,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.152412,
+   "hom_max": 0.012921
+  },
+  {
+   "seed": 147111,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.116227,
+   "hom_max": 0.012622
+  },
+  {
+   "seed": 147112,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.141332,
+   "hom_max": 0.013737
+  },
+  {
+   "seed": 147113,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.116252,
+   "hom_max": 0.013355
+  },
+  {
+   "seed": 147114,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.150339,
+   "hom_max": 0.010145
+  },
+  {
+   "seed": 147115,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.173866,
+   "hom_max": 0.010316
+  },
+  {
+   "seed": 147116,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.126837,
+   "hom_max": 0.011475
+  },
+  {
+   "seed": 147117,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.176032,
+   "hom_max": 0.009534
+  },
+  {
+   "seed": 147118,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.128313,
+   "hom_max": 0.009472
+  },
+  {
+   "seed": 147119,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.124805,
+   "hom_max": 0.0137
+  },
+  {
+   "seed": 147120,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.139125,
+   "hom_max": 0.020875
+  },
+  {
+   "seed": 147121,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.128496,
+   "hom_max": 0.00887
+  },
+  {
+   "seed": 147122,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.142158,
+   "hom_max": 0.015749
+  },
+  {
+   "seed": 147123,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.141381,
+   "hom_max": 0.015968
+  },
+  {
+   "seed": 147124,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.14008,
+   "hom_max": 0.009168
+  },
+  {
+   "seed": 147125,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.150293,
+   "hom_max": 0.013404
+  },
+  {
+   "seed": 147126,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.101368,
+   "hom_max": 0.016353
+  },
+  {
+   "seed": 147127,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.119378,
+   "hom_max": 0.007409
+  },
+  {
+   "seed": 147128,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.137473,
+   "hom_max": 0.011622
+  },
+  {
+   "seed": 147129,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.115576,
+   "hom_max": 0.008904
+  },
+  {
+   "seed": 147130,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.12918,
+   "hom_max": 0.007761
+  },
+  {
+   "seed": 147131,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.158085,
+   "hom_max": 0.019981
+  },
+  {
+   "seed": 147132,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.128005,
+   "hom_max": 0.012661
+  },
+  {
+   "seed": 147133,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.162128,
+   "hom_max": 0.018963
+  },
+  {
+   "seed": 147134,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.128486,
+   "hom_max": 0.009269
+  },
+  {
+   "seed": 147135,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.138196,
+   "hom_max": 0.010258
+  },
+  {
+   "seed": 147136,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.150123,
+   "hom_max": 0.024787
+  },
+  {
+   "seed": 147137,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.128882,
+   "hom_max": 0.008216
+  },
+  {
+   "seed": 147138,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.162055,
+   "hom_max": 0.014931
+  },
+  {
+   "seed": 147139,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.179184,
+   "hom_max": 0.009801
+  },
+  {
+   "seed": 147140,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.115093,
+   "hom_max": 0.013157
+  },
+  {
+   "seed": 147141,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.1197,
+   "hom_max": 0.013274
+  },
+  {
+   "seed": 147142,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.144082,
+   "hom_max": 0.014912
+  },
+  {
+   "seed": 147143,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.158027,
+   "hom_max": 0.009586
+  },
+  {
+   "seed": 147144,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.117906,
+   "hom_max": 0.021247
+  },
+  {
+   "seed": 147145,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.136141,
+   "hom_max": 0.011268
+  },
+  {
+   "seed": 147146,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.103152,
+   "hom_max": 0.015896
+  },
+  {
+   "seed": 147147,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.151056,
+   "hom_max": 0.01056
+  },
+  {
+   "seed": 147148,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.131183,
+   "hom_max": 0.009034
+  },
+  {
+   "seed": 147149,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.138033,
+   "hom_max": 0.007931
+  },
+  {
+   "seed": 147150,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.143467,
+   "hom_max": 0.008501
+  },
+  {
+   "seed": 147151,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.143949,
+   "hom_max": 0.013397
+  },
+  {
+   "seed": 147152,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.136763,
+   "hom_max": 0.013973
+  },
+  {
+   "seed": 147153,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.136554,
+   "hom_max": 0.010615
+  },
+  {
+   "seed": 147154,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.115036,
+   "hom_max": 0.009918
+  },
+  {
+   "seed": 147155,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.12024,
+   "hom_max": 0.015846
+  },
+  {
+   "seed": 147156,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.124019,
+   "hom_max": 0.010977
+  },
+  {
+   "seed": 147157,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.134677,
+   "hom_max": 0.01401
+  },
+  {
+   "seed": 147158,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.160707,
+   "hom_max": 0.019153
+  },
+  {
+   "seed": 147159,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.150661,
+   "hom_max": 0.025805
+  },
+  {
+   "seed": 147160,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.147252,
+   "hom_max": 0.014768
+  },
+  {
+   "seed": 147161,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.154045,
+   "hom_max": 0.005258
+  },
+  {
+   "seed": 147162,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.116055,
+   "hom_max": 0.019181
+  },
+  {
+   "seed": 147163,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.135088,
+   "hom_max": 0.008069
+  },
+  {
+   "seed": 147164,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.138763,
+   "hom_max": 0.013094
+  },
+  {
+   "seed": 147165,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.156663,
+   "hom_max": 0.013383
+  },
+  {
+   "seed": 147166,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.154997,
+   "hom_max": 0.013327
+  },
+  {
+   "seed": 147167,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.123646,
+   "hom_max": 0.014235
+  },
+  {
+   "seed": 147168,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.126869,
+   "hom_max": 0.011617
+  },
+  {
+   "seed": 147169,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.1355,
+   "hom_max": 0.025238
+  },
+  {
+   "seed": 147170,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.12401,
+   "hom_max": 0.010048
+  },
+  {
+   "seed": 147171,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.166018,
+   "hom_max": 0.011956
+  },
+  {
+   "seed": 147172,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.170215,
+   "hom_max": 0.019844
+  },
+  {
+   "seed": 147173,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.123699,
+   "hom_max": 0.014401
+  },
+  {
+   "seed": 147174,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.129746,
+   "hom_max": 0.008644
+  },
+  {
+   "seed": 147175,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.143662,
+   "hom_max": 0.012907
+  },
+  {
+   "seed": 147176,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.172815,
+   "hom_max": 0.016385
+  },
+  {
+   "seed": 147177,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.135265,
+   "hom_max": 0.017785
+  },
+  {
+   "seed": 147178,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.109881,
+   "hom_max": 0.010439
+  },
+  {
+   "seed": 147179,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.127084,
+   "hom_max": 0.012766
+  },
+  {
+   "seed": 147180,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.158587,
+   "hom_max": 0.018436
+  },
+  {
+   "seed": 147181,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.14586,
+   "hom_max": 0.010379
+  },
+  {
+   "seed": 147182,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.143737,
+   "hom_max": 0.018556
+  },
+  {
+   "seed": 147183,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.134875,
+   "hom_max": 0.009879
+  },
+  {
+   "seed": 147184,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.131721,
+   "hom_max": 0.012248
+  },
+  {
+   "seed": 147185,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.131846,
+   "hom_max": 0.006212
+  },
+  {
+   "seed": 147186,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.156017,
+   "hom_max": 0.01603
+  },
+  {
+   "seed": 147187,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.134371,
+   "hom_max": 0.017848
+  },
+  {
+   "seed": 147188,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.157135,
+   "hom_max": 0.006745
+  },
+  {
+   "seed": 147189,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.118326,
+   "hom_max": 0.011358
+  },
+  {
+   "seed": 147190,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.128648,
+   "hom_max": 0.014105
+  },
+  {
+   "seed": 147191,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.127214,
+   "hom_max": 0.012347
+  },
+  {
+   "seed": 147192,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.134161,
+   "hom_max": 0.010689
+  },
+  {
+   "seed": 147193,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.185671,
+   "hom_max": 0.012864
+  },
+  {
+   "seed": 147194,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.11417,
+   "hom_max": 0.012214
+  },
+  {
+   "seed": 147195,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.150468,
+   "hom_max": 0.01507
+  },
+  {
+   "seed": 147196,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.153028,
+   "hom_max": 0.016996
+  },
+  {
+   "seed": 147197,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.124572,
+   "hom_max": 0.011197
+  },
+  {
+   "seed": 147198,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.130258,
+   "hom_max": 0.009804
+  },
+  {
+   "seed": 147199,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.143138,
+   "hom_max": 0.004654
+  },
+  {
+   "seed": 147200,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.163234,
+   "hom_max": 0.013683
+  },
+  {
+   "seed": 147201,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.109887,
+   "hom_max": 0.011848
+  },
+  {
+   "seed": 147202,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.131813,
+   "hom_max": 0.013827
+  },
+  {
+   "seed": 147203,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.135745,
+   "hom_max": 0.018393
+  },
+  {
+   "seed": 147204,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.153234,
+   "hom_max": 0.009455
+  },
+  {
+   "seed": 147205,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.13409,
+   "hom_max": 0.012027
+  },
+  {
+   "seed": 147206,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.145026,
+   "hom_max": 0.008949
+  },
+  {
+   "seed": 147207,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.138037,
+   "hom_max": 0.012952
+  },
+  {
+   "seed": 147208,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.096897,
+   "hom_max": 0.012386
+  },
+  {
+   "seed": 147209,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.136709,
+   "hom_max": 0.014011
+  },
+  {
+   "seed": 147210,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.118529,
+   "hom_max": 0.012284
+  },
+  {
+   "seed": 147211,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.125957,
+   "hom_max": 0.010505
+  },
+  {
+   "seed": 147212,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.132732,
+   "hom_max": 0.016791
+  },
+  {
+   "seed": 147213,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.153667,
+   "hom_max": 0.008454
+  },
+  {
+   "seed": 147214,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.130346,
+   "hom_max": 0.006477
+  },
+  {
+   "seed": 147215,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.122256,
+   "hom_max": 0.010077
+  },
+  {
+   "seed": 147216,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.11484,
+   "hom_max": 0.01797
+  },
+  {
+   "seed": 147217,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.139125,
+   "hom_max": 0.008079
+  },
+  {
+   "seed": 147218,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.178416,
+   "hom_max": 0.005922
+  },
+  {
+   "seed": 147219,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.139091,
+   "hom_max": 0.005709
+  },
+  {
+   "seed": 147220,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.123011,
+   "hom_max": 0.008609
+  },
+  {
+   "seed": 147221,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.11321,
+   "hom_max": 0.010426
+  },
+  {
+   "seed": 147222,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.152213,
+   "hom_max": 0.016223
+  },
+  {
+   "seed": 147223,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.167857,
+   "hom_max": 0.011179
+  },
+  {
+   "seed": 147224,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.142164,
+   "hom_max": 0.010828
+  },
+  {
+   "seed": 147225,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.12962,
+   "hom_max": 0.009414
+  },
+  {
+   "seed": 147226,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.171025,
+   "hom_max": 0.014138
+  },
+  {
+   "seed": 147227,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.174363,
+   "hom_max": 0.026573
+  },
+  {
+   "seed": 147228,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.141533,
+   "hom_max": 0.008138
+  },
+  {
+   "seed": 147229,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.127007,
+   "hom_max": 0.007746
+  },
+  {
+   "seed": 147230,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.116187,
+   "hom_max": 0.007421
+  },
+  {
+   "seed": 147231,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.127308,
+   "hom_max": 0.011557
+  },
+  {
+   "seed": 147232,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.142729,
+   "hom_max": 0.012177
+  },
+  {
+   "seed": 147233,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.113412,
+   "hom_max": 0.009848
+  },
+  {
+   "seed": 147234,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.104278,
+   "hom_max": 0.008092
+  },
+  {
+   "seed": 147235,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.126211,
+   "hom_max": 0.015795
+  },
+  {
+   "seed": 147236,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.111392,
+   "hom_max": 0.01283
+  },
+  {
+   "seed": 147237,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.12626,
+   "hom_max": 0.012922
+  },
+  {
+   "seed": 147238,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.126012,
+   "hom_max": 0.017819
+  },
+  {
+   "seed": 147239,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.147104,
+   "hom_max": 0.009408
+  },
+  {
+   "seed": 147240,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.129526,
+   "hom_max": 0.009993
+  },
+  {
+   "seed": 147241,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.146476,
+   "hom_max": 0.011726
+  },
+  {
+   "seed": 147242,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.184242,
+   "hom_max": 0.010995
+  },
+  {
+   "seed": 147243,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.139586,
+   "hom_max": 0.010757
+  },
+  {
+   "seed": 147244,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.135491,
+   "hom_max": 0.011444
+  },
+  {
+   "seed": 147245,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.115415,
+   "hom_max": 0.009606
+  },
+  {
+   "seed": 147246,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.127827,
+   "hom_max": 0.014022
+  },
+  {
+   "seed": 147247,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.138918,
+   "hom_max": 0.010758
+  },
+  {
+   "seed": 147248,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.134362,
+   "hom_max": 0.01825
+  },
+  {
+   "seed": 147249,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.120498,
+   "hom_max": 0.010082
+  },
+  {
+   "seed": 147250,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.101017,
+   "hom_max": 0.010405
+  },
+  {
+   "seed": 147251,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.134761,
+   "hom_max": 0.005988
+  },
+  {
+   "seed": 147252,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.103355,
+   "hom_max": 0.011857
+  },
+  {
+   "seed": 147253,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.140659,
+   "hom_max": 0.01402
+  },
+  {
+   "seed": 147254,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.125307,
+   "hom_max": 0.011174
+  },
+  {
+   "seed": 147255,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.147816,
+   "hom_max": 0.007513
+  },
+  {
+   "seed": 147256,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.129101,
+   "hom_max": 0.011259
+  },
+  {
+   "seed": 147257,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.134825,
+   "hom_max": 0.019727
+  },
+  {
+   "seed": 147258,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.123649,
+   "hom_max": 0.01415
+  },
+  {
+   "seed": 147259,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.162796,
+   "hom_max": 0.010034
+  },
+  {
+   "seed": 147260,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.137517,
+   "hom_max": 0.011533
+  },
+  {
+   "seed": 147261,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.130619,
+   "hom_max": 0.020164
+  },
+  {
+   "seed": 147262,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.113502,
+   "hom_max": 0.012144
+  },
+  {
+   "seed": 147263,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.122317,
+   "hom_max": 0.015169
+  },
+  {
+   "seed": 147264,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.116545,
+   "hom_max": 0.016721
+  },
+  {
+   "seed": 147265,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.125435,
+   "hom_max": 0.014534
+  },
+  {
+   "seed": 147266,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.127345,
+   "hom_max": 0.016393
+  },
+  {
+   "seed": 147267,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.152205,
+   "hom_max": 0.017274
+  },
+  {
+   "seed": 147268,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.143788,
+   "hom_max": 0.014665
+  },
+  {
+   "seed": 147269,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.126027,
+   "hom_max": 0.014021
+  },
+  {
+   "seed": 147270,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.137249,
+   "hom_max": 0.005866
+  },
+  {
+   "seed": 147271,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.146749,
+   "hom_max": 0.011963
+  },
+  {
+   "seed": 147272,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.139451,
+   "hom_max": 0.021949
+  },
+  {
+   "seed": 147273,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.141593,
+   "hom_max": 0.010578
+  },
+  {
+   "seed": 147274,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.091051,
+   "hom_max": 0.008588
+  },
+  {
+   "seed": 147275,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.187435,
+   "hom_max": 0.006958
+  },
+  {
+   "seed": 147276,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.154462,
+   "hom_max": 0.011492
+  },
+  {
+   "seed": 147277,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.12238,
+   "hom_max": 0.02112
+  },
+  {
+   "seed": 147278,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.159244,
+   "hom_max": 0.011027
+  },
+  {
+   "seed": 147279,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.162587,
+   "hom_max": 0.018248
+  },
+  {
+   "seed": 147280,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.154063,
+   "hom_max": 0.016046
+  },
+  {
+   "seed": 147281,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.192793,
+   "hom_max": 0.009869
+  },
+  {
+   "seed": 147282,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.115874,
+   "hom_max": 0.012902
+  },
+  {
+   "seed": 147283,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.120716,
+   "hom_max": 0.016856
+  },
+  {
+   "seed": 147284,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.144184,
+   "hom_max": 0.014112
+  },
+  {
+   "seed": 147285,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.16087,
+   "hom_max": 0.015906
+  },
+  {
+   "seed": 147286,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.159249,
+   "hom_max": 0.010271
+  },
+  {
+   "seed": 147287,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.141669,
+   "hom_max": 0.007742
+  },
+  {
+   "seed": 147288,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.130244,
+   "hom_max": 0.012903
+  },
+  {
+   "seed": 147289,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.132401,
+   "hom_max": 0.016909
+  },
+  {
+   "seed": 147290,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.096157,
+   "hom_max": 0.022273
+  },
+  {
+   "seed": 147291,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.125185,
+   "hom_max": 0.012971
+  },
+  {
+   "seed": 147292,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.159295,
+   "hom_max": 0.018384
+  },
+  {
+   "seed": 147293,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.137009,
+   "hom_max": 0.012225
+  },
+  {
+   "seed": 147294,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.149166,
+   "hom_max": 0.007552
+  },
+  {
+   "seed": 147295,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.14295,
+   "hom_max": 0.00919
+  },
+  {
+   "seed": 147296,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.163979,
+   "hom_max": 0.005648
+  },
+  {
+   "seed": 147297,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.159999,
+   "hom_max": 0.017206
+  },
+  {
+   "seed": 147298,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.153648,
+   "hom_max": 0.009657
+  },
+  {
+   "seed": 147299,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.134638,
+   "hom_max": 0.012275
+  },
+  {
+   "seed": 147300,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.126956,
+   "hom_max": 0.01054
+  },
+  {
+   "seed": 147301,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.143579,
+   "hom_max": 0.017805
+  },
+  {
+   "seed": 147302,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.171105,
+   "hom_max": 0.017475
+  },
+  {
+   "seed": 147303,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.147797,
+   "hom_max": 0.025328
+  },
+  {
+   "seed": 147304,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.146418,
+   "hom_max": 0.012622
+  },
+  {
+   "seed": 147305,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.120173,
+   "hom_max": 0.010131
+  },
+  {
+   "seed": 147306,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.148701,
+   "hom_max": 0.01747
+  },
+  {
+   "seed": 147307,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.142173,
+   "hom_max": 0.007834
+  },
+  {
+   "seed": 147308,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.112262,
+   "hom_max": 0.017248
+  },
+  {
+   "seed": 147309,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.120291,
+   "hom_max": 0.007978
+  },
+  {
+   "seed": 147310,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.137079,
+   "hom_max": 0.010426
+  },
+  {
+   "seed": 147311,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.124639,
+   "hom_max": 0.018339
+  },
+  {
+   "seed": 147312,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.142166,
+   "hom_max": 0.016819
+  },
+  {
+   "seed": 147313,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.12818,
+   "hom_max": 0.008401
+  },
+  {
+   "seed": 147314,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.148277,
+   "hom_max": 0.015316
+  },
+  {
+   "seed": 147315,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.115651,
+   "hom_max": 0.01514
+  },
+  {
+   "seed": 147316,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.131683,
+   "hom_max": 0.015638
+  },
+  {
+   "seed": 147317,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.131715,
+   "hom_max": 0.015422
+  },
+  {
+   "seed": 147318,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.133414,
+   "hom_max": 0.010845
+  },
+  {
+   "seed": 147319,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.170728,
+   "hom_max": 0.008964
+  },
+  {
+   "seed": 147320,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.147237,
+   "hom_max": 0.014859
+  },
+  {
+   "seed": 147321,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.131871,
+   "hom_max": 0.016201
+  },
+  {
+   "seed": 147322,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.138601,
+   "hom_max": 0.017952
+  },
+  {
+   "seed": 147323,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.162463,
+   "hom_max": 0.007615
+  },
+  {
+   "seed": 147324,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.131537,
+   "hom_max": 0.006903
+  },
+  {
+   "seed": 147325,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.163958,
+   "hom_max": 0.010831
+  },
+  {
+   "seed": 147326,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.165102,
+   "hom_max": 0.005187
+  },
+  {
+   "seed": 147327,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.139415,
+   "hom_max": 0.012697
+  },
+  {
+   "seed": 147328,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.12645,
+   "hom_max": 0.00631
+  },
+  {
+   "seed": 147329,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.108033,
+   "hom_max": 0.017795
+  },
+  {
+   "seed": 147330,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.137399,
+   "hom_max": 0.014394
+  },
+  {
+   "seed": 147331,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.132781,
+   "hom_max": 0.009219
+  },
+  {
+   "seed": 147332,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.116701,
+   "hom_max": 0.012774
+  },
+  {
+   "seed": 147333,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.107994,
+   "hom_max": 0.011709
+  },
+  {
+   "seed": 147334,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.10856,
+   "hom_max": 0.006774
+  },
+  {
+   "seed": 147335,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.149739,
+   "hom_max": 0.012025
+  },
+  {
+   "seed": 147336,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.135206,
+   "hom_max": 0.016394
+  },
+  {
+   "seed": 147337,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.162192,
+   "hom_max": 0.011576
+  },
+  {
+   "seed": 147338,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.120523,
+   "hom_max": 0.014802
+  },
+  {
+   "seed": 147339,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.097478,
+   "hom_max": 0.016819
+  },
+  {
+   "seed": 147340,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.145666,
+   "hom_max": 0.013481
+  },
+  {
+   "seed": 147341,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.129687,
+   "hom_max": 0.013039
+  },
+  {
+   "seed": 147342,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.131064,
+   "hom_max": 0.00679
+  },
+  {
+   "seed": 147343,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.116785,
+   "hom_max": 0.017984
+  },
+  {
+   "seed": 147344,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.123969,
+   "hom_max": 0.011285
+  },
+  {
+   "seed": 147345,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.133906,
+   "hom_max": 0.008903
+  },
+  {
+   "seed": 147346,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.177509,
+   "hom_max": 0.010126
+  },
+  {
+   "seed": 147347,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.092134,
+   "hom_max": 0.008846
+  },
+  {
+   "seed": 147348,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.161163,
+   "hom_max": 0.008845
+  },
+  {
+   "seed": 147349,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.140905,
+   "hom_max": 0.012141
+  },
+  {
+   "seed": 147350,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.148703,
+   "hom_max": 0.009711
+  },
+  {
+   "seed": 147351,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.151133,
+   "hom_max": 0.006331
+  },
+  {
+   "seed": 147352,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.140857,
+   "hom_max": 0.014756
+  },
+  {
+   "seed": 147353,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.149824,
+   "hom_max": 0.015954
+  },
+  {
+   "seed": 147354,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.125377,
+   "hom_max": 0.010374
+  },
+  {
+   "seed": 147355,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.104972,
+   "hom_max": 0.014831
+  },
+  {
+   "seed": 147356,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.150556,
+   "hom_max": 0.013685
+  },
+  {
+   "seed": 147357,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.12555,
+   "hom_max": 0.014068
+  },
+  {
+   "seed": 147358,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.118345,
+   "hom_max": 0.012345
+  },
+  {
+   "seed": 147359,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.171672,
+   "hom_max": 0.007739
+  },
+  {
+   "seed": 147360,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.129885,
+   "hom_max": 0.0095
+  },
+  {
+   "seed": 147361,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.166334,
+   "hom_max": 0.012655
+  },
+  {
+   "seed": 147362,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.13262,
+   "hom_max": 0.010197
+  },
+  {
+   "seed": 147363,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.12475,
+   "hom_max": 0.015165
+  },
+  {
+   "seed": 147364,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.101736,
+   "hom_max": 0.013898
+  },
+  {
+   "seed": 147365,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.1257,
+   "hom_max": 0.010414
+  },
+  {
+   "seed": 147366,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.137961,
+   "hom_max": 0.016013
+  },
+  {
+   "seed": 147367,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.109669,
+   "hom_max": 0.011046
+  },
+  {
+   "seed": 147368,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.149794,
+   "hom_max": 0.0133
+  },
+  {
+   "seed": 147369,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.128197,
+   "hom_max": 0.012452
+  },
+  {
+   "seed": 147370,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.192575,
+   "hom_max": 0.009751
+  },
+  {
+   "seed": 147371,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.120979,
+   "hom_max": 0.021278
+  },
+  {
+   "seed": 147372,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.130669,
+   "hom_max": 0.019059
+  },
+  {
+   "seed": 147373,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.129631,
+   "hom_max": 0.012907
+  },
+  {
+   "seed": 147374,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.108347,
+   "hom_max": 0.013442
+  },
+  {
+   "seed": 147375,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.101635,
+   "hom_max": 0.012768
+  },
+  {
+   "seed": 147376,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.173687,
+   "hom_max": 0.010651
+  },
+  {
+   "seed": 147377,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.131126,
+   "hom_max": 0.009064
+  },
+  {
+   "seed": 147378,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.119239,
+   "hom_max": 0.005036
+  },
+  {
+   "seed": 147379,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.117778,
+   "hom_max": 0.01019
+  },
+  {
+   "seed": 147380,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.123451,
+   "hom_max": 0.014447
+  },
+  {
+   "seed": 147381,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.140337,
+   "hom_max": 0.009093
+  },
+  {
+   "seed": 147382,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.146917,
+   "hom_max": 0.018734
+  },
+  {
+   "seed": 147383,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.119457,
+   "hom_max": 0.005498
+  },
+  {
+   "seed": 147384,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.116308,
+   "hom_max": 0.006617
+  },
+  {
+   "seed": 147385,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.14446,
+   "hom_max": 0.009757
+  },
+  {
+   "seed": 147386,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.13593,
+   "hom_max": 0.011652
+  },
+  {
+   "seed": 147387,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.127808,
+   "hom_max": 0.007895
+  },
+  {
+   "seed": 147388,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.113939,
+   "hom_max": 0.009414
+  },
+  {
+   "seed": 147389,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.120637,
+   "hom_max": 0.00855
+  },
+  {
+   "seed": 147390,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.112703,
+   "hom_max": 0.010474
+  },
+  {
+   "seed": 147391,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.130364,
+   "hom_max": 0.01065
+  },
+  {
+   "seed": 147392,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.116199,
+   "hom_max": 0.011827
+  },
+  {
+   "seed": 147393,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.128327,
+   "hom_max": 0.022714
+  },
+  {
+   "seed": 147394,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.124267,
+   "hom_max": 0.015678
+  },
+  {
+   "seed": 147395,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.114982,
+   "hom_max": 0.007066
+  },
+  {
+   "seed": 147396,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.114684,
+   "hom_max": 0.011215
+  },
+  {
+   "seed": 147397,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.136995,
+   "hom_max": 0.011629
+  },
+  {
+   "seed": 147398,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.153165,
+   "hom_max": 0.013597
+  },
+  {
+   "seed": 147399,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.144507,
+   "hom_max": 0.013791
+  },
+  {
+   "seed": 147400,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.140342,
+   "hom_max": 0.020043
+  },
+  {
+   "seed": 147401,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.143061,
+   "hom_max": 0.010754
+  },
+  {
+   "seed": 147402,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.136048,
+   "hom_max": 0.006466
+  },
+  {
+   "seed": 147403,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.130617,
+   "hom_max": 0.014303
+  },
+  {
+   "seed": 147404,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.134778,
+   "hom_max": 0.014711
+  },
+  {
+   "seed": 147405,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.14752,
+   "hom_max": 0.006827
+  },
+  {
+   "seed": 147406,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.14572,
+   "hom_max": 0.016732
+  },
+  {
+   "seed": 147407,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.1526,
+   "hom_max": 0.008242
+  },
+  {
+   "seed": 147408,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.128932,
+   "hom_max": 0.010757
+  },
+  {
+   "seed": 147409,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.132272,
+   "hom_max": 0.01225
+  },
+  {
+   "seed": 147410,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.122413,
+   "hom_max": 0.011161
+  },
+  {
+   "seed": 147411,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.174878,
+   "hom_max": 0.011957
+  },
+  {
+   "seed": 147412,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.147185,
+   "hom_max": 0.011829
+  },
+  {
+   "seed": 147413,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.130237,
+   "hom_max": 0.011017
+  },
+  {
+   "seed": 147414,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.127569,
+   "hom_max": 0.0122
+  },
+  {
+   "seed": 147415,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.155809,
+   "hom_max": 0.014533
+  },
+  {
+   "seed": 147416,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.110654,
+   "hom_max": 0.006201
+  },
+  {
+   "seed": 147417,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.168516,
+   "hom_max": 0.014277
+  },
+  {
+   "seed": 147418,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.124994,
+   "hom_max": 0.011467
+  },
+  {
+   "seed": 147419,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.162129,
+   "hom_max": 0.009508
+  },
+  {
+   "seed": 147420,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.128708,
+   "hom_max": 0.011961
+  },
+  {
+   "seed": 147421,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.153136,
+   "hom_max": 0.008369
+  },
+  {
+   "seed": 147422,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.178142,
+   "hom_max": 0.013668
+  },
+  {
+   "seed": 147423,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.146153,
+   "hom_max": 0.013476
+  },
+  {
+   "seed": 147424,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.125327,
+   "hom_max": 0.01478
+  },
+  {
+   "seed": 147425,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.128105,
+   "hom_max": 0.006734
+  },
+  {
+   "seed": 147426,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.13046,
+   "hom_max": 0.009444
+  },
+  {
+   "seed": 147427,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.122333,
+   "hom_max": 0.016283
+  },
+  {
+   "seed": 147428,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.121359,
+   "hom_max": 0.009855
+  },
+  {
+   "seed": 147429,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.113774,
+   "hom_max": 0.012321
+  },
+  {
+   "seed": 147430,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.12143,
+   "hom_max": 0.010811
+  },
+  {
+   "seed": 147431,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.156387,
+   "hom_max": 0.017712
+  },
+  {
+   "seed": 147432,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.131516,
+   "hom_max": 0.0163
+  },
+  {
+   "seed": 147433,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.157796,
+   "hom_max": 0.009902
+  },
+  {
+   "seed": 147434,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.140407,
+   "hom_max": 0.008678
+  },
+  {
+   "seed": 147435,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.133563,
+   "hom_max": 0.014884
+  },
+  {
+   "seed": 147436,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.131138,
+   "hom_max": 0.010307
+  },
+  {
+   "seed": 147437,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.146841,
+   "hom_max": 0.011828
+  },
+  {
+   "seed": 147438,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.160962,
+   "hom_max": 0.01054
+  },
+  {
+   "seed": 147439,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.129638,
+   "hom_max": 0.016311
+  },
+  {
+   "seed": 147440,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.134894,
+   "hom_max": 0.015706
+  },
+  {
+   "seed": 147441,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.170664,
+   "hom_max": 0.011361
+  },
+  {
+   "seed": 147442,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.196435,
+   "hom_max": 0.018833
+  },
+  {
+   "seed": 147443,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.143855,
+   "hom_max": 0.012307
+  },
+  {
+   "seed": 147444,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.130252,
+   "hom_max": 0.011777
+  },
+  {
+   "seed": 147445,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.133691,
+   "hom_max": 0.006881
+  },
+  {
+   "seed": 147446,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.130336,
+   "hom_max": 0.01537
+  },
+  {
+   "seed": 147447,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.137338,
+   "hom_max": 0.014122
+  },
+  {
+   "seed": 147448,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.134062,
+   "hom_max": 0.015796
+  },
+  {
+   "seed": 147449,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.107284,
+   "hom_max": 0.010503
+  },
+  {
+   "seed": 147450,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.129485,
+   "hom_max": 0.015168
+  },
+  {
+   "seed": 147451,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.164706,
+   "hom_max": 0.008521
+  },
+  {
+   "seed": 147452,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.139778,
+   "hom_max": 0.012767
+  },
+  {
+   "seed": 147453,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.114569,
+   "hom_max": 0.008661
+  },
+  {
+   "seed": 147454,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.13086,
+   "hom_max": 0.013467
+  },
+  {
+   "seed": 147455,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.153768,
+   "hom_max": 0.016607
+  },
+  {
+   "seed": 147456,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.137294,
+   "hom_max": 0.020286
+  },
+  {
+   "seed": 147457,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.135878,
+   "hom_max": 0.023625
+  },
+  {
+   "seed": 147458,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.127335,
+   "hom_max": 0.012297
+  },
+  {
+   "seed": 147459,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.127393,
+   "hom_max": 0.013202
+  },
+  {
+   "seed": 147460,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.136251,
+   "hom_max": 0.010637
+  },
+  {
+   "seed": 147461,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.122773,
+   "hom_max": 0.012508
+  },
+  {
+   "seed": 147462,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.145946,
+   "hom_max": 0.009837
+  },
+  {
+   "seed": 147463,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.138738,
+   "hom_max": 0.010507
+  },
+  {
+   "seed": 147464,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.143093,
+   "hom_max": 0.008497
+  },
+  {
+   "seed": 147465,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.143055,
+   "hom_max": 0.011313
+  },
+  {
+   "seed": 147466,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.143544,
+   "hom_max": 0.022831
+  },
+  {
+   "seed": 147467,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.143768,
+   "hom_max": 0.017471
+  },
+  {
+   "seed": 147468,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.151493,
+   "hom_max": 0.009394
+  },
+  {
+   "seed": 147469,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.122894,
+   "hom_max": 0.016995
+  },
+  {
+   "seed": 147470,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.182606,
+   "hom_max": 0.01681
+  },
+  {
+   "seed": 147471,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.129458,
+   "hom_max": 0.01242
+  },
+  {
+   "seed": 147472,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.143769,
+   "hom_max": 0.018943
+  },
+  {
+   "seed": 147473,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.154629,
+   "hom_max": 0.021809
+  },
+  {
+   "seed": 147474,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.140163,
+   "hom_max": 0.016501
+  },
+  {
+   "seed": 147475,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.14494,
+   "hom_max": 0.006845
+  },
+  {
+   "seed": 147476,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.163309,
+   "hom_max": 0.006193
+  },
+  {
+   "seed": 147477,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.145552,
+   "hom_max": 0.006335
+  },
+  {
+   "seed": 147478,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.146665,
+   "hom_max": 0.019002
+  },
+  {
+   "seed": 147479,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.126224,
+   "hom_max": 0.013097
+  },
+  {
+   "seed": 147480,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.183842,
+   "hom_max": 0.013577
+  },
+  {
+   "seed": 147481,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.150783,
+   "hom_max": 0.012021
+  },
+  {
+   "seed": 147482,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.144653,
+   "hom_max": 0.020519
+  },
+  {
+   "seed": 147483,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.143878,
+   "hom_max": 0.013733
+  },
+  {
+   "seed": 147484,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.113279,
+   "hom_max": 0.010882
+  },
+  {
+   "seed": 147485,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.160587,
+   "hom_max": 0.018784
+  },
+  {
+   "seed": 147486,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.107156,
+   "hom_max": 0.009041
+  },
+  {
+   "seed": 147487,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.122222,
+   "hom_max": 0.015038
+  },
+  {
+   "seed": 147488,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.113989,
+   "hom_max": 0.01169
+  },
+  {
+   "seed": 147489,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.107868,
+   "hom_max": 0.018941
+  },
+  {
+   "seed": 147490,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.161038,
+   "hom_max": 0.012256
+  },
+  {
+   "seed": 147491,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.139911,
+   "hom_max": 0.013284
+  },
+  {
+   "seed": 147492,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.125862,
+   "hom_max": 0.017673
+  },
+  {
+   "seed": 147493,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.117704,
+   "hom_max": 0.012821
+  },
+  {
+   "seed": 147494,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.120916,
+   "hom_max": 0.011564
+  },
+  {
+   "seed": 147495,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.152483,
+   "hom_max": 0.011586
+  },
+  {
+   "seed": 147496,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.159981,
+   "hom_max": 0.010954
+  },
+  {
+   "seed": 147497,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.148646,
+   "hom_max": 0.02131
+  },
+  {
+   "seed": 147498,
+   "verdict": "A",
+   "accepted": true,
+   "cons_max": 0.127202,
+   "hom_max": 0.012369
+  },
+  {
+   "seed": 147499,
+   "verdict": "NON_CLOSURE",
+   "accepted": false,
+   "cons_max": 0.151854,
+   "hom_max": 0.013628
+  }
+ ],
+ "kappa_summary": {
+  "n": 500,
+  "accepted": 378,
+  "rate": 0.756,
+  "wilson": [
+   0.7164951928186016,
+   0.7916011448039699
+  ],
+  "cons_max_median": 0.135989
+ },
+ "elapsed_seconds": 770.0
+}
