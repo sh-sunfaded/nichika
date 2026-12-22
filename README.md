@@ -1,101 +1,103 @@
 # Nichika
 
-学習済みニューラルネットワークの閉包測定器。入力に微小な回転の攪動を注入し、その効果(誤り輸送)が群の構造に乗るかを測ります。
+English | [日本語](README.ja.md)
 
-## 測るもの
+A closure measuring instrument for trained neural networks. It injects a tiny rotational perturbation into the input and measures whether its effect (error transport) rides on the structure of the group.
 
-被験体は長さ8の入力(四元数の組)を長さ4の単位四元数へ写す呼び出し可能体です。標準タスクは2つあります。
+## What is measured
 
-- 合成回帰(第1): 入力(q1, q2)、正解はq1・q2
-- 作用回帰(第2): 入力(q, v)、正解はq・v・q^-1(共役作用)
+The subject is a callable that maps an length-8 input (a tuple of quaternions) to a length-4 unit quaternion. There are two standard tasks.
 
-測定器は入力側の攪動γに対する輸送量
+- Synthetic regression (Task 1): input (q1, q2), correct answer is q1・q2
+- Action regression (Task 2): input (q, v), correct answer is q・v・q^-1 (conjugation action)
+
+The instrument measures the transported amount against input-side perturbation γ
 
 ```
 delta^gamma(x) = f(gamma・x) ⊗ f(x)^-1
 ```
 
-を測り、次の4量で判定します。
+and judges with the following 4 quantities.
 
-| 量 | 意味 |
+| Quantity | Meaning |
 | --- | --- |
-| 非自明性 | 中心輸送の半径(較正比。単位元への潰れ検出) |
-| 一貫性 | 輸送のx非依存性(群内相対分散の中央値) |
-| 準同型性 | T(gh)とT(g)・T(h)の相対距離 |
-| クロス帰無 | 別の攪動の中心との距離の比(報告専用) |
+| Non-triviality | Radius of central transport (ratio measure; collapse-to-identity detection) |
+| Consistency | x-independence of transport (median of intra-group relative variance) |
+| Homomorphism | Relative distance between T(gh) and T(g)・T(h) |
+| Cross nullness | Ratio of distances to the centers of other perturbations (report only) |
 
-判定は4分類(A: 閉包、B: 容量内で回復する非閉包、C: 構造的な非閉包、D: 収縮型)です。classifyはA/C/Dを返し、B/Cの分離は容量曲線(固定線形ゲージの山登り)が担います。閾値は3対照の経験較正で凍結済みで、判定の受理条件は全掃引区間での成立です。凍結の内容はFREEZE.mdを参照してください。
+Judgment is in 4 classes (A: closure, B: non-closure recoverable within capacity, C: structural non-closure, D: contracting type). classify returns A/C/D, and the B/C separation is handled by the capacity curve (hill climbing with a fixed linear gauge). Thresholds are frozen by empirical calibration against 3 controls, and the acceptance condition for judgment is holding over the entire sweep interval. See FREEZE.md for the contents of the freeze.
 
-測定は4量(点測定)に加えて、分布測定(合成攪動の輸送分布と個別輸送の群合成分布のエネルギー距離)と一貫性・準同型性の階層ブートストラップ区間を並列報告します。
+In addition to the 4 quantities (point measurement), distribution measurements (energy distance between the transport distribution of synthetic perturbations and the group-composition distribution of individual transports) and hierarchical bootstrap intervals for consistency and homomorphism are reported in parallel.
 
-## インストール
+## Installation
 
-Python 3.10以上。依存はありません。
+Python 3.10 or later. No dependencies.
 
 ```console
 $ pip install git+https://github.com/sh-sunfaded/nichika
 ```
 
-## 使い方
+## Usage
 
-4被験体(陽性・陰性・消極対照と学習済みMLP)の実演:
+Demo with 4 subjects (positive, negative, negative control, and trained MLP):
 
 ```console
-$ nichika demo            # 表形式(両タスク)
-$ nichika demo --json     # 機械読み取り向けJSON
+$ nichika demo            # tabular (both tasks)
+$ nichika demo --json     # JSON for machine reading
 ```
 
-M1-c本測定(1条件=タスクx学習ステップ数ごとにJSONを出力):
+M1-c main measurement (one condition = JSON per task × training steps):
 
 ```console
 $ nichika m1c --task product --steps 1200
 $ nichika m1c --task action --steps 6000
 ```
 
-M1-dドリフト曲線(1本の連続学習のチェックポイントを一括測定):
+M1-d drift curve (bulk measurement of checkpoints of one continuous training run):
 
 ```console
 $ nichika m1d --task product
 ```
 
-M1-e容量曲線(B/C分離。恒等段と固定線形ゲージ段を対応測定):
+M1-e capacity curve (B/C separation. Paired measurement of identity stage and fixed linear gauge stage):
 
 ```console
 $ nichika m1e --task product
 ```
 
-M1-f高段容量曲線(容量階梯5点16/20/24/48/96。実アフィン段と単隠れ四元数層を恒等減衰付き焼きなましで最適化):
+M1-f high-stage capacity curve (capacity ladder 5 points 16/20/24/48/96. Real affine stage and single-hidden quaternion layer optimized with identity-decay annealing):
 
 ```console
 $ nichika m1f --task product
 ```
 
-M1-g漸近容量曲線(容量階梯9点16/20/24/48/96/192/384/96x2/192x2。4点格子=現行・深さx2・幅x2・両x2を、幅延長2段と2層隠れ2段の漸近段まで測る):
+M1-g asymptotic capacity curve (capacity ladder 9 points 16/20/24/48/96/192/384/96x2/192x2. Measures the 4-point grid = current / depth x2 / width x2 / both x2, up to the asymptotic stages of width-extension 2 stages and 2-hidden 2 stages):
 
 ```console
 $ nichika m1g --point current --task product
 ```
 
-M1-g本測定は重い(1格子点x1タスクで数十分)ので、部品(格子点xタスク)に分けて走らせ、揃ったら組み立てます。部品は凍結乱数列で完全決定論なので順序依存はなく、`--jobs`で並列に走らせられます。
+The M1-g main measurement is heavy (tens of minutes per grid point × task), so run it split into components (grid point × task) and assemble when they finish. Components are fully deterministic with frozen random sequences, so there is no order dependence, and they can run in parallel with `--jobs`.
 
 ```console
 $ python3 scripts/drive_m1g.py status
-$ python3 scripts/drive_m1g.py run --all --jobs 8   # 未完了部品を8並列で実行
-$ python3 scripts/drive_m1g.py assemble             # m1g-results/m1g-report.json を組立てる
+$ python3 scripts/drive_m1g.py run --all --jobs 8   # run incomplete components with 8 parallel
+$ python3 scripts/drive_m1g.py assemble             # assemble m1g-results/m1g-report.json
 ```
 
-既にある部品は飛ばすので(`--force`で再実行)、中断しても切れ目から再開できます。部品が失敗しても他の部品は止まらず、最後に状態表で報告します。`--smoke`は縮小プロトコルで配管を確認します(組立には使えません)。予備実測(検出力と恒等減衰の拘束)は`scripts/m1g_preflight.py <rung> [iters] [lambda]`で1点ずつ走ります。
+Existing components are skipped (rerun with `--force`), so you can resume from the break even after interruption. If a component fails, other components do not stop, and a status table is reported at the end. `--smoke` checks the plumbing with a reduced protocol (cannot be used for assembly). Preliminary measurements (detection power and identity-decay constraint) run one point at a time with `scripts/m1g_preflight.py <rung> [iters] [lambda]`.
 
-スコア評価は、暫定値が現在の最良値を下回る見込みが立った時点で残りの掃引角を打ち切ります(早期棄却)。打ち切りは受理判定と較正比ガードの判定を変えないので、結果は全掃引角を計算した場合と完全に一致します(最良値を渡さない呼び出しは常に完全評価を返します)。
+Score evaluation cuts off the remaining sweep angles as soon as there is a prospect that the provisional value will fall below the current best (early rejection). Cutoff does not change the acceptance judgment or the ratio-measure guard, so results completely match computing all sweep angles (calls that do not pass the best value always return full evaluation).
 
-(nichika-scorer)は前提の依存です。配布は(PyPI)のsdist(C++拡張)で、(g++)と(CPython)の開発ヘッダが要ります。(pip install .)で入ります。純標準ライブラリだけで動く保証は破棄しました。焼きなましのスコア評価を(C++)へ委ねるのは(--scorer)を付けたときで、付けなければ(python)正本の経路です(照合の正本として残します)。演算順序は変えないので(python)正本と(bit)同一で、部品のJSONには使用経路((scoring_path): (python)か(scorer))を記録します。(bit)同一は機械ごとの性質なので、導入した機械で黄金試験を走らせてください。
+(nichika-scorer) is a prerequisite dependency. Distribution is the sdist on (PyPI) (C++ extension), and requires (g++) and (CPython) development headers. Installs with (pip install .). The guarantee of running on pure standard library only has been revoked. Delegating the annealing score evaluation to (C++) happens only when (--scorer) is attached; otherwise it is the (python) canonical path (kept as the canonical path for cross-checking). Since the order of operations does not change, it is (bit)-identical to the (python) canonical, and the component JSON records the used path ((scoring_path): (python) or (scorer)). (Bit)-identity is a per-machine property, so please run the golden test on the machine you introduce it on.
 
 ```console
 $ pip install nichika-scorer
 $ python3 scripts/drive_m1g.py run --all --jobs 8 --scorer
 ```
 
-ライブラリとして使う:
+As a library:
 
 ```python
 from nichika import MLPSubject, classify, measure
@@ -107,7 +109,7 @@ profile = measure(subject, thetas=(0.05, 0.1, 0.2, 0.4), seed=44)
 print(classify(profile))
 ```
 
-第2タスク(作用回帰)を測るには、回転qを固定して測定モードを切り替えます:
+To measure the second task (action regression), fix the rotation q and switch the measurement mode:
 
 ```python
 from nichika import MLPSubject, measure, rotation_q
@@ -120,14 +122,14 @@ subject.train(steps=1200, batch=16, lr=0.05, seed=43, task="action")
 profile = measure(subject, seed=44, mode="action", q=q)
 ```
 
-自作のネットワークを測るには、長さ8の入力を受け取り長さ4の単位四元数を返す呼び出し可能体を`measure()`に渡すだけです。
+To measure your own network, just pass a callable that accepts a length-8 input and returns a length-4 unit quaternion to `measure()`.
 
-## 開発
+## Development
 
 ```console
 $ python -m unittest discover -s tests -v
 ```
 
-## ライセンス
+## License
 
 Apache License 2.0
